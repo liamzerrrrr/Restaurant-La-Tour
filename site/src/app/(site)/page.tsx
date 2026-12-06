@@ -5,6 +5,8 @@ import { Apparition } from "@/components/Apparition";
 import { HORAIRES, MAISON } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
 import { ouvertureDuJour, phraseOuverture } from "@/lib/ouverture";
+import { aujourdhuiParis } from "@/lib/dates";
+import { RechercheTable } from "@/components/RechercheTable";
 
 export const metadata: Metadata = {
   title: { absolute: "Restaurant La Tour — Montady, face à l’étang | Cuisine de saison près de Béziers" },
@@ -38,7 +40,7 @@ export default function Accueil() {
           className="zoom-lent -z-20 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-nuit-profond via-nuit-profond/45 to-nuit-profond/30" aria-hidden />
-        <div className="mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
+        <div className="mx-auto w-full max-w-7xl px-5 pb-12 pt-32 sm:px-8 sm:pb-20">
           <p className="surtitre text-or">Montady · Hérault</p>
           <h1 className="titre mt-5 max-w-4xl text-[3.4rem] sm:text-8xl">
             Une table face <em className="whitespace-nowrap text-or-pale">à l’étang</em>
@@ -46,18 +48,21 @@ export default function Accueil() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
             La cuisine de saison du chef {MAISON.chef}, au pied de la tour, à dix minutes de Béziers.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link href="/reserver" className="btn">
-              Réserver une table
-            </Link>
-            <Link href="/la-carte" className="btn btn-clair">
+          <div className="mt-10 max-w-4xl">
+            <RechercheTable aujourdhui={aujourdhuiParis()} />
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/80">
+            <p className="flex items-center gap-3">
+              <span className={`size-2 rounded-full ${ouverture.midi || ouverture.soir ? "bg-[#7fc49a]" : "bg-white/40"}`} aria-hidden />
+              {phraseOuverture(ouverture)}
+            </p>
+            <Link href="/la-carte" className="lien-trait uppercase tracking-[0.16em]">
               Découvrir la carte
             </Link>
+            <a href={`tel:${MAISON.telephoneLien}`} className="lien-trait">
+              {MAISON.telephone}
+            </a>
           </div>
-          <p className="mt-10 flex items-center gap-3 text-sm text-white/75">
-            <span className={`size-2 rounded-full ${ouverture.midi || ouverture.soir ? "bg-[#7fc49a]" : "bg-white/40"}`} aria-hidden />
-            {phraseOuverture(ouverture)}
-          </p>
         </div>
       </section>
 

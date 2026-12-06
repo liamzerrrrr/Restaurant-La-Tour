@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/Navigation";
 import { PiedDePage } from "@/components/PiedDePage";
+import { BarreReserver } from "@/components/BarreReserver";
 
 export default function LayoutSite({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export default function LayoutSite({ children }: { children: React.ReactNode }) 
       <Navigation />
       <div id="contenu">{children}</div>
       <PiedDePage />
+      <BarreReserver />
     </>
   );
 }

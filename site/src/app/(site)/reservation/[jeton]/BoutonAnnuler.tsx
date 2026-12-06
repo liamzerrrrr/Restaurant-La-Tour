@@ -10,13 +10,13 @@ export function BoutonAnnuler({ jeton }: { jeton: string }) {
 
   if (!confirmer) {
     return (
-      <button type="button" onClick={() => setConfirmer(true)} className="btn btn-contour text-alerte">
-        Annuler
+      <button type="button" onClick={() => setConfirmer(true)} className="text-sm text-alerte underline underline-offset-4">
+        Annuler ma réservation
       </button>
     );
   }
   return (
-    <div className="w-full border border-alerte/30 bg-alerte/5 p-4">
+    <div className="w-full border border-alerte/30 bg-white p-5">
       <p>Annuler cette réservation ? La table sera proposée à d’autres convives.</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button

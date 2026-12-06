@@ -22,6 +22,13 @@ export async function chargerMois(mois: string, couverts: number): Promise<Jour[
   return (data ?? []) as Jour[];
 }
 
+/** Disponibilités d'une période (bandeau des prochains jours). */
+export async function chargerPeriode(du: string, nbJours: number, couverts: number): Promise<Jour[]> {
+  if (!date.safeParse(du).success || nbJours < 1 || nbJours > 62 || !Number.isInteger(couverts) || couverts < 1 || couverts > 30) return [];
+  const { data } = await supabaseService().rpc("jours_disponibles", { p_du: du, p_au: ajouterJours(du, nbJours - 1), p_couverts: couverts });
+  return (data ?? []) as Jour[];
+}
+
 export async function chargerCreneaux(jour: string, couverts: number, exclureJeton?: string): Promise<Creneau[]> {
   if (!date.safeParse(jour).success || couverts < 1 || couverts > 30) return [];
   const db = supabaseService();

@@ -4,7 +4,7 @@ import { HORAIRES, MAISON } from "@/lib/maison";
 
 export function PiedDePage() {
   return (
-    <footer className="bg-nuit-profond text-sm text-white/70">
+    <footer className="bg-nuit-profond pb-20 text-sm text-white/70 lg:pb-0">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div className="text-white">
           <Logo taille="grande" />

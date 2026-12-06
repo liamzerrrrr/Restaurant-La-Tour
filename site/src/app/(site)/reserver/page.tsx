@@ -11,14 +11,21 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-export default async function PageReserver() {
+export default async function PageReserver({ searchParams }: { searchParams: Promise<{ couverts?: string; jour?: string; service?: string }> }) {
   const reglages = await lireReglagesResa();
+  const q = await searchParams;
+  const aujourdhui = aujourdhuiParis();
+  const initial = {
+    couverts: Number(q.couverts) >= 1 ? Math.min(Number(q.couverts), reglages.maxCouverts) : undefined,
+    jour: q.jour && /^\d{4}-\d{2}-\d{2}$/.test(q.jour) && q.jour >= aujourdhui ? q.jour : undefined,
+    service: q.service === "midi" || q.service === "soir" ? (q.service as "midi" | "soir") : undefined,
+  };
 
   return (
     <main className="bg-creme">
-      <div className="mx-auto max-w-5xl px-5 pb-24 pt-36 sm:px-8 sm:pt-44">
+      <div className="mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-8 sm:pt-40">
         <p className="surtitre text-cuivre-fonce">Réservation</p>
-        <h1 className="titre mt-4 text-5xl text-nuit sm:text-7xl">Votre table à La Tour</h1>
+        <h1 className="titre mt-3 text-5xl text-nuit sm:text-6xl">Votre table à La Tour</h1>
         <p className="mt-5 max-w-xl text-lg text-anthracite/80">
           Confirmation immédiate par e-mail. Pour plus de {reglages.maxCouverts} personnes ou une demande particulière, appelez-nous au{" "}
           <a href={`tel:${MAISON.telephoneLien}`} className="whitespace-nowrap text-cuivre-fonce underline underline-offset-2">
@@ -28,7 +35,7 @@ export default async function PageReserver() {
         </p>
 
         {reglages.ouvertEnLigne ? (
-          <Reservateur maxCouverts={reglages.maxCouverts} aujourdhui={aujourdhuiParis()} horizonJours={reglages.horizonJours} />
+          <Reservateur maxCouverts={reglages.maxCouverts} aujourdhui={aujourdhui} horizonJours={reglages.horizonJours} initial={initial} />
         ) : (
           <div className="mt-12 bg-white p-10 text-center">
             <p className="titre text-3xl text-nuit">La réservation en ligne est momentanément fermée.</p>
