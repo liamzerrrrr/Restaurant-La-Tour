@@ -72,6 +72,50 @@
     background-size: 100% 1px;
   }
 
+  /* Grands titres en capitales espacées, dégradé cuivre : la signature de la carte papier. */
+  .capitales {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    line-height: 1.1;
+  }
+  .cuivre-degrade {
+    background: linear-gradient(100deg, #9a6640 0%, #d9a877 45%, #f0d2ad 55%, #b47c51 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Photos aux angles très arrondis, cerclées de cuivre, comme sur la carte. */
+  .galet {
+    border-radius: 2.75rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(180 124 81 / 0.55), 0 30px 60px -25px rgb(0 0 0 / 0.6);
+  }
+
+  .puce {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .puce::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #e8c9a0, #b47c51);
+  }
+
+  .sans-barre {
+    scrollbar-width: none;
+  }
+  .sans-barre::-webkit-scrollbar {
+    display: none;
+  }
+
   .filet {
     display: block;
     width: 3rem;
@@ -157,6 +201,19 @@
   transform: none;
 }
 
+@keyframes fondu {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes defilement {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.defilement {
+  animation: defilement 40s linear infinite;
+}
+
 @keyframes zoom-lent {
   from { transform: scale(1.08); }
   to { transform: scale(1); }
@@ -167,6 +224,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .apparition { opacity: 1; transform: none; }
+  .defilement { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

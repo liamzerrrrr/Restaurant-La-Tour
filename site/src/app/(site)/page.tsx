@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Apparition } from "@/components/Apparition";
+import { Carrousel } from "@/components/Carrousel";
+import { Diaporama } from "@/components/Diaporama";
+import { Defilant, Ornement } from "@/components/Signature";
 import { HORAIRES, MAISON } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
 import { ouvertureDuJour, phraseOuverture } from "@/lib/ouverture";
@@ -31,17 +34,17 @@ export default function Accueil() {
     <main>
       {/* ------------------------------------------------------------ Ouverture */}
       <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-nuit-profond text-white">
-        <Image
-          src="/images/hero.jpg"
-          alt="La terrasse couverte du Restaurant La Tour, avec la vue dégagée sur l’étang de Montady"
-          fill
-          priority
-          sizes="100vw"
-          className="zoom-lent -z-20 object-cover"
+        <Diaporama
+          images={[
+            { src: "/images/hero.jpg", alt: "La terrasse couverte du Restaurant La Tour, face à l’étang de Montady" },
+            { src: "/images/galerie-1.jpg", alt: "Une assiette dressée par le chef" },
+            { src: "/images/salle.jpg", alt: "La salle du restaurant et ses suspensions dorées" },
+            { src: "/images/galerie-2.jpg", alt: "Un poisson rôti en croûte d’herbes" },
+          ]}
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-nuit-profond via-nuit-profond/45 to-nuit-profond/30" aria-hidden />
         <div className="mx-auto w-full max-w-7xl px-5 pb-12 pt-32 sm:px-8 sm:pb-20">
-          <p className="surtitre text-or">Montady · Hérault</p>
+          <p className="capitales text-xs text-or-pale">Montady · Hérault</p>
           <h1 className="titre mt-5 max-w-4xl text-[3.4rem] sm:text-8xl">
             Une table face <em className="whitespace-nowrap text-or-pale">à l’étang</em>
           </h1>
@@ -66,12 +69,16 @@ export default function Accueil() {
         </div>
       </section>
 
+      <Defilant mots={["Fait maison", "Produits de saison", "Face à l’étang", "Cuisine du chef Tony Mattu", "Vins du Languedoc", "Terrasse panoramique"]} sombre />
+
       {/* ------------------------------------------------------------ La maison */}
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2 lg:gap-24">
         <Apparition>
-          <p className="surtitre text-cuivre-fonce">La maison</p>
-          <h2 className="titre mt-5 text-4xl text-nuit sm:text-6xl">Le rendez-vous du village, et de ceux qui passent par là</h2>
-          <span className="filet mt-8" aria-hidden />
+          <p className="capitales text-xs text-cuivre-fonce">La maison</p>
+          <h2 className="titre mt-5 text-4xl text-nuit sm:text-6xl">
+            Le rendez-vous du village, <em className="text-cuivre">et de ceux qui passent par là</em>
+          </h2>
+          <Ornement className="mt-8 !justify-start" largeur="w-16" />
           <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-anthracite/90">
             <p>
               Face à l’étang asséché de Montady, au pied de la tour sarrasine, La Tour est l’une des adresses incontournables du village. Le
@@ -82,16 +89,16 @@ export default function Accueil() {
               meilleures bouteilles du Languedoc attendent votre accord.
             </p>
           </div>
-          <Link href="/le-restaurant" className="lien-trait mt-10 inline-block text-sm uppercase tracking-[0.18em] text-cuivre-fonce">
+          <Link href="/le-restaurant" className="lien-trait capitales mt-10 inline-block text-xs text-cuivre-fonce">
             Découvrir le restaurant
           </Link>
         </Apparition>
         <Apparition delai={150} className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden">
+          <div className="galet relative aspect-[4/5]">
             <Image src="/images/salle.jpg" alt="La salle du restaurant, ses fauteuils cuivrés et ses suspensions dorées" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
-          <div className="absolute -bottom-10 -left-6 hidden w-2/5 border-8 border-white shadow-xl sm:block">
-            <div className="relative aspect-square">
+          <div className="absolute -bottom-10 -left-8 hidden w-2/5 sm:block">
+            <div className="galet relative aspect-square">
               <Image src="/images/terrasse.jpg" alt="Une table dressée sur la terrasse, au soleil" fill sizes="20vw" className="object-cover" />
             </div>
           </div>
@@ -99,13 +106,15 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ La cuisine */}
-      <section className="bg-nuit text-white">
+      <section className="bg-nuit-profond text-white">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <Apparition>
-              <p className="surtitre text-or">La cuisine</p>
-              <h2 className="titre mt-5 text-4xl sm:text-6xl">Le rythme des saisons, le goût du fait maison</h2>
-              <span className="filet mt-8 !bg-or" aria-hidden />
+              <p className="capitales text-xs text-white/50">La cuisine</p>
+              <h2 className="titre mt-5 text-4xl sm:text-6xl">
+                Le rythme des saisons, <em className="cuivre-degrade">le goût du fait maison</em>
+              </h2>
+              <Ornement className="mt-8 !justify-start" largeur="w-16" />
               <p className="mt-8 max-w-md text-lg leading-relaxed text-white/80">
                 {MAISON.chef} compose une carte qui change avec les saisons et met en avant les produits frais de la région. Une cuisine
                 française soignée, des classiques revisités d’une touche inattendue.
@@ -117,15 +126,21 @@ export default function Accueil() {
                 Voir la carte
               </Link>
             </Apparition>
-            <div className="grid grid-cols-2 gap-4 sm:gap-6">
-              <Apparition className="relative row-span-2 aspect-[3/4] overflow-hidden sm:aspect-auto">
-                <Image src="/images/galerie-1.jpg" alt="Une assiette dressée par le chef" fill sizes="(min-width: 1024px) 28vw, 50vw" className="object-cover transition-transform duration-[1.6s] hover:scale-105" />
+            <div className="relative mx-auto h-[34rem] w-full max-w-md sm:h-[40rem] lg:max-w-none">
+              <Apparition className="absolute right-0 top-0 w-[72%]">
+                <div className="galet relative aspect-[4/5]">
+                  <Image src="/images/galerie-1.jpg" alt="Une assiette dressée par le chef" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover" />
+                </div>
               </Apparition>
-              <Apparition delai={120} className="relative aspect-square overflow-hidden">
-                <Image src="/images/galerie-4.jpg" alt="Une entrée de poisson cru, assaisonnée d’agrumes" fill sizes="(min-width: 1024px) 28vw, 50vw" className="object-cover transition-transform duration-[1.6s] hover:scale-105" />
+              <Apparition delai={200} className="absolute bottom-16 left-0 w-[55%]">
+                <div className="galet relative aspect-square">
+                  <Image src="/images/galerie-4.jpg" alt="Une entrée de poisson cru aux agrumes" fill sizes="(min-width: 1024px) 22vw, 55vw" className="object-cover" />
+                </div>
               </Apparition>
-              <Apparition delai={240} className="relative aspect-square overflow-hidden">
-                <Image src="/images/galerie-3.jpg" alt="Un flambage en cuisine" fill sizes="(min-width: 1024px) 28vw, 50vw" className="object-cover transition-transform duration-[1.6s] hover:scale-105" />
+              <Apparition delai={400} className="absolute bottom-0 right-6 w-[40%]">
+                <div className="galet relative aspect-square">
+                  <Image src="/images/galerie-3.jpg" alt="Un flambage en cuisine" fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-cover" />
+                </div>
               </Apparition>
             </div>
           </div>
@@ -133,40 +148,43 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ Les menus */}
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <Apparition className="max-w-2xl">
-          <p className="surtitre text-cuivre-fonce">Les menus</p>
-          <h2 className="titre mt-5 text-4xl text-nuit sm:text-6xl">Trois façons de passer à table</h2>
+      <section className="bg-nuit py-24 text-white sm:py-32">
+        <Apparition className="px-5 text-center">
+          <p className="capitales text-xs text-white/50">Les menus</p>
+          <h2 className="capitales cuivre-degrade mt-5 text-4xl font-extralight sm:text-6xl">Passer à table</h2>
+          <Ornement className="mt-6" largeur="w-20" />
         </Apparition>
-        <div className="mt-16 grid gap-px bg-trait md:grid-cols-3">
-          {menus.map((m, i) => (
-            <Apparition key={m.nom} delai={i * 120} className="flex h-full flex-col bg-white p-8 sm:p-10">
-              <p className="surtitre text-anthracite/60">{m.etapes.length} temps</p>
-              <h3 className="titre mt-4 text-4xl text-nuit">{m.nom}</h3>
-              <p className="titre mt-2 text-3xl text-cuivre-fonce">{prix(m.prix)}</p>
-              <ul className="mt-8 flex-1 space-y-3 text-[0.95rem] leading-snug">
-                {m.etapes.slice(0, 2).map((e, j) => (
-                  <li key={j} className="border-t border-trait pt-3 first:border-0 first:pt-0">
-                    {e.choix.map((c) => c.nom).join(" · ")}
-                  </li>
-                ))}
-                <li className="border-t border-trait pt-3 text-anthracite/60">…</li>
-              </ul>
-              {m.mention && <p className="mt-6 text-sm italic text-anthracite/70">{m.mention}</p>}
-            </Apparition>
-          ))}
+        <div className="mt-14">
+          <Carrousel libelle="Les menus" sombre>
+            {menus.map((m) => (
+              <article key={m.nom} className="flex h-full min-h-[27rem] flex-col rounded-[2rem] border border-cuivre/40 bg-gradient-to-b from-white/[0.07] to-transparent p-8 text-center">
+                <p className="capitales text-[0.65rem] text-white/45">{m.etapes.length} temps</p>
+                <h3 className="capitales mt-4 text-lg text-white">{m.nom}</h3>
+                <p className="titre mt-2 text-5xl text-or-pale">{prix(m.prix)}</p>
+                <Ornement className="mt-5" largeur="w-10" />
+                <ul className="mt-6 flex-1 space-y-4">
+                  {m.etapes.slice(0, 3).map((e, j) => (
+                    <li key={j} className="titre text-lg leading-snug text-white/85">
+                      {e.choix.map((c) => c.nom).join(" · ")}
+                    </li>
+                  ))}
+                </ul>
+                {m.mention && <p className="mt-4 text-sm italic text-white/50">{m.mention}</p>}
+              </article>
+            ))}
+            <article className="flex h-full min-h-[27rem] flex-col items-center justify-center rounded-[2rem] border border-dashed border-cuivre/50 p-8 text-center">
+              <p className="capitales text-[0.65rem] text-white/45">{MIDI.titre}</p>
+              <p className="titre mt-4 text-3xl text-white">Le midi en semaine</p>
+              <p className="titre mt-3 text-5xl text-or-pale">{prix(MIDI.lignes[0].prix)}</p>
+              <p className="mt-3 text-white/60">Entrée, plat et dessert, selon l’ardoise du jour.</p>
+            </article>
+          </Carrousel>
         </div>
-        <Apparition className="mt-10 flex flex-col items-start justify-between gap-6 border border-trait bg-creme p-8 sm:flex-row sm:items-center">
-          <div>
-            <p className="surtitre text-cuivre-fonce">{MIDI.titre}</p>
-            <p className="mt-2 text-lg">
-              Au déjeuner en semaine : entrée, plat et dessert pour <strong className="font-normal text-cuivre-fonce">{prix(MIDI.lignes[0].prix)}</strong>, selon l’ardoise.
-            </p>
-          </div>
-          <Link href="/la-carte#menus" className="btn btn-contour shrink-0">
-            Le détail des menus
+        <p className="mt-10 text-center">
+          <Link href="/la-carte#menus" className="lien-trait capitales text-xs text-or-pale">
+            Le détail des menus et la carte
           </Link>
-        </Apparition>
+        </p>
       </section>
 
       {/* ------------------------------------------------------------ L'étang */}
