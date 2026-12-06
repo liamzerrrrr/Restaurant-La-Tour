@@ -15,5 +15,5 @@ export async function changerMotDePasse(_: EtatMotDePasse, form: FormData): Prom
   if (error) {
     return { erreur: /weak|pwned|leaked/i.test(error.message) ? "Ce mot de passe est trop courant. Choisissez-en un autre." : "Enregistrement impossible. Réessayez." };
   }
-  redirect("/admin/valider");
+  redirect("/admin/reservations");
 }

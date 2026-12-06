@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function AccueilAdmin() {
-  redirect("/admin/valider");
+  redirect("/admin/reservations");
 }

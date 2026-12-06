@@ -30,13 +30,13 @@ export async function exigerMembre(): Promise<Membre> {
 
 export async function exigerGerant(): Promise<Membre> {
   const m = await exigerMembre();
-  if (m.role !== "gerant") redirect("/admin/valider");
+  if (m.role !== "gerant") redirect("/admin/reservations");
   return m;
 }
 
 /** Évite qu'un lien « suite » piégé renvoie hors du back-office. */
 export function cheminSur(suite: string | null | undefined): string {
-  return suite && suite.startsWith("/admin/") && !suite.startsWith("//") ? suite : "/admin/valider";
+  return suite && suite.startsWith("/admin/") && !suite.startsWith("//") ? suite : "/admin/reservations";
 }
 
 /** Les erreurs levées par la base sont déjà rédigées pour la salle. */

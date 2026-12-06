@@ -7,7 +7,7 @@ import { cheminSur } from "@/lib/admin";
 import { compteEquipe, lienCompte } from "@/lib/comptes";
 import { envoyerEmail, emailMotDePasse } from "@/lib/email";
 
-export type EtatConnexion = { erreur?: string; info?: string };
+export type EtatConnexion = { erreur?: string; info?: string; email?: string };
 
 const identifiants = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -16,7 +16,8 @@ const identifiants = z.object({
 
 export async function seConnecter(_: EtatConnexion, form: FormData): Promise<EtatConnexion> {
   const r = identifiants.safeParse({ email: form.get("email"), motDePasse: form.get("motDePasse") });
-  if (!r.success) return { erreur: "Indiquez votre e-mail et votre mot de passe." };
+  const email = String(form.get("email") ?? "");
+  if (!r.success) return { erreur: "Indiquez votre e-mail et votre mot de passe.", email };
 
   const db = await supabaseConnecte();
   const { error } = await db.auth.signInWithPassword({ email: r.data.email, password: r.data.motDePasse });
@@ -25,6 +26,7 @@ export async function seConnecter(_: EtatConnexion, form: FormData): Promise<Eta
       erreur: /rate|too many/i.test(error.message)
         ? "Trop de tentatives. Patientez quelques minutes."
         : "E-mail ou mot de passe incorrect.",
+      email,
     };
   }
   redirect(cheminSur(form.get("suite")?.toString()));
@@ -46,7 +48,7 @@ export async function motDePasseOublie(_: EtatConnexion, form: FormData): Promis
     // Silence volontaire : la réponse ne doit rien révéler.
   }
   // Même réponse que l'adresse existe ou non : on ne révèle pas qui a un compte.
-  return { info: "Si cette adresse a un compte, un lien pour choisir un nouveau mot de passe vient de partir." };
+  return { info: "Si cette adresse a un compte, un lien pour choisir un nouveau mot de passe vient de partir.", email: email.data };
 }
 
 export async function seDeconnecter() {

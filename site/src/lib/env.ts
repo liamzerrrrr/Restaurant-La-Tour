@@ -21,4 +21,9 @@ export const env = {
   emailExpediteur: () => lire("EMAIL_EXPEDITEUR"),
   emailGerants: () => (process.env.EMAIL_GERANTS ?? "").split(",").map((e) => e.trim()).filter(Boolean),
   cronSecret: () => lire("CRON_SECRET"),
+  /** Où arrivent les demandes de contact et les nouvelles réservations (par défaut : les gérants). */
+  emailContact: () => {
+    const liste = (process.env.EMAIL_CONTACT ?? process.env.EMAIL_GERANTS ?? "").split(",").map((e) => e.trim()).filter(Boolean);
+    return liste.length ? liste : ["tony.mattu0017@orange.fr"];
+  },
 };

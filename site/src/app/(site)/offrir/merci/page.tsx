@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EnTete } from "@/components/EnTete";
-import { PiedDePage } from "@/components/PiedDePage";
 import { stripe } from "@/lib/stripe";
 import { formaterEuros } from "@/lib/montant";
 import { dateLongue } from "@/lib/dates";
@@ -40,10 +38,9 @@ export default async function PageMerci({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <EnTete />
-      <main className="mx-auto max-w-2xl px-5 py-16 sm:py-24">
+      <main className="mx-auto max-w-2xl px-5 pb-20 pt-36 sm:pb-24 sm:pt-44">
         <p className="surtitre text-cuivre-fonce">Carte cadeau</p>
-        <h1 className="mt-3 text-4xl">Merci, c’est offert.</h1>
+        <h1 className="titre mt-3 text-5xl text-nuit">Merci, c’est offert.</h1>
 
         {montant !== null ? (
           <div className="mt-6 space-y-4 text-lg">
@@ -80,7 +77,6 @@ export default async function PageMerci({ searchParams }: { searchParams: Promis
           </a>
         </div>
       </main>
-      <PiedDePage />
     </>
   );
 }

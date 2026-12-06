@@ -1,30 +1,27 @@
 import type { Metadata } from "next";
-import { EnTete } from "@/components/EnTete";
-import { PiedDePage } from "@/components/PiedDePage";
 import { MAISON } from "@/lib/maison";
 
 export const metadata: Metadata = { title: "Conditions de vente des cartes cadeaux" };
 
 /*
  * PROJET À FAIRE RELIRE PAR UN JURISTE AVANT LA MISE EN VENTE.
- * Les mentions entre crochets sont à compléter par le restaurant.
+ * Reste à compléter : le médiateur de la consommation (article 10).
  * Le droit de rétractation est rédigé dans le sens le plus protecteur pour le
  * client, en attendant l'avis du juriste (voir le cahier des charges).
  */
 export default function PageConditions() {
   return (
     <>
-      <EnTete />
-      <main className="mx-auto max-w-3xl px-5 py-14 sm:py-20">
+      <main className="mx-auto max-w-3xl px-5 pb-20 pt-36 sm:px-8">
         <p className="surtitre text-cuivre-fonce">Cartes cadeaux</p>
-        <h1 className="mt-3 text-3xl sm:text-4xl">Conditions de vente</h1>
+        <h1 className="titre mt-3 text-5xl text-nuit">Conditions de vente</h1>
 
         <div className="mt-10 space-y-8 leading-relaxed [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:text-anthracite">
           <section>
             <h2>1. Vendeur</h2>
             <p>
-              Les cartes cadeaux sont émises par [raison sociale], exploitant le {MAISON.nom}, {MAISON.adresse}, {MAISON.ville}, SIRET [numéro],
-              téléphone {MAISON.telephone}.
+              Les cartes cadeaux sont émises par {MAISON.societe.raison}, {MAISON.societe.forme}, exploitant le {MAISON.nom}, {MAISON.adresse},
+              {MAISON.ville}, SIRET {MAISON.societe.siret}, TVA {MAISON.societe.tva}, téléphone {MAISON.telephone}, e-mail {MAISON.email}.
             </p>
           </section>
 
@@ -104,7 +101,6 @@ export default function PageConditions() {
           </section>
         </div>
       </main>
-      <PiedDePage />
     </>
   );
 }

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { EnTete } from "@/components/EnTete";
-import { PiedDePage } from "@/components/PiedDePage";
 import { FormulaireOffrir } from "./FormulaireOffrir";
 import { lireReglages } from "@/lib/reglages";
 import { aujourdhuiParis } from "@/lib/dates";
@@ -22,7 +20,6 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <EnTete />
       <main>
         <section className="relative isolate overflow-hidden bg-nuit text-white">
           <Image
@@ -33,9 +30,9 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
             sizes="100vw"
             className="-z-10 object-cover opacity-45"
           />
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 pb-16 pt-36 sm:pb-24 sm:pt-44">
             <p className="surtitre text-white/80">Carte cadeau</p>
-            <h1 className="mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl">Offrez un repas face à l’étang de Montady</h1>
+            <h1 className="titre mt-4 max-w-3xl text-5xl sm:text-7xl">Offrez un repas face à l’étang de Montady</h1>
             <p className="mt-4 max-w-xl text-lg text-white/85">
               Le montant que vous voulez, une carte envoyée par e-mail en quelques minutes, valable {reglages.dureeValiditeMois} mois sur
               toute la carte.
@@ -80,7 +77,6 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
           </div>
         </section>
       </main>
-      <PiedDePage />
     </>
   );
 }

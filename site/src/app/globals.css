@@ -18,8 +18,12 @@
   --color-trait: #e4ddd5;
   --color-ok: #3f6b4a;
   --color-alerte: #a3342b;
+  --color-or: #c9a037;
+  --color-or-pale: #e8d5a3;
 
   --font-sans: "Century Gothic", CenturyGothic, AppleGothic, "Jost Variable", ui-sans-serif, sans-serif;
+  /* Titres : un garamond élégant, pour la touche « maison de cuisine ». */
+  --font-titre: "Cormorant Garamond Variable", "Cormorant Garamond", Garamond, Georgia, serif;
 
   --ease-douce: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -49,6 +53,42 @@
 }
 
 @layer components {
+  .titre {
+    font-family: var(--font-titre);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  .lien-trait {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-douce);
+  }
+  .lien-trait:hover,
+  .lien-trait[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  .filet {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--color-cuivre);
+  }
+
+  .btn-clair {
+    background: transparent;
+    color: white;
+    border: 1px solid rgb(255 255 255 / 0.55);
+  }
+  .btn-clair:hover:not(:disabled) {
+    background: white;
+    color: var(--color-nuit);
+  }
+
   .surtitre {
     font-size: 0.75rem;
     letter-spacing: 0.22em;
@@ -106,7 +146,27 @@
   }
 }
 
+/* Apparition douce au défilement (voir components/Apparition.tsx). */
+.apparition {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.1s var(--ease-douce), transform 1.1s var(--ease-douce);
+}
+.apparition.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes zoom-lent {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.zoom-lent {
+  animation: zoom-lent 9s var(--ease-douce) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .apparition { opacity: 1; transform: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

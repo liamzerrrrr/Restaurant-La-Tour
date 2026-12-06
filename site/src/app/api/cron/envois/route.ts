@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { supabaseService } from "@/lib/supabase/serveur";
 import { envoyerCeQuiReste, type LigneBon } from "@/lib/emission";
 import { env } from "@/lib/env";
+import { envoisResaDuMatin } from "@/lib/resa";
 
 /**
- * Chaque matin : envoie aux bénéficiaires les bons programmés pour aujourd'hui
- * (par exemple le 25 décembre). Appelé par la tâche planifiée de l'hébergeur,
+ * Chaque matin : envoie les cartes cadeaux programmées pour aujourd'hui, les
+ * rappels des réservations de demain et les invitations à laisser un avis. Appelé par la tâche planifiée de l'hébergeur,
  * qui présente le secret CRON_SECRET.
  */
 export async function GET(requete: Request) {
@@ -27,5 +28,11 @@ export async function GET(requete: Request) {
     }
   }
 
-  return NextResponse.json({ envoyes: bons.length - echecs.length, echecs }, { status: echecs.length ? 500 : 200 });
+  // Réservations : rappel la veille, invitation à laisser un avis le lendemain.
+  const resa = await envoisResaDuMatin();
+
+  return NextResponse.json(
+    { cartes: { envoyees: bons.length - echecs.length, echecs }, reservations: resa },
+    { status: echecs.length || resa.echecs ? 500 : 200 },
+  );
 }

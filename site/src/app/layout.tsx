@@ -3,16 +3,19 @@ import type { Metadata, Viewport } from "next";
 // prend le relais sur les appareils qui ne l'ont pas. Auto-hébergée : aucun
 // appel à Google Fonts, donc rien à déclarer au titre du RGPD.
 import "@fontsource-variable/jost";
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "https://offrir.latourdemontady.com"),
+  metadataBase: new URL(process.env.SITE_URL ?? "https://www.latourdemontady.com"),
   title: {
     default: "Restaurant La Tour — Montady",
     template: "%s — Restaurant La Tour, Montady",
   },
   description:
-    "Cuisine de saison face à l’étang de Montady, près de Béziers. Offrez un repas au Restaurant La Tour avec une carte cadeau envoyée par e-mail.",
+    "Cuisine de saison du chef Tony Mattu, face à l’étang de Montady, près de Béziers. Réservez votre table en ligne ou offrez une carte cadeau.",
+  openGraph: { type: "website", locale: "fr_FR", siteName: "Restaurant La Tour", images: ["/images/og-image.jpg"] },
 };
 
 export const viewport: Viewport = {

@@ -135,3 +135,70 @@ ${bouton(lien, "Choisir un mot de passe")}
 <p style="font-size:13px;color:#6b6b6b">Ce lien expire dans une heure. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : rien ne change.</p>`),
   };
 }
+
+// ---------------------------------------------------------------------------
+//  Contact
+// ---------------------------------------------------------------------------
+
+export function emailDemandeContact(d: { type: "message" | "devis"; nom: string; email: string; telephone: string; prestation: string; personnes: string; date: string; message: string }) {
+  const lignes = [
+    ["Nom", d.nom],
+    ["E-mail", d.email],
+    ["Téléphone", d.telephone],
+    ...(d.type === "devis" ? [["Prestation", d.prestation], ["Personnes", d.personnes], ["Date prévue", d.date ? dateLongue(d.date) : ""]] : []),
+  ].filter(([, v]) => v);
+  return {
+    sujet: d.type === "devis" ? `Demande de devis : ${d.prestation || "événement"}${d.personnes ? `, ${d.personnes} pers.` : ""}` : `Message de ${d.nom} (site)`,
+    html: gabarit(`<p><strong>${d.type === "devis" ? "Nouvelle demande de devis" : "Nouveau message"}</strong> depuis le site.</p>
+<table style="font-size:14px;border-collapse:collapse">${lignes.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b6b6b">${k}</td><td style="padding:4px 0">${echapper(v)}</td></tr>`).join("")}</table>
+<p style="margin-top:20px;padding:16px;background:#f6f1ec;white-space:pre-wrap">${echapper(d.message)}</p>
+<p style="font-size:13px;color:#6b6b6b">Répondez directement à cet e-mail pour écrire au client.</p>`),
+  };
+}
+
+// ---------------------------------------------------------------------------
+//  Réservations
+// ---------------------------------------------------------------------------
+
+type InfosResa = { nom: string; jour: string; heure: string; couverts: number; message: string | null };
+const quand = (r: InfosResa) =>
+  `${new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${r.jour}T12:00:00Z`))} à ${r.heure.slice(0, 5).replace(":", " h ")}`;
+const recap = (r: InfosResa) =>
+  `<p style="margin:24px 0;padding:20px;border:1px solid #b47c51;text-align:center">
+<span style="font-size:11px;letter-spacing:3px;color:#8a5a36">VOTRE TABLE</span><br>
+<span style="font-family:Georgia,serif;font-size:24px">${quand(r)}</span><br>
+<span style="font-size:15px">${r.couverts} personne${r.couverts > 1 ? "s" : ""} · au nom de ${echapper(r.nom)}</span></p>`;
+
+export function emailConfirmationResa(r: InfosResa, lien: string, modifiee: boolean) {
+  return {
+    sujet: modifiee ? `Réservation modifiée : ${quand(r)}` : `Votre table est réservée : ${quand(r)}`,
+    html: gabarit(`<p>Bonjour ${echapper(r.nom)},</p>
+<p>${modifiee ? "Votre réservation a bien été modifiée." : "Merci, votre réservation est confirmée. Nous avons hâte de vous recevoir."}</p>
+${recap(r)}
+${r.message ? `<p style="font-size:14px;color:#6b6b6b">Votre message : « ${echapper(r.message)} »</p>` : ""}
+${bouton(lien, "Modifier ou annuler")}
+<p style="font-size:13px;color:#6b6b6b">Un empêchement ? Prévenez-nous en un clic avec le bouton ci-dessus, ou appelez-nous au ${MAISON.telephone} : votre table pourra profiter à d’autres.</p>`),
+  };
+}
+
+export function emailRappelResa(r: InfosResa, lien: string) {
+  return {
+    sujet: `À demain ! Votre table à La Tour, ${r.heure.slice(0, 5).replace(":", " h ")}`,
+    html: gabarit(`<p>Bonjour ${echapper(r.nom)},</p>
+<p>Petit rappel : nous vous attendons demain.</p>
+${recap(r)}
+${bouton(lien, "Modifier ou annuler")}
+<p style="font-size:13px;color:#6b6b6b">${MAISON.adresse}, ${MAISON.ville}. Pour un service de qualité, la dernière commande est prise à 13 h 15 le midi et à 20 h 30 le soir.</p>`),
+  };
+}
+
+export function emailAvisResa(r: InfosResa, lienAvis: string) {
+  return {
+    sujet: "Merci pour votre visite à La Tour",
+    html: gabarit(`<p>Bonjour ${echapper(r.nom)},</p>
+<p>Merci d’être venus hier. Toute l’équipe espère que vous avez passé un bon moment.</p>
+<p>Votre avis compte beaucoup pour un restaurant de village comme le nôtre : il aide d’autres gourmands à nous trouver. Avez-vous une minute pour le partager ?</p>
+${bouton(lienAvis, "Donner mon avis sur Google")}
+<p style="font-size:13px;color:#6b6b6b">Une remarque à nous faire directement ? Répondez simplement à cet e-mail ou appelez-nous au ${MAISON.telephone}.</p>`),
+  };
+}

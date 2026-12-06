@@ -9,13 +9,13 @@ export function FormulaireConnexion({ suite }: { suite: string }) {
   const message = etat.erreur ?? etatOubli.erreur;
 
   return (
-    <form action={connecter} className="space-y-5">
+    <form action={connecter} className="space-y-5" key={(etat.email ?? "") + (etatOubli.email ?? "")}>
       <input type="hidden" name="suite" value={suite} />
       <div>
         <label htmlFor="email" className="mb-1.5 block text-sm">
           E-mail
         </label>
-        <input id="email" name="email" type="email" autoComplete="username" required className="champ" />
+        <input id="email" name="email" type="email" autoComplete="username" required className="champ" defaultValue={etat.email ?? etatOubli.email} />
       </div>
       <div>
         <label htmlFor="motDePasse" className="mb-1.5 block text-sm">
