@@ -79,12 +79,12 @@
     background: var(--color-cuivre);
   }
 
-  .btn-clair {
+  .btn.btn-clair {
     background: transparent;
     color: white;
     border: 1px solid rgb(255 255 255 / 0.55);
   }
-  .btn-clair:hover:not(:disabled) {
+  .btn.btn-clair:hover:not(:disabled) {
     background: white;
     color: var(--color-nuit);
   }
@@ -135,13 +135,13 @@
     cursor: not-allowed;
   }
 
-  .btn-contour {
+  .btn.btn-contour {
     background: transparent;
     color: var(--color-anthracite);
     border: 1px solid var(--color-trait);
   }
 
-  .btn-contour:hover:not(:disabled) {
+  .btn.btn-contour:hover:not(:disabled) {
     background: var(--color-creme);
   }
 }

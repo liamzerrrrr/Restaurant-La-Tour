@@ -124,7 +124,7 @@ export function Reservateur({
               >
                 ‹
               </button>
-              <p className="titre text-2xl capitalize text-nuit" aria-live="polite">
+              <p className="titre text-2xl text-nuit first-letter:uppercase" aria-live="polite">
                 {nomMois(mois)}
               </p>
               <button

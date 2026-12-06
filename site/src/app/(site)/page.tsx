@@ -41,7 +41,7 @@ export default function Accueil() {
         <div className="mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
           <p className="surtitre text-or">Montady · Hérault</p>
           <h1 className="titre mt-5 max-w-4xl text-[3.4rem] sm:text-8xl">
-            Une table face <em className="text-or-pale">à l’étang</em>
+            Une table face <em className="whitespace-nowrap text-or-pale">à l’étang</em>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
             La cuisine de saison du chef {MAISON.chef}, au pied de la tour, à dix minutes de Béziers.
@@ -166,7 +166,7 @@ export default function Accueil() {
 
       {/* ------------------------------------------------------------ L'étang */}
       <section className="relative isolate overflow-hidden text-white">
-        <Image src="/images/og-image.jpg" alt="Vue de la terrasse vers la plaine de l’étang de Montady" fill sizes="100vw" className="-z-20 object-cover" />
+        <Image src="/images/terrasse.jpg" alt="Une table dressée au soleil sur la terrasse" fill sizes="100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-nuit-profond/65" aria-hidden />
         <div className="mx-auto max-w-7xl px-5 py-32 sm:px-8 sm:py-44">
           <Apparition className="max-w-2xl">

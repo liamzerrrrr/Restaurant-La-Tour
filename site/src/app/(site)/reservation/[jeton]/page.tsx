@@ -48,11 +48,17 @@ export default async function PageReservation({
       <div className="mx-auto max-w-3xl px-5 pb-24 pt-36 sm:px-8 sm:pt-44">
         <p className="surtitre text-cuivre-fonce">Restaurant La Tour</p>
         <h1 className="titre mt-4 text-5xl text-nuit sm:text-6xl">{titre}</h1>
-        {q.nouvelle && r.email && <p className="mt-4 text-lg">Une confirmation vient de partir à {r.email}.</p>}
+        {q.nouvelle && r.email && (
+          <p className="mt-4 text-lg">
+            {r.confirmation_le
+              ? `Une confirmation vient de partir à ${r.email}.`
+              : "Votre table est enregistrée. Gardez cette page : son adresse vous permet de modifier ou d’annuler."}
+          </p>
+        )}
         {q.annulee && <p className="mt-4 text-lg">Merci de nous avoir prévenus. Votre table est libérée pour d’autres convives.</p>}
 
         <section className={`mt-10 bg-white p-8 sm:p-10 ${r.statut === "annulee" ? "opacity-60" : ""}`}>
-          <p className="titre text-3xl capitalize text-nuit sm:text-4xl">{dateLongue(r.jour)}</p>
+          <p className="titre text-3xl text-nuit first-letter:uppercase sm:text-4xl">{dateLongue(r.jour)}</p>
           <p className="titre mt-1 text-3xl text-cuivre-fonce">{heureCourte(r.heure)}</p>
           <dl className="mt-8 grid gap-4 text-sm sm:grid-cols-3">
             <div>

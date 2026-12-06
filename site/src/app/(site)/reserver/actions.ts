@@ -47,13 +47,31 @@ const schema = z.object({
     .regex(/^[+\d][\d\s.-]{7,20}$/, "Numéro de téléphone invalide."),
   email: z.string().trim().toLowerCase().email("Adresse e-mail invalide."),
   message: z.string().trim().max(400, "400 caractères au plus.").optional().default(""),
-  jeton: z.string().max(64).optional().default(""),
 });
+
+// Modification par le lien : seuls la date, l'heure et le nombre changent.
+const schemaModification = z.object({ jour: date, heure, couverts: z.coerce.number().int().min(1).max(30), jeton: z.string().min(16).max(64) });
 
 export async function envoyerReservation(_: EtatReservation, form: FormData): Promise<EtatReservation> {
   if (String(form.get("site") ?? "")) redirect("/reserver"); // robot
 
-  const r = schema.safeParse(Object.fromEntries(["jour", "heure", "couverts", "nom", "telephone", "email", "message", "jeton"].map((k) => [k, String(form.get(k) ?? "")])));
+  if (form.get("jeton")) {
+    const m = schemaModification.safeParse(Object.fromEntries(["jour", "heure", "couverts", "jeton"].map((k) => [k, String(form.get(k) ?? "")])));
+    if (!m.success) return { erreur: "Choisissez une date et une heure." };
+    const reglages = await lireReglagesResa();
+    if (m.data.couverts > reglages.maxCouverts) return { erreur: `Au-delà de ${reglages.maxCouverts} personnes, appelez-nous.` };
+    const { data, error } = await supabaseService().rpc("modifier_par_jeton", {
+      p_jeton: m.data.jeton,
+      p_jour: m.data.jour,
+      p_heure: m.data.heure,
+      p_couverts: m.data.couverts,
+    });
+    if (error) return { erreur: error.message };
+    await envoyerConfirmation(data as Reservation, true);
+    redirect(`/reservation/${m.data.jeton}?modifiee=1`);
+  }
+
+  const r = schema.safeParse(Object.fromEntries(["jour", "heure", "couverts", "nom", "telephone", "email", "message"].map((k) => [k, String(form.get(k) ?? "")])));
   if (!r.success) {
     const champs: Record<string, string> = {};
     for (const i of r.error.issues) champs[String(i.path[0])] ??= i.message;
@@ -65,14 +83,6 @@ export async function envoyerReservation(_: EtatReservation, form: FormData): Pr
   if (o.jour < aujourdhuiParis()) return { erreur: "Cette date est passée." };
 
   const db = supabaseService();
-  if (o.jeton) {
-    // Modification d'une réservation existante (les coordonnées ne changent pas ici).
-    const { data, error } = await db.rpc("modifier_par_jeton", { p_jeton: o.jeton, p_jour: o.jour, p_heure: o.heure, p_couverts: o.couverts });
-    if (error) return { erreur: error.message };
-    await envoyerConfirmation(data as Reservation, true);
-    redirect(`/reservation/${o.jeton}?modifiee=1`);
-  }
-
   const { data, error } = await db.rpc("reserver_en_ligne", {
     p_jour: o.jour,
     p_heure: o.heure,
