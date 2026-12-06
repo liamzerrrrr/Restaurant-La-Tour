@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Identité de la maison, relevée sur latourdemontady.com (décembre 2026) :
+   cuivre des boutons et des titres, anthracite du texte, gris nuit des
+   bandeaux, Century Gothic partout. Le cuivre d'origine contraste à 3,5 pour 1
+   sur blanc : réservé aux grands textes et aux boutons. Les petits textes
+   cuivrés prennent la déclinaison foncée (5,8 pour 1).
+   ========================================================================== */
+@theme {
+  --color-cuivre: #b47c51;
+  --color-cuivre-fonce: #8a5a36;
+  --color-cuivre-pale: #e9d8c8;
+  --color-anthracite: #40403f;
+  --color-nuit: #33373d;
+  --color-nuit-profond: #24272b;
+  --color-creme: #f6f1ec;
+  --color-trait: #e4ddd5;
+  --color-ok: #3f6b4a;
+  --color-alerte: #a3342b;
+
+  --font-sans: "Century Gothic", CenturyGothic, AppleGothic, "Jost Variable", ui-sans-serif, sans-serif;
+
+  --ease-douce: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: white;
+    color: var(--color-anthracite);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cuivre);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-cuivre);
+    color: white;
+  }
+}
+
+@layer components {
+  .surtitre {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .champ {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--color-trait);
+    background: white;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    color: var(--color-anthracite);
+    transition: border-color 0.2s var(--ease-douce);
+  }
+
+  .champ:focus {
+    outline: none;
+    border-color: var(--color-cuivre);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    background: var(--color-cuivre);
+    color: white;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.3s var(--ease-douce), transform 0.3s var(--ease-douce);
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--color-cuivre-fonce);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-contour {
+    background: transparent;
+    color: var(--color-anthracite);
+    border: 1px solid var(--color-trait);
+  }
+
+  .btn-contour:hover:not(:disabled) {
+    background: var(--color-creme);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

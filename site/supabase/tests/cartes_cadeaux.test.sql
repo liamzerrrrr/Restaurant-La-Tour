@@ -110,7 +110,7 @@ select (emettre_bon_en_ligne('cs_test_3', 'pi_3', 10000, 'Paul', 'paul@exemple.f
         'Hugo', 'hugo@exemple.fr', null, 'beneficiaire', aujourdhui_paris() + 10)).id as bon5 \gset
 select pg_temp.verifier((select count(*) from bons_a_envoyer() where id = :'bon4') = 1, 'bon du jour à envoyer');
 select pg_temp.verifier((select count(*) from bons_a_envoyer() where id = :'bon5') = 0, 'bon daté de dans 10 jours : pas encore');
-select marquer_envoye(:'bon4');
+select marquer_email(:'bon4', 'remise');
 select pg_temp.verifier((select count(*) from bons_a_envoyer() where id = :'bon4') = 0, 'un bon envoyé ne repart pas');
 reset role;
 

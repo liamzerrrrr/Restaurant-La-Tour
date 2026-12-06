@@ -135,7 +135,9 @@ create table cartes_cadeaux (
 
   envoyer_a            destinataire_envoi not null default 'acheteur',
   date_envoi           date,
-  envoye_le            timestamptz,
+  envoye_le            timestamptz,          -- bon remis à son détenteur (acheteur ou bénéficiaire)
+  confirmation_le      timestamptz,          -- confirmation d'achat envoyée à l'acheteur
+  notif_gerants_le     timestamptz,          -- vente signalée aux gérants
 
   achete_le            timestamptz not null default now(),
   expire_le            date not null,
@@ -363,13 +365,25 @@ as $$
    order by achete_le;
 $$;
 
-create or replace function marquer_envoye(p_bon uuid)
+-- Chaque e-mail n'est noté envoyé qu'après réussite : une confirmation Stripe
+-- rejouée ne renvoie que ce qui n'est pas encore parti.
+create or replace function marquer_email(p_bon uuid, p_type text)
 returns void
-language sql
+language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
-  update cartes_cadeaux set envoye_le = now() where id = p_bon and envoye_le is null;
+begin
+  if p_type = 'remise' then
+    update cartes_cadeaux set envoye_le = now() where id = p_bon and envoye_le is null;
+  elsif p_type = 'confirmation' then
+    update cartes_cadeaux set confirmation_le = now() where id = p_bon and confirmation_le is null;
+  elsif p_type = 'gerants' then
+    update cartes_cadeaux set notif_gerants_le = now() where id = p_bon and notif_gerants_le is null;
+  else
+    raise exception 'Type d''e-mail inconnu : %', p_type;
+  end if;
+end;
 $$;
 
 -- --------------------------------------------------------------------------
@@ -657,4 +671,4 @@ grant execute on function statut_affiche(cartes_cadeaux), aujourdhui_paris() to 
 
 -- Réservées au serveur du site.
 grant execute on function emettre_bon_en_ligne(text, text, int, text, text, text, text, text, destinataire_envoi, date) to service_role;
-grant execute on function bons_a_envoyer(), marquer_envoye(uuid) to service_role;
+grant execute on function bons_a_envoyer(), marquer_email(uuid, text) to service_role;
