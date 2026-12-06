@@ -9,3 +9,9 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+
+# Moteur Next.js de Netlify (pages dynamiques, API, middleware). Déclaré
+# explicitement : le site vit dans un sous-dossier, la détection automatique
+# ne le trouve pas.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
