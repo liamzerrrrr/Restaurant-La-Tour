@@ -7,4 +7,4 @@ P="psql -U ${PGUSER:-postgres} -X -q -v ON_ERROR_STOP=1"
 $P -d postgres -c "drop database if exists latour_test" -c "create database latour_test" >/dev/null
 $P -d latour_test -f tests/shim_supabase_local.sql >/dev/null
 for f in migrations/*.sql; do $P -d latour_test -f "$f" >/dev/null; done
-$P -d latour_test -f tests/cartes_cadeaux.test.sql 2>&1 | sed -n 's/.*NOTICE:  //p; /ERROR/p; /^---/p'
+for t in tests/*.test.sql; do $P -d latour_test -f "$t" 2>&1 | sed -n "s/.*NOTICE:  //p; /ERROR/p; /^---/p"; done
