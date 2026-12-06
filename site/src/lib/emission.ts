@@ -132,3 +132,24 @@ export async function envoyerCeQuiReste(bon: LigneBon) {
     await marquer("gerants");
   }
 }
+
+/** Colonnes à lire pour reconstituer un bon (PDF, e-mails). */
+export const COLONNES_BON =
+  "id, code, montant_centimes, acheteur_nom, acheteur_email, beneficiaire_nom, beneficiaire_email, message, envoyer_a, date_envoi, expire_le, envoye_le, confirmation_le, notif_gerants_le";
+
+export { nomFichier as nomFichierBon };
+
+/**
+ * Envoi manuel depuis le back-office : vente au comptoir, ou renvoi à la
+ * demande d'un client qui n'a rien reçu. Le message est celui du détenteur.
+ */
+export async function envoyerBonA(bon: LigneBon, email: string, nom: string | null) {
+  const pour = bon.envoyer_a === "beneficiaire" && email === bon.beneficiaire_email ? "beneficiaire" : "acheteur";
+  const { sujet, html } = emailRemise(infos(bon), pour);
+  await envoyerEmail({
+    a: [{ email, nom }],
+    sujet,
+    html,
+    piecesJointes: [{ nom: nomFichier(bon), contenu: await pdfDuBon(bon) }],
+  });
+}

@@ -153,3 +153,19 @@ describe("e-mails", () => {
     expect(html).toContain("LT-7KQ2-M9XA");
   });
 });
+
+import { bornesMois, minuitParis, nomMois } from "@/lib/periode";
+
+describe("périodes du registre", () => {
+  it("minuit à Paris en hiver et en été", () => {
+    expect(minuitParis("2026-12-01").toISOString()).toBe("2026-11-30T23:00:00.000Z");
+    expect(minuitParis("2027-07-01").toISOString()).toBe("2027-06-30T22:00:00.000Z");
+  });
+  it("bornes d'un mois, décembre compris", () => {
+    expect(bornesMois("2026-12")).toEqual({ du: "2026-12-01", au: "2026-12-31", lendemain: "2027-01-01" });
+    expect(bornesMois("2028-02").au).toBe("2028-02-29");
+  });
+  it("nomme le mois en français", () => {
+    expect(nomMois("2026-12")).toBe("décembre 2026");
+  });
+});

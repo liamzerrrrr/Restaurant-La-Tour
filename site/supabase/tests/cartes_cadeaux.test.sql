@@ -114,4 +114,34 @@ select marquer_email(:'bon4', 'remise');
 select pg_temp.verifier((select count(*) from bons_a_envoyer() where id = :'bon4') = 0, 'un bon envoyé ne repart pas');
 reset role;
 
+
+\echo '--- 7. Back-office : synthèse, renvoi, journal, équipe'
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+select synthese_bons(aujourdhui_paris(), aujourdhui_paris()) as syn \gset
+select pg_temp.verifier((:'syn'::jsonb->>'vendus_nb')::int = (select count(*) from cartes_cadeaux where statut <> 'annule'), 'synthèse : bons vendus du jour, hors annulés');
+select pg_temp.verifier((:'syn'::jsonb->>'utilises_centimes')::int = (select sum(montant_centimes) from cartes_cadeaux where statut = 'utilise'), 'synthèse : montant encaissé du jour');
+select pg_temp.verifier((:'syn'::jsonb->>'encours_centimes')::int = (select sum(montant_centimes) from cartes_cadeaux where statut = 'actif' and expire_le > aujourdhui_paris()), 'synthèse : encours en fin de journée');
+select pg_temp.verifier(pg_temp.erreur_de($$select synthese_bons('2027-01-02', '2027-01-01')$$) = 'Période invalide.', 'synthèse : période à l''envers refusée');
+select noter_renvoi(:'bon4', ' Julie@Exemple.fr ');
+select pg_temp.verifier(pg_temp.erreur_de(format('select noter_renvoi(%L, %L)', :'bon2', 'x@y.fr')) = 'Seul un bon actif peut être renvoyé.', 'pas de renvoi d''un bon annulé');
+select pg_temp.verifier((select count(*) from journal_du_bon(:'bon4')) = 0, 'la salle ne lit pas le journal');
+select pg_temp.verifier(pg_temp.erreur_de($$update equipe set role = 'gerant'$$) is null and (select role from equipe where nom = 'Marie') = 'salle', 'la salle ne peut pas se promouvoir');
+reset role;
+
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000c';
+select pg_temp.verifier(pg_temp.erreur_de($$select synthese_bons(current_date, current_date)$$) like 'Accès réservé%', 'synthèse refusée hors équipe');
+reset role;
+
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.verifier((select qui = 'Marie' and details->>'email' = 'julie@exemple.fr' from journal_du_bon(:'bon4') where action = 'renvoi_email'), 'le gérant voit qui a renvoyé et vers où');
+select pg_temp.verifier(pg_temp.erreur_de($$update equipe set actif = false where nom = 'Tony'$$) = 'Il doit rester au moins un gérant actif.', 'le dernier gérant ne peut pas se désactiver');
+select pg_temp.verifier(pg_temp.erreur_de($$update equipe set role = 'gerant' where nom = 'Marie'$$) is null, 'le gérant nomme une seconde gérante');
+select pg_temp.verifier(pg_temp.erreur_de($$update equipe set actif = false where nom = 'Tony'$$) is null, 'avec deux gérants, l''un peut partir');
+reset role;
+update equipe set actif = true, role = 'gerant' where nom = 'Tony';
+update equipe set role = 'salle' where nom = 'Marie';
+
 \echo '--- tous les tests séquentiels sont passés'

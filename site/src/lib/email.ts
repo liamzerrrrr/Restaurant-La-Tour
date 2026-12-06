@@ -107,3 +107,31 @@ Bénéficiaire : ${bon.beneficiaireNom ? echapper(bon.beneficiaireNom) : "—"}<
 Valable jusqu’au ${dateLongue(bon.expireLe)}</p>`),
   };
 }
+
+// ---------------------------------------------------------------------------
+//  Comptes de l'équipe
+// ---------------------------------------------------------------------------
+
+const bouton = (lien: string, texte: string) =>
+  `<p style="margin:28px 0;text-align:center"><a href="${lien}" style="display:inline-block;background:#b47c51;color:#ffffff;text-decoration:none;padding:14px 28px;font-size:14px;letter-spacing:2px;text-transform:uppercase">${texte}</a></p>`;
+
+export function emailInvitation(nom: string, invitePar: string, lien: string) {
+  return {
+    sujet: "Votre accès à l’espace équipe La Tour",
+    html: gabarit(`<p>Bonjour ${echapper(nom)},</p>
+<p>${echapper(invitePar)} vous donne accès à l’espace équipe du restaurant : validation des cartes cadeaux en salle et registre des bons.</p>
+<p>Choisissez votre mot de passe pour activer votre compte :</p>
+${bouton(lien, "Activer mon compte")}
+<p style="font-size:13px;color:#6b6b6b">Ce lien est personnel et expire dans 24 heures. Si vous n’attendiez pas cet e-mail, ignorez-le.</p>`),
+  };
+}
+
+export function emailMotDePasse(lien: string) {
+  return {
+    sujet: "Nouveau mot de passe — espace équipe La Tour",
+    html: gabarit(`<p>Bonjour,</p>
+<p>Vous avez demandé à changer le mot de passe de votre accès à l’espace équipe.</p>
+${bouton(lien, "Choisir un mot de passe")}
+<p style="font-size:13px;color:#6b6b6b">Ce lien expire dans une heure. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : rien ne change.</p>`),
+  };
+}
