@@ -1,0 +1,11 @@
+# Déploiement Netlify. Dans Netlify, le dossier de base du site est « site ».
+# Le runtime Next.js de Netlify est détecté automatiquement (pages, API,
+# middleware du back-office).
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
