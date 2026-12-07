@@ -7,7 +7,7 @@ import { dateLongue } from "@/lib/dates";
 type Destinataire = { email: string; nom?: string | null };
 type PieceJointe = { nom: string; contenu: Uint8Array };
 
-/** Envoi par l'API transactionnelle de Brevo. Lève une erreur si Brevo refuse. */
+/** Envoi par l'API de Resend. Lève une erreur si Resend refuse. */
 export async function envoyerEmail(options: {
   a: Destinataire[];
   sujet: string;
@@ -15,22 +15,22 @@ export async function envoyerEmail(options: {
   repondreA?: string;
   piecesJointes?: PieceJointe[];
 }) {
-  const reponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+  const reponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { "api-key": env.brevoApiKey(), "content-type": "application/json", accept: "application/json" },
+    headers: { authorization: `Bearer ${env.resendApiKey()}`, "content-type": "application/json" },
     body: JSON.stringify({
-      sender: { name: MAISON.nom, email: env.emailExpediteur() },
-      to: options.a.map((d) => ({ email: d.email, ...(d.nom ? { name: d.nom } : {}) })),
-      ...(options.repondreA ? { replyTo: { email: options.repondreA } } : {}),
+      from: `${MAISON.nom} <${env.emailExpediteur()}>`,
+      to: options.a.map((d) => (d.nom ? `${d.nom.replace(/[<>",]/g, "")} <${d.email}>` : d.email)),
+      ...(options.repondreA ? { reply_to: options.repondreA } : {}),
       subject: options.sujet,
-      htmlContent: options.html,
+      html: options.html,
       ...(options.piecesJointes?.length
-        ? { attachment: options.piecesJointes.map((p) => ({ name: p.nom, content: Buffer.from(p.contenu).toString("base64") })) }
+        ? { attachments: options.piecesJointes.map((p) => ({ filename: p.nom, content: Buffer.from(p.contenu).toString("base64") })) }
         : {}),
     }),
   });
   if (!reponse.ok) {
-    throw new Error(`Brevo a refusé l'envoi (${reponse.status}) : ${await reponse.text()}`);
+    throw new Error(`Resend a refusé l'envoi (${reponse.status}) : ${await reponse.text()}`);
   }
 }
 

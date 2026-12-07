@@ -17,7 +17,7 @@ export const env = {
   supabaseServiceKey: () => lire("SUPABASE_SERVICE_ROLE_KEY"),
   stripeSecretKey: () => lire("STRIPE_SECRET_KEY"),
   stripeWebhookSecret: () => lire("STRIPE_WEBHOOK_SECRET"),
-  brevoApiKey: () => lire("BREVO_API_KEY"),
+  resendApiKey: () => lire("RESEND_API_KEY"),
   emailExpediteur: () => lire("EMAIL_EXPEDITEUR"),
   emailGerants: () => (process.env.EMAIL_GERANTS ?? "").split(",").map((e) => e.trim()).filter(Boolean),
   cronSecret: () => lire("CRON_SECRET"),

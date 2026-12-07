@@ -88,7 +88,7 @@ export default function PageConditions() {
               Les noms et adresses e-mail saisis servent uniquement à émettre, envoyer et contrôler la carte. Ils sont conservés trois ans
               après la fin de validité de la carte, pour les besoins comptables, puis supprimés. Vous pouvez y accéder ou en demander
               l’effacement en écrivant au restaurant. Prestataires : Stripe (paiement), Supabase (hébergement des données, en France), Netlify
-              (hébergement du site), Brevo (envoi des e-mails).
+              (hébergement du site), Resend (envoi des e-mails).
             </p>
           </section>
 

@@ -4,7 +4,7 @@ import { env } from "@/lib/env";
 
 /**
  * Liens d'activation et de mot de passe, générés par le serveur et envoyés
- * par nos soins (Brevo, aux couleurs de la maison). Le lien pointe vers
+ * par nos soins (Resend, aux couleurs de la maison). Le lien pointe vers
  * /auth/confirmer avec un jeton à usage unique que la route vérifie : aucun
  * modèle d'e-mail à configurer côté Supabase.
  */

@@ -37,7 +37,7 @@ export default function PageConfidentialite() {
           <h2>Qui y a accès</h2>
           <p>
             L’équipe du restaurant et nos prestataires techniques, chacun pour sa mission : Netlify (hébergement du site), Supabase
-            (base de données, Union européenne), Stripe (paiement), Brevo (envoi des e-mails). Aucune donnée n’est vendue ni utilisée pour de la
+            (base de données, Union européenne), Stripe (paiement), Resend (envoi des e-mails). Aucune donnée n’est vendue ni utilisée pour de la
             publicité.
           </p>
         </section>
