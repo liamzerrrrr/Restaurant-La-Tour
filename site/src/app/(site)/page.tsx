@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Apparition } from "@/components/Apparition";
 import { DefilementMenus } from "@/components/DefilementMenus";
+import { VideoPresentation } from "@/components/VideoPresentation";
 import { Ornement } from "@/components/Signature";
 import { HORAIRES, MAISON } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
@@ -33,7 +34,7 @@ export default function Accueil() {
       <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-nuit text-creme">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/images/photos/terrasse-panoramique-restaurant-la-tour-montady.webp"
+            src="/images/photos/terrasse-panoramique-vue-etang-restaurant-la-tour.webp"
             alt="La terrasse couverte du Restaurant La Tour, tables dressées face à la plaine de Montady"
             fill
             priority
@@ -124,17 +125,12 @@ export default function Accueil() {
             <h2 className="titre mt-5 text-4xl sm:text-5xl">La Tour, face à l’étang de Montady</h2>
           </Apparition>
           <Apparition delai={150} className="mt-12">
-            <video
-              controls
-              playsInline
-              preload="none"
+            <VideoPresentation
               poster="/images/photos/video-presentation-restaurant-la-tour.webp"
-              className="aspect-video w-full bg-nuit-profond"
-              aria-label="Vidéo de présentation du Restaurant La Tour à Montady : l’étang, la terrasse et la salle"
-            >
-              <source src="/videos/restaurant-la-tour-montady-presentation-720p.webm" type="video/webm" />
-              <source src="/videos/restaurant-la-tour-montady-presentation-720p.mp4" type="video/mp4" />
-            </video>
+              webm="/videos/restaurant-la-tour-montady-presentation-720p.webm"
+              mp4="/videos/restaurant-la-tour-montady-presentation-720p.mp4"
+              libelle="Vidéo de présentation du Restaurant La Tour à Montady : l’étang, la terrasse et la salle"
+            />
           </Apparition>
         </div>
         <script
@@ -240,7 +236,7 @@ export default function Accueil() {
 
       {/* ------------------------------------------------------------ L'étang */}
       <section className="relative isolate overflow-hidden text-creme">
-        <Image src="/images/photos/table-dressee-terrasse-restaurant-la-tour.webp" alt="Une table dressée au soleil sur la terrasse" fill sizes="100vw" className="-z-20 object-cover" />
+        <Image src="/images/photos/etang-de-montady-vue-aerienne-etoile.webp" alt="L’étang asséché de Montady et son étoile de parcelles, vu du ciel" fill sizes="100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-nuit-profond/65" aria-hidden />
         <div className="mx-auto max-w-7xl px-5 py-32 sm:px-8 sm:py-44">
           <Apparition className="max-w-2xl">

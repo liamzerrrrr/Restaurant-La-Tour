@@ -42,7 +42,7 @@ export function FormReglages({ reglages }: { reglages: Reglages }) {
 
       <fieldset>
         <legend className="mb-1 text-lg">Montants proposés en un clic</legend>
-        <p className="mb-4 text-sm text-anthracite/70">Les prix des menus pour deux, par exemple. À mettre à jour quand la carte change. Laissez une ligne vide pour la retirer.</p>
+        <p className="mb-4 text-sm text-anthracite/70">Montants ronds proposés en un clic dans la vente sur place (50 €, 100 €…). Laissez une ligne vide pour la retirer.</p>
         <div className="space-y-3">
           {lignes.map((r, i) => (
             <div key={i} className="grid grid-cols-[1fr_7rem] gap-3">

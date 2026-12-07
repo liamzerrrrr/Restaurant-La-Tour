@@ -45,6 +45,8 @@ const CHAPITRES = [
 ];
 
 const GALERIE = [
+  { src: "enseigne-restaurant-la-tour-montady", alt: "L’enseigne du restaurant La Tour, en acier découpé", l: 1800, h: 1200 },
+  { src: "terrasse-ombragee-restaurant-la-tour-montady", alt: "La terrasse couverte, stores baissés sur la campagne", l: 1800, h: 1200 },
   { src: "flambage-en-cuisine-restaurant-la-tour", alt: "Un flambage en cuisine", l: 1080, h: 1080 },
   { src: "assiette-betterave-fleurs-restaurant-la-tour", alt: "Assiette de betteraves, tuiles rouges et pensée jaune, vue du dessus", l: 1440, h: 1800 },
   { src: "sauce-nappee-viande-girolles-la-tour", alt: "La sauce nappée sur une viande grillée, au moment du service", l: 1351, h: 1800 },
@@ -53,9 +55,11 @@ const GALERIE = [
   { src: "truffes-noires-cuisine-restaurant-la-tour", alt: "Truffes noires sur le plan de travail de la cuisine", l: 1351, h: 1800 },
   { src: "filet-de-poisson-tuile-croustillante-la-tour", alt: "Filet de poisson, tuile croustillante et jeunes pousses", l: 1351, h: 1800 },
   { src: "dressage-assiette-cuisine-restaurant-la-tour", alt: "En cuisine, le dressage d’une assiette", l: 1200, h: 1800 },
+  { src: "vue-etang-de-montady-depuis-la-tour", alt: "L’étang de Montady et ses parcelles en étoile, vus depuis le restaurant", l: 1800, h: 1200 },
   { src: "bar-restaurant-la-tour-montady", alt: "Le comptoir du bar et ses tireuses", l: 1200, h: 1800 },
   { src: "pave-de-poisson-haricots-verts-la-tour", alt: "Pavé de poisson snacké sur haricots verts", l: 1440, h: 1800 },
   { src: "dessert-fruits-chantilly-restaurant-la-tour", alt: "Dessert de fruits frais, chantilly et coulis rouge", l: 1200, h: 1800 },
+  { src: "devanture-entree-restaurant-la-tour", alt: "L’entrée du restaurant et du bar, côté rue", l: 1800, h: 1200 },
 ];
 
 export default function PageRestaurant() {
@@ -65,7 +69,7 @@ export default function PageRestaurant() {
         surtitre="Montady · depuis le village"
         titre="Le restaurant"
         intro="Face à l’étang asséché de Montady, au pied de la tour sarrasine : l’une des adresses incontournables du village."
-        image="/images/photos/terrasse-panoramique-restaurant-la-tour-montady.webp"
+        image="/images/photos/terrasse-panoramique-vue-etang-restaurant-la-tour.webp"
         alt="La terrasse panoramique du restaurant"
       />
 
