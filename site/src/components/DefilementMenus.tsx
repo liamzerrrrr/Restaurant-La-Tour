@@ -15,11 +15,23 @@ export function DefilementMenus({
   pied,
   libelle,
   children,
+  id,
+  classeSection = "",
+  largeurCarte = 22,
+  largeurMobile = "w-[82%] sm:w-[22rem]",
+  hautEpingle = "pt-16",
 }: {
   entete: ReactNode;
-  pied: ReactNode;
+  pied?: ReactNode;
   libelle: string;
   children: ReactNode;
+  id?: string;
+  classeSection?: string;
+  /** Largeur d'une carte sur ordinateur, en rem. */
+  largeurCarte?: number;
+  largeurMobile?: string;
+  /** Marge haute de la scène épinglée, pour passer sous les barres fixes. */
+  hautEpingle?: string;
 }) {
   const elements = Children.toArray(children);
   const [epingle, setEpingle] = useState(false);
@@ -27,10 +39,16 @@ export function DefilementMenus({
   const piste = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
   const [actif, setActif] = useState(0);
+  // Si les cartes ne tiennent pas dans la hauteur de l'écran, on garde le carrousel.
+  const [tropHaut, setTropHaut] = useState(false);
+  const scene = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia(REQUETE);
-    const maj = () => setEpingle(mq.matches);
+    const maj = () => {
+      setTropHaut(false);
+      setEpingle(mq.matches);
+    };
     maj();
     mq.addEventListener("change", maj);
     return () => mq.removeEventListener("change", maj);
@@ -42,7 +60,12 @@ export function DefilementMenus({
     let dist = 0;
     const mesurer = () => {
       const p = piste.current;
-      if (!p) return;
+      const sc = scene.current;
+      if (!p || !sc) return;
+      if (sc.scrollHeight > window.innerHeight + 2) {
+        setTropHaut(true);
+        return;
+      }
       dist = Math.max(0, p.scrollWidth - window.innerWidth);
       setDistance(dist);
       suivre();
@@ -67,14 +90,14 @@ export function DefilementMenus({
       window.removeEventListener("scroll", auScroll);
       window.removeEventListener("resize", mesurer);
     };
-  }, [epingle, elements.length]);
+  }, [epingle, tropHaut, elements.length]);
 
-  if (!epingle) {
+  if (!epingle || tropHaut) {
     return (
-      <section className="bg-nuit py-24 text-creme sm:py-32">
+      <section id={id} className={`bg-nuit py-24 text-creme sm:py-32 ${classeSection}`}>
         {entete}
         <div className="mt-14">
-          <Carrousel libelle={libelle} sombre>
+          <Carrousel libelle={libelle} largeur={largeurMobile} sombre>
             {children}
           </Carrousel>
         </div>
@@ -86,17 +109,23 @@ export function DefilementMenus({
   return (
     <section
       ref={section}
+      id={id}
       aria-label={libelle}
-      className="relative bg-nuit text-creme"
+      className={`relative bg-nuit text-creme ${classeSection}`}
       style={{ height: `calc(100vh + ${distance}px)` }}
     >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16">
+      <div ref={scene} className={`sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden pb-2 ${hautEpingle}`}>
         {entete}
-        <div ref={piste} className="mt-10 flex w-max gap-6 px-[calc(50vw-11rem)] will-change-transform">
+        <div
+          ref={piste}
+          className="mt-8 flex w-max gap-6 will-change-transform"
+          style={{ paddingInline: `calc(50vw - ${largeurCarte / 2}rem)` }}
+        >
           {elements.map((enfant, i) => (
             <div
               key={i}
-              className={`w-[22rem] shrink-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              style={{ width: `${largeurCarte}rem` }}
+              className={`shrink-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 i === actif ? "scale-100 opacity-100" : "scale-[0.92] opacity-50"
               }`}
             >
@@ -104,7 +133,7 @@ export function DefilementMenus({
             </div>
           ))}
         </div>
-        <div className="mt-8 flex justify-center gap-2" aria-hidden>
+        <div className="mt-5 flex justify-center gap-2" aria-hidden>
           {elements.map((_, i) => (
             <span key={i} className={`h-px transition-all duration-500 ${i === actif ? "w-8 bg-cuivre" : "w-3 bg-creme/30"}`} />
           ))}

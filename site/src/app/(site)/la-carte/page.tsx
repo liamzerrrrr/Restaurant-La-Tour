@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Apparition } from "@/components/Apparition";
-import { Carrousel } from "@/components/Carrousel";
+import { DefilementMenus } from "@/components/DefilementMenus";
 import { Ornement, TitreRubrique } from "@/components/Signature";
 import { BOISSONS, CARTE, MENUS, MIDI, PICHETS, VIN_AU_VERRE, prix } from "@/contenu/carte";
 import { OngletsVins } from "./OngletsVins";
@@ -111,8 +111,15 @@ export default function PageCarte() {
         ))}
       </section>
 
-      {/* Les menus, en carrousel */}
-      <section id="menus" aria-labelledby="titre-menus" className="scroll-mt-32 border-t border-creme/10 bg-nuit py-24">
+      {/* Les menus : défilement horizontal au scroll sur ordinateur, carrousel au doigt sur mobile */}
+      <DefilementMenus
+        id="menus"
+        libelle="Les menus"
+        classeSection="scroll-mt-32 border-t border-creme/10"
+        largeurCarte={30}
+        hautEpingle="pt-[5.5rem]"
+        largeurMobile="w-[84%] sm:w-[23rem]"
+        entete={
         <Apparition className="px-5 text-center">
           <p className="capitales text-xs text-creme/50">Les menus de La Tour</p>
           <h2 id="titre-menus" className="titre text-creme mt-5 text-4xl sm:text-6xl">
@@ -120,21 +127,23 @@ export default function PageCarte() {
           </h2>
           <Ornement className="mt-6" largeur="w-24" />
         </Apparition>
-        <div className="mt-14">
-          <Carrousel libelle="Les menus" largeur="w-[84%] sm:w-[23rem]" sombre>
+        }
+      >
             {MENUS.map((m) => (
-              <article key={m.nom} className="flex h-full min-h-[34rem] flex-col border border-or/25 bg-nuit-profond/40 p-8">
+              <article key={m.nom} className="flex h-full min-h-[30rem] flex-col border border-or/25 bg-nuit-profond/40 p-7">
                 <h3 className="titre text-center text-3xl text-creme">{m.nom}</h3>
                 <p className="titre mt-2 text-center text-4xl text-or-pale">{prix(m.prix)}</p>
                 <Ornement className="mt-4" largeur="w-10" />
                 {m.mention && <p className="mt-4 text-center text-sm italic text-creme/55">{m.mention}</p>}
-                <ol className="mt-6 flex-1 space-y-5 text-center">
+                <ol className="mt-5 flex-1 space-y-4 text-center">
                   {m.etapes.map((e, j) => (
                     <li key={j}>
                       {e.choix.map((c, k) => (
-                        <div key={c.nom}>
-                          {k > 0 && <p className="titre my-1 text-sm italic text-or/70">ou</p>}
-                          <p className="titre text-xl leading-tight text-creme">{c.nom}</p>
+                        <div key={c.nom} className={k > 0 ? "mt-1.5" : undefined}>
+                          <p className="titre text-xl leading-tight text-creme">
+                            {k > 0 && <span className="mr-1.5 text-base italic text-or/70">ou</span>}
+                            {c.nom}
+                          </p>
                           {c.detail && <p className="mt-0.5 text-[0.8rem] leading-snug text-creme/50">{c.detail}</p>}
                           {c.supplement && <p className="mt-0.5 text-xs text-or">Supplément {prix(c.supplement)}</p>}
                         </div>
@@ -144,9 +153,7 @@ export default function PageCarte() {
                 </ol>
               </article>
             ))}
-          </Carrousel>
-        </div>
-      </section>
+      </DefilementMenus>
 
       {/* Le midi : une ardoise */}
       <section id="midi" aria-labelledby="titre-midi" className="scroll-mt-32 px-5 py-24 sm:px-8">
