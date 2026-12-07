@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   // Le site vit dans le sous-dossier site/ du dépôt : on le dit à Next.
   outputFileTracingRoot: path.join(__dirname),
   poweredByHeader: false,
+  async redirects() {
+    // Anciennes adresses du site WordPress : redirections permanentes (301) pour garder le référencement.
+    return [
+      { source: "/decouvrez-montady-gastronomie-cultures-et-nature-pres-du-restaurant-de-la-tour", destination: "/montady", statusCode: 301 },
+    ];
+  },
   async headers() {
     return [
       {
