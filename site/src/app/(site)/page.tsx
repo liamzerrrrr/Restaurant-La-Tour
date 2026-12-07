@@ -116,6 +116,43 @@ export default function Accueil() {
         </Apparition>
       </section>
 
+      {/* ------------------------------------------------------------ La vidéo */}
+      <section className="bg-nuit text-creme">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+          <Apparition className="text-center">
+            <p className="capitales text-xs text-creme/50">En vidéo</p>
+            <h2 className="titre mt-5 text-4xl sm:text-5xl">La Tour, face à l’étang de Montady</h2>
+          </Apparition>
+          <Apparition delai={150} className="mt-12">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/images/photos/video-presentation-restaurant-la-tour.webp"
+              className="aspect-video w-full bg-nuit-profond"
+              aria-label="Vidéo de présentation du Restaurant La Tour à Montady : l’étang, la terrasse et la salle"
+            >
+              <source src="/videos/restaurant-la-tour-montady-presentation.mp4" type="video/mp4" />
+            </video>
+          </Apparition>
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              name: "Restaurant La Tour, face à l’étang de Montady",
+              description: "Présentation du Restaurant La Tour à Montady : la vue sur l’étang, la terrasse et la salle.",
+              thumbnailUrl: "https://www.latourdemontady.com/images/photos/video-presentation-restaurant-la-tour.webp",
+              contentUrl: "https://www.latourdemontady.com/videos/restaurant-la-tour-montady-presentation.mp4",
+              uploadDate: "2026-12-07",
+              duration: "PT42S",
+            }),
+          }}
+        />
+      </section>
+
       {/* ------------------------------------------------------------ La cuisine */}
       <section className="bg-nuit-profond text-creme">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
