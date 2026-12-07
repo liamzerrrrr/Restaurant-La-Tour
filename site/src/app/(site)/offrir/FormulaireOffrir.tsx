@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { eurosVersCentimes, formaterEuros } from "@/lib/montant";
 
@@ -78,20 +79,17 @@ export function FormulaireOffrir({ minEuros, maxEuros, raccourcis, dureeValidite
     <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
       {/* Aperçu : la carte se remplit au fil de la saisie */}
       <div className="lg:sticky lg:top-8 lg:self-start">
-        <div className="relative mx-auto max-w-md overflow-hidden bg-nuit p-8 text-creme shadow-[0_30px_60px_-30px_rgba(23,21,18,0.7)]" aria-hidden="true">
-          <div className="text-center">
-            <p className="titre text-4xl italic text-or">La Tour</p>
-            <p className="surtitre mt-1 text-[0.6rem] text-creme/70">Restaurant · Montady</p>
+        <div className="@container relative mx-auto aspect-[1580/995] w-full max-w-xl overflow-hidden shadow-[0_30px_60px_-30px_rgba(23,21,18,0.7)]" aria-hidden="true">
+          <Image src="/images/carte-cadeau.jpg" alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          {/* Zone vide à droite du visuel : montant, bénéficiaire, offrant. */}
+          <div className="absolute inset-y-[18%] left-[52%] right-[5%] flex flex-col items-center justify-center text-center text-creme">
+            <p className="titre text-[9cqw] leading-none tabular-nums">{montantValide ? formaterEuros(centimes!) : "— €"}</p>
+            <p className="titre mt-[4%] min-h-[1.3em] text-[4.2cqw] italic text-creme">{beneficiaireNom ? `Pour ${beneficiaireNom}` : " "}</p>
+            <p className="titre min-h-[1.2em] text-[3.3cqw] italic text-or">{acheteurNom ? `de la part de ${acheteurNom}` : " "}</p>
           </div>
-          <div className="mt-10 text-center">
-            <p className="surtitre text-[0.65rem] text-or">Carte cadeau</p>
-            <p className="mt-2 text-5xl tabular-nums">{montantValide ? formaterEuros(centimes!) : "— €"}</p>
-            <p className="mt-6 min-h-8 titre text-2xl italic">{beneficiaireNom ? `Pour ${beneficiaireNom}` : " "}</p>
-            <p className="min-h-6 titre italic text-creme/70">{acheteurNom ? `de la part de ${acheteurNom}` : " "}</p>
-            {message && <p className="mt-5 border-t border-creme/15 pt-5 titre italic text-creme/85">« {message} »</p>}
-          </div>
-          <p className="mt-10 text-center text-xs text-creme/55">Valable {dureeValiditeMois} mois · code personnel envoyé par e-mail</p>
         </div>
+        {message && <p className="titre mx-auto mt-6 max-w-xl text-center text-xl italic text-anthracite/85">« {message} »</p>}
+        <p className="mx-auto mt-4 max-w-xl text-center text-xs text-anthracite/60">Valable {dureeValiditeMois} mois · code personnel envoyé par e-mail</p>
       </div>
 
       <form onSubmit={payer} noValidate className="flex flex-col gap-8">

@@ -3,6 +3,7 @@ import QRCode from "qrcode";
 import { formaterEurosSimple } from "@/lib/montant";
 import { dateLongue } from "@/lib/dates";
 import { MAISON } from "@/lib/maison";
+import { VISUEL_CARTE_JPEG_BASE64 } from "@/lib/visuel-carte";
 
 export type DonneesBon = {
   code: string;
@@ -16,14 +17,12 @@ export type DonneesBon = {
 };
 
 // Palette de la maison (voir globals.css).
-const NUIT = rgb(0x33 / 255, 0x37 / 255, 0x3d / 255);
-const ANTHRACITE = rgb(0x40 / 255, 0x40 / 255, 0x3f / 255);
-const CUIVRE = rgb(0xb4 / 255, 0x7c / 255, 0x51 / 255);
-const CUIVRE_FONCE = rgb(0x8a / 255, 0x5a / 255, 0x36 / 255);
-const OR = rgb(0xc9 / 255, 0xa0 / 255, 0x37 / 255);
-const CREME = rgb(0xf6 / 255, 0xf1 / 255, 0xec / 255);
-const GRIS = rgb(0x6b / 255, 0x6b / 255, 0x6b / 255);
-const BLANC = rgb(1, 1, 1);
+const ANTHRACITE = rgb(0x2b / 255, 0x28 / 255, 0x25 / 255);
+const CUIVRE = rgb(0xa8 / 255, 0x57 / 255, 0x36 / 255);
+const CUIVRE_FONCE = rgb(0x8c / 255, 0x45 / 255, 0x28 / 255);
+const OR = rgb(0xd5 / 255, 0xab / 255, 0x93 / 255);
+const CREME = rgb(0xf0 / 255, 0xe3 / 255, 0xda / 255);
+const GRIS = rgb(0x6b / 255, 0x63 / 255, 0x5c / 255);
 
 /**
  * Les polices standard du PDF ne connaissent que l'alphabet latin occidental.
@@ -99,30 +98,31 @@ export async function genererPdfBon(bon: DonneesBon): Promise<Uint8Array> {
   const italique = await pdf.embedFont(StandardFonts.TimesRomanItalic);
   const mono = await pdf.embedFont(StandardFonts.CourierBold);
 
-  // --- Bandeau de la maison ---
-  page.drawRectangle({ x: 0, y: H - 170, width: L, height: 170, color: NUIT });
-  centrer(page, "La Tour", italique, 54, H - 95, OR);
-  centrer(page, "RESTAURANT  ·  MONTADY", helv, 10, H - 122, BLANC, 3);
-  page.drawLine({ start: { x: L / 2 - 24, y: H - 140 }, end: { x: L / 2 + 24, y: H - 140 }, thickness: 0.8, color: OR });
+  const romain = await pdf.embedFont(StandardFonts.TimesRoman);
 
-  // --- Le cadeau ---
-  // Mise en page descendante, de haut en bas ; le bloc du code est posé à
-  // hauteur fixe, le message est limité pour ne jamais le chevaucher.
-  let y = H - 225;
-  centrer(page, "CARTE CADEAU", helv, 11, y, CUIVRE_FONCE, 3.2);
-  y -= 62;
-  centrer(page, formaterEurosSimple(bon.montantCentimes), helvGras, 56, y, ANTHRACITE);
+  // --- Le visuel de la carte, montant et noms dans la zone vide à droite ---
+  const visuel = await pdf.embedJpg(Buffer.from(VISUEL_CARTE_JPEG_BASE64, "base64"));
+  const lv = L - 80;
+  const hv = (lv * visuel.height) / visuel.width;
+  const yv = H - 40 - hv;
+  page.drawImage(visuel, { x: 40, y: yv, width: lv, height: hv });
+
+  const cx = 40 + lv * 0.735; // centre de la zone vide
+  const aDroite = (texte: string, police: PDFFont, taille: number, yt: number, couleur: ReturnType<typeof rgb>) => {
+    const largeurMax = lv * 0.42;
+    let t = taille;
+    while (t > 8 && police.widthOfTextAtSize(texte, t) > largeurMax) t -= 1;
+    page.drawText(texte, { x: cx - police.widthOfTextAtSize(texte, t) / 2, y: yt, size: t, font: police, color: couleur });
+  };
+  const milieu = yv + hv * 0.52;
+  aDroite(formaterEurosSimple(bon.montantCentimes), romain, 46, milieu, CREME);
 
   const pour = bon.beneficiaireNom ? nettoyer(bon.beneficiaireNom, italique) : "";
   const de = bon.acheteurNom ? nettoyer(bon.acheteurNom, italique) : "";
-  if (pour) {
-    y -= 50;
-    centrer(page, `Pour ${pour}`, italique, 26, y, ANTHRACITE);
-  }
-  if (de) {
-    y -= pour ? 26 : 44;
-    centrer(page, pour ? `de la part de ${de}` : `Offert par ${de}`, italique, 16, y, GRIS);
-  }
+  if (pour) aDroite(`Pour ${pour}`, italique, 20, milieu - 34, CREME);
+  if (de) aDroite(pour ? `de la part de ${de}` : `Offert par ${de}`, italique, 14, milieu - (pour ? 56 : 34), OR);
+
+  const y = yv - 6;
 
   const HAUT_BLOC_CODE = 335;
   const message = bon.message ? nettoyer(bon.message, italique) : "";
@@ -155,7 +155,7 @@ export async function genererPdfBon(bon: DonneesBon): Promise<Uint8Array> {
   });
   page.drawText("Ni rendu de monnaie, ni remboursement.", { x: 84, y: bas + 12, size: 9.5, font: helv, color: GRIS });
 
-  const qrPng = await QRCode.toBuffer(bon.urlValidation, { errorCorrectionLevel: "M", margin: 1, width: 360, color: { dark: "#33373d", light: "#ffffff" } });
+  const qrPng = await QRCode.toBuffer(bon.urlValidation, { errorCorrectionLevel: "M", margin: 1, width: 360, color: { dark: "#22201d", light: "#ffffff" } });
   const qr = await pdf.embedPng(qrPng);
   page.drawImage(qr, { x: L - 60 - 20 - 108, y: bas + 16, width: 108, height: 108 });
 
