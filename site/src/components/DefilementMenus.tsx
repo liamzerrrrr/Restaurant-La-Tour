@@ -3,7 +3,7 @@
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import { Carrousel } from "./Carrousel";
 
-const REQUETE = "(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)";
+const REQUETE = "(min-height: 560px) and (prefers-reduced-motion: no-preference)";
 
 /**
  * Sur grand écran, la section reste épinglée et les cartes défilent
@@ -19,7 +19,7 @@ export function DefilementMenus({
   classeSection = "",
   largeurCarte = 22,
   largeurMobile = "w-[82%] sm:w-[22rem]",
-  hautEpingle = "pt-16",
+  hautEpingle = "pt-20 lg:pt-16",
 }: {
   entete: ReactNode;
   pied?: ReactNode;
@@ -112,19 +112,20 @@ export function DefilementMenus({
       id={id}
       aria-label={libelle}
       className={`relative bg-nuit text-creme ${classeSection}`}
-      style={{ height: `calc(100vh + ${distance}px)` }}
+      style={{ height: `calc(100svh + ${distance}px)` }}
     >
-      <div ref={scene} className={`sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden pb-2 ${hautEpingle}`}>
-        {entete}
+      <div ref={scene} className={`sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-[4.5rem] lg:pb-2 ${hautEpingle}`}>
+        {/* Sur téléphone, en-tête resserré pour que la carte tienne dans l'écran */}
+        <div className="max-lg:[&_h2]:mt-0 max-lg:[&_h2]:text-3xl max-lg:[&_p:first-child]:hidden">{entete}</div>
         <div
           ref={piste}
-          className="mt-8 flex w-max gap-6 will-change-transform"
-          style={{ paddingInline: `calc(50vw - ${largeurCarte / 2}rem)` }}
+          className="mt-6 flex w-max gap-4 will-change-transform sm:mt-8 sm:gap-6"
+          style={{ paddingInline: `calc(50vw - min(${largeurCarte / 2}rem, 43vw))` }}
         >
           {elements.map((enfant, i) => (
             <div
               key={i}
-              style={{ width: `${largeurCarte}rem` }}
+              style={{ width: `min(${largeurCarte}rem, 86vw)` }}
               className={`shrink-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 i === actif ? "scale-100 opacity-100" : "scale-[0.92] opacity-50"
               }`}

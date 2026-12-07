@@ -214,14 +214,14 @@ export default function Accueil() {
         }
       >
             {menus.map((m) => (
-              <article key={m.nom} className="flex h-full min-h-[27rem] flex-col border border-or/25 bg-nuit-profond/40 transition-colors duration-500 hover:border-or/60 p-8 text-center">
+              <article key={m.nom} className="flex h-full min-h-[21rem] flex-col border border-or/25 bg-nuit-profond/40 p-6 text-center transition-colors duration-500 hover:border-or/60 sm:min-h-[27rem] sm:p-8">
                 <p className="capitales text-[0.65rem] text-creme/45">{m.etapes.length} temps</p>
                 <h3 className="capitales mt-4 text-lg text-creme">{m.nom}</h3>
-                <p className="titre mt-2 text-5xl text-or-pale">{prix(m.prix)}</p>
-                <Ornement className="mt-5" largeur="w-10" />
-                <ul className="mt-6 flex-1 space-y-4">
+                <p className="titre mt-2 text-4xl text-or-pale sm:text-5xl">{prix(m.prix)}</p>
+                <Ornement className="mt-4 sm:mt-5" largeur="w-10" />
+                <ul className="mt-4 flex-1 space-y-3 sm:mt-6 sm:space-y-4">
                   {m.etapes.slice(0, 3).map((e, j) => (
-                    <li key={j} className="titre text-lg leading-snug text-creme/85">
+                    <li key={j} className="titre text-base leading-snug text-creme/85 sm:text-lg">
                       {e.choix.map((c) => c.nom).join(" · ")}
                     </li>
                   ))}
@@ -229,10 +229,10 @@ export default function Accueil() {
                 {m.mention && <p className="mt-4 text-sm italic text-creme/50">{m.mention}</p>}
               </article>
             ))}
-            <article className="flex h-full min-h-[27rem] flex-col items-center justify-center border border-dashed border-or/40 p-8 text-center">
+            <article className="flex h-full min-h-[21rem] flex-col items-center justify-center border border-dashed border-or/40 p-6 text-center sm:min-h-[27rem] sm:p-8">
               <p className="capitales text-[0.65rem] text-creme/45">{MIDI.titre}</p>
               <p className="titre mt-4 text-3xl text-creme">Le midi en semaine</p>
-              <p className="titre mt-3 text-5xl text-or-pale">{prix(MIDI.lignes[0].prix)}</p>
+              <p className="titre mt-3 text-4xl text-or-pale sm:text-5xl">{prix(MIDI.lignes[0].prix)}</p>
               <p className="mt-3 text-creme/60">Entrée, plat et dessert, selon l’ardoise du jour.</p>
             </article>
       </DefilementMenus>

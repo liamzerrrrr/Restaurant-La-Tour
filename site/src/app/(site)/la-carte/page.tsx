@@ -117,7 +117,7 @@ export default function PageCarte() {
         libelle="Les menus"
         classeSection="scroll-mt-32 border-t border-creme/10"
         largeurCarte={30}
-        hautEpingle="pt-[5.5rem]"
+        hautEpingle="pt-28 lg:pt-[5.5rem]"
         largeurMobile="w-[84%] sm:w-[23rem]"
         entete={
         <Apparition className="px-5 text-center">
