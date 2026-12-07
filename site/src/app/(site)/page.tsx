@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Apparition } from "@/components/Apparition";
 import { DefilementMenus } from "@/components/DefilementMenus";
 import { VideoPresentation } from "@/components/VideoPresentation";
+import VideoFondAccueil from "@/components/VideoFondAccueil";
 import { Ornement } from "@/components/Signature";
 import { HORAIRES, MAISON } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
@@ -40,6 +41,11 @@ export default function Accueil() {
             priority
             sizes="100vw"
             className="zoom-lent object-cover"
+          />
+          <VideoFondAccueil
+            poster="/images/photos/fond-accueil-vue-drone-la-tour-montady.webp"
+            webm="/videos/restaurant-la-tour-fond-accueil-720p.webm"
+            mp4="/videos/restaurant-la-tour-fond-accueil-720p.mp4"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/35 to-nuit/15" aria-hidden />
           <div className="absolute inset-0 bg-gradient-to-r from-nuit/90 via-nuit/45 to-transparent" aria-hidden />
