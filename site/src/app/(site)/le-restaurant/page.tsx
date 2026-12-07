@@ -19,8 +19,8 @@ const CHAPITRES = [
       "Sous la direction du chef Tony Mattu, La Tour propose une cuisine qui célèbre les saveurs de chaque saison. Les plats évoluent au rythme des arrivages et mettent en valeur les produits frais de la région.",
       "Une cuisine française préparée avec soin et créativité, pour découvrir ou redécouvrir les classiques, toujours avec une petite touche inattendue.",
     ],
-    image: "/images/photos/dressage-assiette-cuisine-restaurant-la-tour.webp",
-    alt: "Dressage d’une assiette en cuisine, au Restaurant La Tour",
+    image: "/images/photos/dressage-lamelles-de-truffe-la-tour.webp",
+    alt: "En cuisine, une pensée posée sur des lamelles de truffe",
   },
   {
     surtitre: "La salle",
@@ -52,6 +52,7 @@ const GALERIE = [
   { src: "terrine-pensee-comestible-restaurant-la-tour", alt: "Terrine dressée, perles noires et pensée comestible", l: 1351, h: 1800 },
   { src: "truffes-noires-cuisine-restaurant-la-tour", alt: "Truffes noires sur le plan de travail de la cuisine", l: 1351, h: 1800 },
   { src: "filet-de-poisson-tuile-croustillante-la-tour", alt: "Filet de poisson, tuile croustillante et jeunes pousses", l: 1351, h: 1800 },
+  { src: "dressage-assiette-cuisine-restaurant-la-tour", alt: "En cuisine, le dressage d’une assiette", l: 1200, h: 1800 },
   { src: "bar-restaurant-la-tour-montady", alt: "Le comptoir du bar et ses tireuses", l: 1200, h: 1800 },
   { src: "pave-de-poisson-haricots-verts-la-tour", alt: "Pavé de poisson snacké sur haricots verts", l: 1440, h: 1800 },
   { src: "dessert-fruits-chantilly-restaurant-la-tour", alt: "Dessert de fruits frais, chantilly et coulis rouge", l: 1200, h: 1800 },
