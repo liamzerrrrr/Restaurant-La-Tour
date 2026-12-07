@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Apparition } from "@/components/Apparition";
-import { Carrousel } from "@/components/Carrousel";
+import { DefilementMenus } from "@/components/DefilementMenus";
 import { Ornement } from "@/components/Signature";
 import { HORAIRES, MAISON } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
@@ -196,14 +196,23 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ Les menus */}
-      <section className="bg-nuit py-24 text-creme sm:py-32">
+      <DefilementMenus
+        libelle="Les menus"
+        entete={
         <Apparition className="px-5 text-center">
           <p className="capitales text-xs text-creme/50">Les menus</p>
           <h2 className="titre mt-5 text-4xl text-creme sm:text-6xl">Passer à table</h2>
           <Ornement className="mt-6" largeur="w-20" />
         </Apparition>
-        <div className="mt-14">
-          <Carrousel libelle="Les menus" sombre>
+        }
+        pied={
+        <p className="mt-8 text-center">
+          <Link href="/la-carte#menus" className="lien-trait capitales text-xs text-or-pale">
+            Le détail des menus et la carte
+          </Link>
+        </p>
+        }
+      >
             {menus.map((m) => (
               <article key={m.nom} className="flex h-full min-h-[27rem] flex-col border border-or/25 bg-nuit-profond/40 transition-colors duration-500 hover:border-or/60 p-8 text-center">
                 <p className="capitales text-[0.65rem] text-creme/45">{m.etapes.length} temps</p>
@@ -226,14 +235,7 @@ export default function Accueil() {
               <p className="titre mt-3 text-5xl text-or-pale">{prix(MIDI.lignes[0].prix)}</p>
               <p className="mt-3 text-creme/60">Entrée, plat et dessert, selon l’ardoise du jour.</p>
             </article>
-          </Carrousel>
-        </div>
-        <p className="mt-10 text-center">
-          <Link href="/la-carte#menus" className="lien-trait capitales text-xs text-or-pale">
-            Le détail des menus et la carte
-          </Link>
-        </p>
-      </section>
+      </DefilementMenus>
 
       {/* ------------------------------------------------------------ L'étang */}
       <section className="relative isolate overflow-hidden text-creme">
