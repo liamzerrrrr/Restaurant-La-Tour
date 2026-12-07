@@ -16,6 +16,7 @@
     "@fontsource-variable/inter": "^5.3.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "jsqr": "^1.4.0",
     "next": "15.5.29",
     "pdf-lib": "^1.17.1",
     "qrcode": "^1.5.4",

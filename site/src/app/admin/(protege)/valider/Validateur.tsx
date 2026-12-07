@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { Scanneur } from "./Scanneur";
 import { chercherBon, encaisserBon } from "../actions";
 import { dateHeure, LIBELLE_CANAL, type Fiche } from "@/lib/fiche";
 import { formaterEuros } from "@/lib/montant";
@@ -28,6 +29,7 @@ export function Validateur({ codeInitial, estGerant }: { codeInitial: string; es
   const [enCours, demarrer] = useTransition();
   const champ = useRef<HTMLInputElement>(null);
   const dejaLance = useRef(false);
+  const [scan, setScan] = useState(false);
 
   const chercher = (texte: string) => {
     setErreur(null);
@@ -37,6 +39,17 @@ export function Validateur({ codeInitial, estGerant }: { codeInitial: string; es
       setEtape(r.donnees ? { quoi: "fiche", fiche: r.donnees, confirmer: false } : { quoi: "introuvable", saisie: texte });
     });
   };
+
+  // QR code lu par la caméra dans la page : on remplit le champ et on vérifie aussitôt.
+  const chercherRef = useRef(chercher);
+  chercherRef.current = chercher;
+  const codeScanne = useCallback((code: string) => {
+    setScan(false);
+    setSaisie(formater(code));
+    setEtape({ quoi: "saisie" });
+    chercherRef.current(code);
+  }, []);
+  const fermerScan = useCallback(() => setScan(false), []);
 
   // Arrivée par le QR code : la recherche part toute seule.
   useEffect(() => {
@@ -95,12 +108,20 @@ export function Validateur({ codeInitial, estGerant }: { codeInitial: string; es
 
   return (
     <>
+      {scan && <Scanneur onCode={codeScanne} onFermer={fermerScan} />}
+      <button type="button" onClick={() => setScan(true)} className="btn mt-8 flex w-full items-center justify-center gap-3 !min-h-16 text-base">
+        <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+          <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10" />
+        </svg>
+        Scanner le QR code
+      </button>
+      <p className="mt-6 text-center text-xs uppercase tracking-[0.2em] text-anthracite/60">ou saisir le code</p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           chercher(saisie);
         }}
-        className="mt-8 flex flex-col gap-3 sm:flex-row"
+        className="mt-3 flex flex-col gap-3 sm:flex-row"
       >
         <label htmlFor="code" className="sr-only">
           Code de la carte
@@ -118,10 +139,10 @@ export function Validateur({ codeInitial, estGerant }: { codeInitial: string; es
           autoCapitalize="characters"
           spellCheck={false}
           inputMode="text"
-          autoFocus={!codeInitial}
+          
           className="champ min-h-16 flex-1 text-center font-mono text-2xl tracking-[0.15em] sm:text-left"
         />
-        <button type="submit" className="btn min-h-16" disabled={enCours || saisie.trim().length < 4}>
+        <button type="submit" className="btn btn-clair min-h-16" disabled={enCours || saisie.trim().length < 4}>
           {enCours && etape.quoi === "saisie" ? "Recherche…" : "Vérifier"}
         </button>
       </form>
