@@ -5,7 +5,7 @@ import { EnTetePage } from "@/components/EnTetePage";
 import { Apparition } from "@/components/Apparition";
 import { MAISON } from "@/lib/maison";
 
-const URL_PAGE = "https://www.latourdemontady.com/montady";
+const URL_PAGE = "https://latourdemontady.com/montady";
 
 export const metadata: Metadata = {
   title: "Que voir autour de Montady ? Étang, Canal du Midi, Fonseranes, Béziers",
@@ -112,7 +112,7 @@ const JSON_LD = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Accueil", item: "https://www.latourdemontady.com/" },
+        { "@type": "ListItem", position: 1, name: "Accueil", item: "https://latourdemontady.com/" },
         { "@type": "ListItem", position: 2, name: "Découvrir Montady", item: URL_PAGE },
       ],
     },
@@ -128,7 +128,7 @@ const JSON_LD = {
           "@type": "TouristAttraction",
           name: l.nom,
           url: `${URL_PAGE}#${l.id}`,
-          image: `https://www.latourdemontady.com${l.photos[0].src}`,
+          image: `https://latourdemontady.com${l.photos[0].src}`,
           description: l.paragraphes[0],
         })),
       ],
@@ -137,7 +137,7 @@ const JSON_LD = {
       "@type": "Restaurant",
       name: MAISON.nom,
       telephone: MAISON.telephoneLien,
-      url: "https://www.latourdemontady.com/",
+      url: "https://latourdemontady.com/",
       address: { "@type": "PostalAddress", streetAddress: MAISON.adresse, postalCode: "34310", addressLocality: "Montady", addressCountry: "FR" },
     },
   ],

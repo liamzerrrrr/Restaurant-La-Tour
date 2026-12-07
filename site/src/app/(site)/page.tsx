@@ -132,7 +132,8 @@ export default function Accueil() {
               className="aspect-video w-full bg-nuit-profond"
               aria-label="Vidéo de présentation du Restaurant La Tour à Montady : l’étang, la terrasse et la salle"
             >
-              <source src="/videos/restaurant-la-tour-montady-presentation.mp4" type="video/mp4" />
+              <source src="/videos/restaurant-la-tour-montady-presentation-720p.webm" type="video/webm" />
+              <source src="/videos/restaurant-la-tour-montady-presentation-720p.mp4" type="video/mp4" />
             </video>
           </Apparition>
         </div>
@@ -144,10 +145,10 @@ export default function Accueil() {
               "@type": "VideoObject",
               name: "Restaurant La Tour, face à l’étang de Montady",
               description: "Présentation du Restaurant La Tour à Montady : la vue sur l’étang, la terrasse et la salle.",
-              thumbnailUrl: "https://www.latourdemontady.com/images/photos/video-presentation-restaurant-la-tour.webp",
-              contentUrl: "https://www.latourdemontady.com/videos/restaurant-la-tour-montady-presentation.mp4",
+              thumbnailUrl: "https://latourdemontady.com/images/photos/video-presentation-restaurant-la-tour.webp",
+              contentUrl: "https://latourdemontady.com/videos/restaurant-la-tour-montady-presentation-720p.mp4",
               uploadDate: "2026-12-07",
-              duration: "PT42S",
+              duration: "PT40S",
             }),
           }}
         />

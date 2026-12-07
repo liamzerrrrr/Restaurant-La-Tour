@@ -8,7 +8,7 @@ import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "https://www.latourdemontady.com"),
+  metadataBase: new URL(process.env.SITE_URL ?? "https://latourdemontady.com"),
   title: {
     default: "Restaurant La Tour — Montady",
     template: "%s — Restaurant La Tour, Montady",

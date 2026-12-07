@@ -7,7 +7,7 @@ export const MAISON = {
   telephoneLien: "+33467905073",
   email: "tony.mattu0017@orange.fr",
   chef: "Tony Mattu",
-  siteActuel: "https://www.latourdemontady.com",
+  siteActuel: "https://latourdemontady.com",
   itineraire: "https://www.google.com/maps/search/?api=1&query=Restaurant+La+Tour+4+rue+Marcelle+Huc+34310+Montady",
   reseaux: {
     instagram: "https://www.instagram.com/restaurant_latourmontady/",
