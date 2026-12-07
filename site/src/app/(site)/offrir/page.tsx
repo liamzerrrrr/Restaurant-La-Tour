@@ -23,7 +23,7 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
       <main>
         <section className="relative isolate overflow-hidden bg-nuit text-creme">
           <Image
-            src="/images/terrasse.jpg"
+            src="/images/photos/table-dressee-terrasse-restaurant-la-tour.webp"
             alt="Table dressée sur la terrasse du Restaurant La Tour, face à l’étang de Montady"
             fill
             priority

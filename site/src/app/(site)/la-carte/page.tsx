@@ -24,14 +24,14 @@ const SECTIONS = [
 // Une photo par rubrique, en galets superposés comme sur la carte papier.
 const PHOTOS: Record<string, { src: string; alt: string }[]> = {
   "Les entrées": [
-    { src: "/images/galerie-4.jpg", alt: "Une entrée de poisson cru aux agrumes" },
-    { src: "/images/galerie-1.jpg", alt: "Une assiette dressée par le chef" },
+    { src: "/images/photos/poisson-cru-grenade-restaurant-la-tour.webp", alt: "Entrée de poisson cru, grains de grenade et émulsion" },
+    { src: "/images/photos/poisson-cru-oignon-rouge-restaurant-la-tour.webp", alt: "Poisson cru mariné, oignon rouge et tuile croustillante" },
   ],
   "Les plats": [
-    { src: "/images/galerie-2.jpg", alt: "Un poisson rôti en croûte d’herbes, dans sa nage" },
-    { src: "/images/galerie-3.jpg", alt: "Un flambage en cuisine" },
+    { src: "/images/photos/viande-grillee-girolles-restaurant-la-tour.webp", alt: "Viande grillée, girolles et légumes croquants" },
+    { src: "/images/photos/poisson-croute-d-herbes-restaurant-la-tour.webp", alt: "Un poisson rôti en croûte d’herbes, dans sa nage" },
   ],
-  "Fromages et desserts": [{ src: "/images/terrasse.jpg", alt: "Une table dressée au soleil sur la terrasse" }],
+  "Fromages et desserts": [{ src: "/images/photos/dessert-fruits-chantilly-restaurant-la-tour.webp", alt: "Dessert de fruits frais, chantilly et coulis rouge" }],
 };
 
 function Plat({ nom, detail, prixTexte, note }: { nom: string; detail?: string; prixTexte: string; note?: string }) {
@@ -232,7 +232,7 @@ export default function PageCarte() {
       </section>
 
       <section className="relative isolate overflow-hidden px-5 py-28 text-center sm:px-8">
-        <Image src="/images/salle.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+        <Image src="/images/photos/salle-et-cave-a-vins-restaurant-la-tour.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-nuit-profond via-nuit-profond/70 to-nuit-profond" aria-hidden />
         <h2 className="titre text-creme text-3xl sm:text-5xl">Une envie ?</h2>
         <p className="mt-5 text-creme/70">Prix nets, service compris. La carte peut évoluer selon les arrivages.</p>

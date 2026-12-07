@@ -19,8 +19,8 @@ const CHAPITRES = [
       "Sous la direction du chef Tony Mattu, La Tour propose une cuisine qui célèbre les saveurs de chaque saison. Les plats évoluent au rythme des arrivages et mettent en valeur les produits frais de la région.",
       "Une cuisine française préparée avec soin et créativité, pour découvrir ou redécouvrir les classiques, toujours avec une petite touche inattendue.",
     ],
-    image: "/images/galerie-3.jpg",
-    alt: "Le chef flambe une préparation en cuisine",
+    image: "/images/photos/dressage-assiette-cuisine-restaurant-la-tour.webp",
+    alt: "Dressage d’une assiette en cuisine, au Restaurant La Tour",
   },
   {
     surtitre: "La salle",
@@ -29,7 +29,7 @@ const CHAPITRES = [
       "Le côté bar est séparé de la salle de restaurant, coquette, aux tables bien mises. La fresque murale rappelle que nous sommes face à l’étang.",
       "Tout le village et les habitants des environs s’y retrouvent, pour un déjeuner en semaine comme pour un dîner qui compte.",
     ],
-    image: "/images/salle.jpg",
+    image: "/images/photos/salle-restaurant-la-tour-montady.webp",
     alt: "La salle du restaurant, fauteuils cuivrés et suspensions dorées",
   },
   {
@@ -39,9 +39,22 @@ const CHAPITRES = [
       "La terrasse offre une vue imprenable sur les alentours et sur l’étang asséché de Montady. Couverte, elle se profite au soleil comme à l’abri.",
       "En cave, les meilleures bouteilles de la région n’attendent plus que votre accord pour s’inviter à votre table.",
     ],
-    image: "/images/terrasse.jpg",
+    image: "/images/photos/table-dressee-terrasse-restaurant-la-tour.webp",
     alt: "Une table dressée sur la terrasse, au soleil",
   },
+];
+
+const GALERIE = [
+  { src: "flambage-en-cuisine-restaurant-la-tour", alt: "Un flambage en cuisine", l: 1080, h: 1080 },
+  { src: "assiette-betterave-fleurs-restaurant-la-tour", alt: "Assiette de betteraves, tuiles rouges et pensée jaune, vue du dessus", l: 1440, h: 1800 },
+  { src: "sauce-nappee-viande-girolles-la-tour", alt: "La sauce nappée sur une viande grillée, au moment du service", l: 1351, h: 1800 },
+  { src: "salle-et-cave-a-vins-restaurant-la-tour", alt: "Tables dressées devant la cave à vins du restaurant", l: 1200, h: 1800 },
+  { src: "terrine-pensee-comestible-restaurant-la-tour", alt: "Terrine dressée, perles noires et pensée comestible", l: 1351, h: 1800 },
+  { src: "truffes-noires-cuisine-restaurant-la-tour", alt: "Truffes noires sur le plan de travail de la cuisine", l: 1351, h: 1800 },
+  { src: "filet-de-poisson-tuile-croustillante-la-tour", alt: "Filet de poisson, tuile croustillante et jeunes pousses", l: 1351, h: 1800 },
+  { src: "bar-restaurant-la-tour-montady", alt: "Le comptoir du bar et ses tireuses", l: 1200, h: 1800 },
+  { src: "pave-de-poisson-haricots-verts-la-tour", alt: "Pavé de poisson snacké sur haricots verts", l: 1440, h: 1800 },
+  { src: "dessert-fruits-chantilly-restaurant-la-tour", alt: "Dessert de fruits frais, chantilly et coulis rouge", l: 1200, h: 1800 },
 ];
 
 export default function PageRestaurant() {
@@ -51,7 +64,7 @@ export default function PageRestaurant() {
         surtitre="Montady · depuis le village"
         titre="Le restaurant"
         intro="Face à l’étang asséché de Montady, au pied de la tour sarrasine : l’une des adresses incontournables du village."
-        image="/images/hero.jpg"
+        image="/images/photos/terrasse-panoramique-restaurant-la-tour-montady.webp"
         alt="La terrasse panoramique du restaurant"
       />
 
@@ -74,6 +87,47 @@ export default function PageRestaurant() {
           </div>
         </section>
       ))}
+
+      <section className="bg-nuit text-creme">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <Apparition className="text-center">
+            <p className="surtitre text-or">L’équipe</p>
+            <h2 className="titre mx-auto mt-5 max-w-3xl text-4xl sm:text-5xl">En cuisine comme en salle, une seule équipe</h2>
+          </Apparition>
+          <Apparition delai={150} className="relative mt-12 aspect-[4/3] overflow-hidden sm:aspect-[16/9]">
+            <Image
+              src="/images/photos/equipe-restaurant-la-tour-montady.webp"
+              alt="L’équipe du Restaurant La Tour réunie sur la terrasse, face à la plaine de Montady"
+              fill
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="object-cover object-top"
+            />
+          </Apparition>
+        </div>
+      </section>
+
+      <section className="bg-creme-fonce">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <Apparition className="text-center">
+            <p className="surtitre text-cuivre-fonce">En images</p>
+            <h2 className="titre mt-5 text-4xl text-nuit sm:text-5xl">La Tour, de la cuisine à la table</h2>
+          </Apparition>
+          <div className="mt-12 columns-2 gap-3 sm:gap-4 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-4">
+            {GALERIE.map((g) => (
+              <div key={g.src} className="break-inside-avoid overflow-hidden">
+                <Image
+                  src={`/images/photos/${g.src}.webp`}
+                  alt={g.alt}
+                  width={g.l}
+                  height={g.h}
+                  sizes="(min-width: 1024px) 30vw, 50vw"
+                  className="h-auto w-full transition-transform duration-700 hover:scale-[1.03]"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="bg-nuit px-5 py-24 text-center text-creme sm:px-8">
         <p className="surtitre text-or">Repas de famille, baptêmes, communions, banquets</p>

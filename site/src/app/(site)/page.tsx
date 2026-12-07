@@ -33,8 +33,8 @@ export default function Accueil() {
       <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-nuit text-creme">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/images/hero.jpg"
-            alt="La terrasse ombragée du restaurant La Tour, tables dressées face à la plaine de Montady"
+            src="/images/photos/terrasse-panoramique-restaurant-la-tour-montady.webp"
+            alt="La terrasse couverte du Restaurant La Tour, tables dressées face à la plaine de Montady"
             fill
             priority
             sizes="100vw"
@@ -106,11 +106,11 @@ export default function Accueil() {
         </Apparition>
         <Apparition delai={150} className="relative">
           <div className="galet relative aspect-[4/5]">
-            <Image src="/images/salle.jpg" alt="La salle du restaurant, ses fauteuils cuivrés et ses suspensions dorées" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/photos/salle-restaurant-la-tour-montady.webp" alt="La salle du Restaurant La Tour à Montady, ses fauteuils cuivrés et ses suspensions dorées" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <div className="absolute -bottom-10 -right-4 hidden w-2/5 border-8 border-creme sm:block">
             <div className="galet relative aspect-square">
-              <Image src="/images/terrasse.jpg" alt="Une table dressée sur la terrasse, au soleil" fill sizes="20vw" className="object-cover" />
+              <Image src="/images/photos/salle-et-cave-a-vins-restaurant-la-tour.webp" alt="Tables dressées devant la cave à vins du restaurant" fill sizes="20vw" className="object-cover" />
             </div>
           </div>
         </Apparition>
@@ -140,17 +140,17 @@ export default function Accueil() {
             <div className="relative mx-auto h-[34rem] w-full max-w-md sm:h-[40rem] lg:max-w-none">
               <Apparition className="absolute right-0 top-0 w-[72%]">
                 <div className="galet relative aspect-[4/5]">
-                  <Image src="/images/galerie-1.jpg" alt="Une assiette dressée par le chef" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover" />
+                  <Image src="/images/photos/viande-grillee-girolles-restaurant-la-tour.webp" alt="Viande grillée, girolles, courgette et carotte fane, dressée sur assiette noire" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover" />
                 </div>
               </Apparition>
               <Apparition delai={200} className="absolute bottom-16 left-0 w-[55%]">
                 <div className="galet relative aspect-square">
-                  <Image src="/images/galerie-4.jpg" alt="Une entrée de poisson cru aux agrumes" fill sizes="(min-width: 1024px) 22vw, 55vw" className="object-cover" />
+                  <Image src="/images/photos/poisson-cru-grenade-restaurant-la-tour.webp" alt="Entrée de poisson cru, grains de grenade et émulsion" fill sizes="(min-width: 1024px) 22vw, 55vw" className="object-cover" />
                 </div>
               </Apparition>
               <Apparition delai={400} className="absolute bottom-0 right-6 w-[40%]">
                 <div className="galet relative aspect-square">
-                  <Image src="/images/galerie-3.jpg" alt="Un flambage en cuisine" fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-cover" />
+                  <Image src="/images/photos/dressage-lamelles-de-truffe-la-tour.webp" alt="En cuisine, une pensée posée sur des lamelles de truffe" fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-cover" />
                 </div>
               </Apparition>
             </div>
@@ -200,7 +200,7 @@ export default function Accueil() {
 
       {/* ------------------------------------------------------------ L'étang */}
       <section className="relative isolate overflow-hidden text-creme">
-        <Image src="/images/terrasse.jpg" alt="Une table dressée au soleil sur la terrasse" fill sizes="100vw" className="-z-20 object-cover" />
+        <Image src="/images/photos/table-dressee-terrasse-restaurant-la-tour.webp" alt="Une table dressée au soleil sur la terrasse" fill sizes="100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-nuit-profond/65" aria-hidden />
         <div className="mx-auto max-w-7xl px-5 py-32 sm:px-8 sm:py-44">
           <Apparition className="max-w-2xl">
