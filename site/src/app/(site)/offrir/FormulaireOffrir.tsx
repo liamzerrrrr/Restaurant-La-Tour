@@ -5,22 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { eurosVersCentimes, formaterEuros } from "@/lib/montant";
 
-type Raccourci = { libelle: string; euros: number };
 
 type Props = {
   minEuros: number;
   maxEuros: number;
-  raccourcis: Raccourci[];
+  montantInitial?: string;
   dureeValiditeMois: number;
   aujourdhui: string;
 };
 
 type Erreurs = Partial<Record<string, string>>;
 
-const enSaisie = (euros: number) => (Number.isInteger(euros) ? String(euros) : euros.toFixed(2).replace(".", ","));
 
-export function FormulaireOffrir({ minEuros, maxEuros, raccourcis, dureeValiditeMois, aujourdhui }: Props) {
-  const [montant, setMontant] = useState("");
+export function FormulaireOffrir({ minEuros, maxEuros, montantInitial = "", dureeValiditeMois, aujourdhui }: Props) {
+  const [montant, setMontant] = useState(montantInitial);
   const [acheteurNom, setAcheteurNom] = useState("");
   const [acheteurEmail, setAcheteurEmail] = useState("");
   const [beneficiaireNom, setBeneficiaireNom] = useState("");
@@ -95,29 +93,8 @@ export function FormulaireOffrir({ minEuros, maxEuros, raccourcis, dureeValidite
       <form onSubmit={payer} noValidate className="flex flex-col gap-8">
         <fieldset className="flex flex-col gap-3">
           <legend className="surtitre mb-3 text-cuivre-fonce">Le montant</legend>
-          {raccourcis.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {raccourcis.map((r) => {
-                const actif = centimes === Math.round(r.euros * 100);
-                return (
-                  <button
-                    key={r.libelle}
-                    type="button"
-                    onClick={() => setMontant(enSaisie(r.euros))}
-                    aria-pressed={actif}
-                    className={`min-h-11 border px-4 py-2 text-left text-sm transition-colors ${
-                      actif ? "border-cuivre bg-cuivre text-creme" : "border-trait hover:border-cuivre"
-                    }`}
-                  >
-                    {r.libelle}
-                    <span className="ml-2 tabular-nums opacity-80">{formaterEuros(Math.round(r.euros * 100))}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
           <label htmlFor="montant" className="text-sm">
-            Ou le montant de votre choix, de {minEuros} € à {maxEuros} €
+            Le montant de votre choix, de {minEuros} € à {maxEuros} €
           </label>
           <div className="relative max-w-xs">
             <input
@@ -129,11 +106,10 @@ export function FormulaireOffrir({ minEuros, maxEuros, raccourcis, dureeValidite
               onChange={(e) => setMontant(e.target.value)}
               aria-invalid={!!erreurs.montant}
               aria-describedby={erreurs.montant ? "erreur-montant" : undefined}
-              className="champ pr-10 text-2xl tabular-nums"
+              className="champ pr-10 text-3xl tabular-nums"
             />
             <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-xl text-anthracite/60">€</span>
           </div>
-          <p className="text-sm text-anthracite/70">Les menus s’entendent hors boissons.</p>
           {erreurs.montant && <p id="erreur-montant" className="text-sm text-alerte">{erreurs.montant}</p>}
         </fieldset>
 

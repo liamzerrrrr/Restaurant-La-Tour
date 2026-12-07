@@ -10,7 +10,7 @@ const LIENS = [
   { href: "/la-carte", libelle: "La carte" },
   { href: "/le-restaurant", libelle: "Le restaurant" },
   { href: "/montady", libelle: "Montady" },
-  { href: "/offrir", libelle: "Offrir" },
+  { href: "/offrir", libelle: "Bon cadeau" },
   { href: "/contact", libelle: "Contact" },
 ];
 

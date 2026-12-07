@@ -17,9 +17,9 @@ export const REGLAGES_PAR_DEFAUT: Reglages = {
   montantMaxEuros: 500,
   dureeValiditeMois: 12,
   raccourcis: [
-    { libelle: "Menu Découverte pour deux", euros: 71.8 },
-    { libelle: "Menu L’Oppidum pour deux", euros: 81.8 },
-    { libelle: "Menu Dégustation pour deux", euros: 138 },
+    { libelle: "50 €", euros: 50 },
+    { libelle: "100 €", euros: 100 },
+    { libelle: "150 €", euros: 150 },
   ],
   ventesOuvertes: true,
 };

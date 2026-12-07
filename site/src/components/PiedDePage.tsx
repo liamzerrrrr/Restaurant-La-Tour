@@ -75,7 +75,7 @@ export function PiedDePage() {
             </li>
             <li>
               <Link href="/conditions-cartes-cadeaux" className="hover:text-creme">
-                Cartes cadeaux
+                Conditions bon cadeau
               </Link>
             </li>
             <li>
