@@ -33,7 +33,7 @@ export function Diaporama({ images, intervalle = 6000 }: { images: { src: string
       ))}
       <div className="absolute bottom-8 right-5 z-10 flex gap-2 sm:right-8" aria-hidden>
         {images.map((im, i) => (
-          <span key={im.src} className={`h-px transition-all duration-700 ${i === actif ? "w-10 bg-or" : "w-4 bg-white/40"}`} />
+          <span key={im.src} className={`h-px transition-all duration-700 ${i === actif ? "w-10 bg-or" : "w-4 bg-creme/40"}`} />
         ))}
       </div>
     </div>

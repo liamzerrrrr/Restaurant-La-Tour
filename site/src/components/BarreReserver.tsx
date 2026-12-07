@@ -20,7 +20,7 @@ export function BarreReserver() {
   if (chemin.startsWith("/reserver") || chemin.startsWith("/reservation")) return null;
 
   return (
-    <div className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-white/10 bg-nuit/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-500 lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}>
+    <div className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-creme/10 bg-nuit/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-500 lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}>
       <a href={`tel:${MAISON.telephoneLien}`} className="btn btn-clair flex-1 !px-3" aria-label={`Appeler le restaurant au ${MAISON.telephone}`}>
         Appeler
       </a>

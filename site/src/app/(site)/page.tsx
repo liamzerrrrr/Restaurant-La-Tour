@@ -3,13 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Apparition } from "@/components/Apparition";
 import { Carrousel } from "@/components/Carrousel";
-import { Diaporama } from "@/components/Diaporama";
-import { Defilant, Ornement } from "@/components/Signature";
+import { Ornement } from "@/components/Signature";
 import { HORAIRES, MAISON } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
 import { ouvertureDuJour, phraseOuverture } from "@/lib/ouverture";
-import { aujourdhuiParis } from "@/lib/dates";
-import { RechercheTable } from "@/components/RechercheTable";
 
 export const metadata: Metadata = {
   title: { absolute: "Restaurant La Tour — Montady, face à l’étang | Cuisine de saison près de Béziers" },
@@ -32,47 +29,61 @@ export default function Accueil() {
 
   return (
     <main>
-      {/* ------------------------------------------------------------ Ouverture */}
-      <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-nuit-profond text-white">
-        <Diaporama
-          images={[
-            { src: "/images/hero.jpg", alt: "La terrasse couverte du Restaurant La Tour, face à l’étang de Montady" },
-            { src: "/images/galerie-1.jpg", alt: "Une assiette dressée par le chef" },
-            { src: "/images/salle.jpg", alt: "La salle du restaurant et ses suspensions dorées" },
-            { src: "/images/galerie-2.jpg", alt: "Un poisson rôti en croûte d’herbes" },
-          ]}
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-nuit-profond via-nuit-profond/45 to-nuit-profond/30" aria-hidden />
-        <div className="mx-auto w-full max-w-7xl px-5 pb-12 pt-32 sm:px-8 sm:pb-20">
-          <p className="capitales text-xs text-or-pale">Montady · Hérault</p>
-          <h1 className="titre mt-5 max-w-4xl text-[3.4rem] sm:text-8xl">
-            Une table face <em className="whitespace-nowrap text-or-pale">à l’étang</em>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-            La cuisine de saison du chef {MAISON.chef}, au pied de la tour, à dix minutes de Béziers.
-          </p>
-          <div className="mt-10 max-w-4xl">
-            <RechercheTable aujourdhui={aujourdhuiParis()} />
-          </div>
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/80">
-            <p className="flex items-center gap-3">
-              <span className={`size-2 rounded-full ${ouverture.midi || ouverture.soir ? "bg-[#7fc49a]" : "bg-white/40"}`} aria-hidden />
+      {/* ------------------------------------------------------------ Ouverture (hero du site d'août) */}
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-nuit text-creme">
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/images/hero.jpg"
+            alt="La terrasse ombragée du restaurant La Tour, tables dressées face à la plaine de Montady"
+            fill
+            priority
+            sizes="100vw"
+            className="zoom-lent object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/35 to-nuit/15" aria-hidden />
+          <div className="absolute inset-0 bg-gradient-to-r from-nuit/90 via-nuit/45 to-transparent" aria-hidden />
+        </div>
+        <div className="mx-auto w-full max-w-7xl px-5 pb-28 pt-32 sm:px-8 sm:pb-32">
+          <div className="max-w-2xl">
+            <p className="surtitre text-or" style={{ animation: "fondu 1s var(--ease-douce) 0.2s both" }}>
+              Montady · Occitanie
+            </p>
+            <h1 className="titre mt-6 text-[clamp(2.75rem,8vw,5.5rem)] !leading-[0.95]" style={{ animation: "fondu 1.1s var(--ease-douce) 0.35s both" }}>
+              Une cuisine de saison,
+              <span className="block font-light italic text-or">face aux vignes.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-creme/85 sm:text-lg" style={{ animation: "fondu 1.1s var(--ease-douce) 0.55s both" }}>
+              Des saveurs authentiques et raffinées, composées à partir de produits locaux et de saison, servies en salle ou en terrasse face au
+              grand paysage de l’étang de Montady.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animation: "fondu 1.1s var(--ease-douce) 0.75s both" }}>
+              <Link href="/reserver" className="btn">
+                Réserver une table
+              </Link>
+              <a href={`tel:${MAISON.telephoneLien}`} className="btn btn-clair" aria-label={`Appeler le restaurant au ${MAISON.telephone}`}>
+                {MAISON.telephone}
+              </a>
+            </div>
+            <p className="mt-8 flex items-center gap-3 text-sm text-creme/75" style={{ animation: "fondu 1.1s var(--ease-douce) 0.9s both" }}>
+              <span className={`size-2 rounded-full ${ouverture.midi || ouverture.soir ? "bg-[#9db08a]" : "bg-creme/40"}`} aria-hidden />
               {phraseOuverture(ouverture)}
             </p>
-            <Link href="/la-carte" className="lien-trait uppercase tracking-[0.16em]">
-              Découvrir la carte
-            </Link>
-            <a href={`tel:${MAISON.telephoneLien}`} className="lien-trait">
-              {MAISON.telephone}
-            </a>
           </div>
         </div>
+        <a
+          href="#la-maison"
+          className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-creme/60 transition-colors duration-300 hover:text-creme sm:flex"
+          aria-label="Découvrir la maison"
+        >
+          <span className="surtitre text-[0.5625rem]">Découvrir</span>
+          <span className="relative block h-12 w-px overflow-hidden bg-creme/25">
+            <span className="absolute inset-x-0 top-0 block h-5 bg-or" style={{ animation: "glisse 2.4s var(--ease-douce) infinite" }} />
+          </span>
+        </a>
       </section>
 
-      <Defilant mots={["Fait maison", "Produits de saison", "Face à l’étang", "Cuisine du chef Tony Mattu", "Vins du Languedoc", "Terrasse panoramique"]} sombre />
-
       {/* ------------------------------------------------------------ La maison */}
-      <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2 lg:gap-24">
+      <section id="la-maison" className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2 lg:gap-24">
         <Apparition>
           <p className="capitales text-xs text-cuivre-fonce">La maison</p>
           <h2 className="titre mt-5 text-4xl text-nuit sm:text-6xl">
@@ -97,7 +108,7 @@ export default function Accueil() {
           <div className="galet relative aspect-[4/5]">
             <Image src="/images/salle.jpg" alt="La salle du restaurant, ses fauteuils cuivrés et ses suspensions dorées" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
-          <div className="absolute -bottom-10 -left-8 hidden w-2/5 sm:block">
+          <div className="absolute -bottom-10 -right-4 hidden w-2/5 border-8 border-creme sm:block">
             <div className="galet relative aspect-square">
               <Image src="/images/terrasse.jpg" alt="Une table dressée sur la terrasse, au soleil" fill sizes="20vw" className="object-cover" />
             </div>
@@ -106,20 +117,20 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ La cuisine */}
-      <section className="bg-nuit-profond text-white">
+      <section className="bg-nuit-profond text-creme">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
           <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <Apparition>
-              <p className="capitales text-xs text-white/50">La cuisine</p>
+              <p className="capitales text-xs text-creme/50">La cuisine</p>
               <h2 className="titre mt-5 text-4xl sm:text-6xl">
                 Le rythme des saisons, <em className="cuivre-degrade">le goût du fait maison</em>
               </h2>
               <Ornement className="mt-8 !justify-start" largeur="w-16" />
-              <p className="mt-8 max-w-md text-lg leading-relaxed text-white/80">
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-creme/80">
                 {MAISON.chef} compose une carte qui change avec les saisons et met en avant les produits frais de la région. Une cuisine
                 française soignée, des classiques revisités d’une touche inattendue.
               </p>
-              <p className="mt-5 max-w-md leading-relaxed text-white/60">
+              <p className="mt-5 max-w-md leading-relaxed text-creme/60">
                 Tout est préparé sur place : c’est pourquoi nous vous demandons de commander votre dessert avec votre plat.
               </p>
               <Link href="/la-carte" className="btn btn-clair mt-10">
@@ -148,35 +159,35 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ Les menus */}
-      <section className="bg-nuit py-24 text-white sm:py-32">
+      <section className="bg-nuit py-24 text-creme sm:py-32">
         <Apparition className="px-5 text-center">
-          <p className="capitales text-xs text-white/50">Les menus</p>
-          <h2 className="capitales cuivre-degrade mt-5 text-4xl font-extralight sm:text-6xl">Passer à table</h2>
+          <p className="capitales text-xs text-creme/50">Les menus</p>
+          <h2 className="titre mt-5 text-4xl text-creme sm:text-6xl">Passer à table</h2>
           <Ornement className="mt-6" largeur="w-20" />
         </Apparition>
         <div className="mt-14">
           <Carrousel libelle="Les menus" sombre>
             {menus.map((m) => (
-              <article key={m.nom} className="flex h-full min-h-[27rem] flex-col rounded-[2rem] border border-cuivre/40 bg-gradient-to-b from-white/[0.07] to-transparent p-8 text-center">
-                <p className="capitales text-[0.65rem] text-white/45">{m.etapes.length} temps</p>
-                <h3 className="capitales mt-4 text-lg text-white">{m.nom}</h3>
+              <article key={m.nom} className="flex h-full min-h-[27rem] flex-col border border-or/25 bg-nuit-profond/40 transition-colors duration-500 hover:border-or/60 p-8 text-center">
+                <p className="capitales text-[0.65rem] text-creme/45">{m.etapes.length} temps</p>
+                <h3 className="capitales mt-4 text-lg text-creme">{m.nom}</h3>
                 <p className="titre mt-2 text-5xl text-or-pale">{prix(m.prix)}</p>
                 <Ornement className="mt-5" largeur="w-10" />
                 <ul className="mt-6 flex-1 space-y-4">
                   {m.etapes.slice(0, 3).map((e, j) => (
-                    <li key={j} className="titre text-lg leading-snug text-white/85">
+                    <li key={j} className="titre text-lg leading-snug text-creme/85">
                       {e.choix.map((c) => c.nom).join(" · ")}
                     </li>
                   ))}
                 </ul>
-                {m.mention && <p className="mt-4 text-sm italic text-white/50">{m.mention}</p>}
+                {m.mention && <p className="mt-4 text-sm italic text-creme/50">{m.mention}</p>}
               </article>
             ))}
-            <article className="flex h-full min-h-[27rem] flex-col items-center justify-center rounded-[2rem] border border-dashed border-cuivre/50 p-8 text-center">
-              <p className="capitales text-[0.65rem] text-white/45">{MIDI.titre}</p>
-              <p className="titre mt-4 text-3xl text-white">Le midi en semaine</p>
+            <article className="flex h-full min-h-[27rem] flex-col items-center justify-center border border-dashed border-or/40 p-8 text-center">
+              <p className="capitales text-[0.65rem] text-creme/45">{MIDI.titre}</p>
+              <p className="titre mt-4 text-3xl text-creme">Le midi en semaine</p>
               <p className="titre mt-3 text-5xl text-or-pale">{prix(MIDI.lignes[0].prix)}</p>
-              <p className="mt-3 text-white/60">Entrée, plat et dessert, selon l’ardoise du jour.</p>
+              <p className="mt-3 text-creme/60">Entrée, plat et dessert, selon l’ardoise du jour.</p>
             </article>
           </Carrousel>
         </div>
@@ -188,14 +199,14 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ L'étang */}
-      <section className="relative isolate overflow-hidden text-white">
+      <section className="relative isolate overflow-hidden text-creme">
         <Image src="/images/terrasse.jpg" alt="Une table dressée au soleil sur la terrasse" fill sizes="100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-nuit-profond/65" aria-hidden />
         <div className="mx-auto max-w-7xl px-5 py-32 sm:px-8 sm:py-44">
           <Apparition className="max-w-2xl">
             <p className="surtitre text-or">La vue</p>
             <h2 className="titre mt-5 text-4xl sm:text-6xl">L’étang de Montady, comme nulle part ailleurs</h2>
-            <p className="mt-8 text-lg leading-relaxed text-white/85">
+            <p className="mt-8 text-lg leading-relaxed text-creme/85">
               Asséché au XIIIᵉ siècle, l’étang dessine depuis une immense étoile de parcelles. Depuis notre terrasse, on le contemple en
               prenant son temps, de l’apéritif au café.
             </p>
@@ -233,7 +244,7 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ Offrir */}
-      <section className="bg-creme">
+      <section className="bg-creme-fonce">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:grid-cols-[1fr_auto]">
           <Apparition>
             <p className="surtitre text-cuivre-fonce">Le plaisir d’offrir</p>

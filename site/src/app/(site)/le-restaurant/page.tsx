@@ -56,7 +56,7 @@ export default function PageRestaurant() {
       />
 
       {CHAPITRES.map((c, i) => (
-        <section key={c.surtitre} className={i % 2 ? "bg-creme" : ""}>
+        <section key={c.surtitre} className={i % 2 ? "bg-creme-fonce" : ""}>
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-24">
             <Apparition className={`relative aspect-[4/5] overflow-hidden ${i % 2 ? "lg:order-2" : ""}`}>
               <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
@@ -75,10 +75,10 @@ export default function PageRestaurant() {
         </section>
       ))}
 
-      <section className="bg-nuit px-5 py-24 text-center text-white sm:px-8">
+      <section className="bg-nuit px-5 py-24 text-center text-creme sm:px-8">
         <p className="surtitre text-or">Repas de famille, baptêmes, communions, banquets</p>
         <h2 className="titre mx-auto mt-5 max-w-3xl text-4xl sm:text-5xl">Vos événements à La Tour</h2>
-        <p className="mx-auto mt-6 max-w-xl text-white/75">Parlez-nous de votre projet : nous vous préparons une proposition sur mesure.</p>
+        <p className="mx-auto mt-6 max-w-xl text-creme/75">Parlez-nous de votre projet : nous vous préparons une proposition sur mesure.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link href="/contact" className="btn">
             Demander un devis

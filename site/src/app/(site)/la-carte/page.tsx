@@ -38,11 +38,11 @@ function Plat({ nom, detail, prixTexte, note }: { nom: string; detail?: string; 
   return (
     <li className="group py-5">
       <div className="puce flex items-baseline gap-4">
-        <span className="capitales text-[0.95rem] text-white transition-colors group-hover:text-or-pale sm:text-base">{nom}</span>
-        <span className="mb-1 flex-1 border-b border-dotted border-white/15" aria-hidden />
+        <span className="titre text-xl text-creme transition-colors group-hover:text-or sm:text-2xl">{nom}</span>
+        <span className="mb-1 flex-1 border-b border-dotted border-creme/15" aria-hidden />
         <span className="whitespace-nowrap tabular-nums text-or-pale">{prixTexte}</span>
       </div>
-      {detail && <p className="mt-1.5 max-w-lg pl-[1.4rem] text-[0.95rem] leading-relaxed text-white/60">{detail}</p>}
+      {detail && <p className="mt-1.5 max-w-lg pl-[1.4rem] text-[0.95rem] leading-relaxed text-creme/60">{detail}</p>}
       {note && <p className="mt-1 pl-[1.4rem] text-sm italic text-or/80">{note}</p>}
     </li>
   );
@@ -50,23 +50,23 @@ function Plat({ nom, detail, prixTexte, note }: { nom: string; detail?: string; 
 
 export default function PageCarte() {
   return (
-    <main className="bg-nuit-profond text-white">
+    <main className="bg-nuit-profond text-creme">
       {/* Ouverture */}
       <section className="relative overflow-hidden px-5 pb-16 pt-40 text-center sm:pt-48">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(ellipse_at_top,rgb(180_124_81/0.18),transparent_60%)]" aria-hidden />
-        <p className="capitales text-xs text-white/50">Automne · Hiver</p>
-        <h1 className="capitales cuivre-degrade mt-6 text-5xl font-extralight sm:text-8xl">La carte</h1>
+        <p className="capitales text-xs text-creme/50">Automne · Hiver</p>
+        <h1 className="titre text-creme mt-6 text-5xl sm:text-8xl">La carte</h1>
         <Ornement className="mt-8" />
-        <p className="mx-auto mt-8 max-w-lg text-lg leading-relaxed text-white/65">
+        <p className="mx-auto mt-8 max-w-lg text-lg leading-relaxed text-creme/65">
           Une cuisine de saison, préparée sur place à partir de produits frais. Les plats évoluent au fil des arrivages.
         </p>
       </section>
 
-      <nav aria-label="Sections de la carte" className="sticky top-[60px] z-20 border-y border-white/10 bg-nuit-profond/90 backdrop-blur">
+      <nav aria-label="Sections de la carte" className="sticky top-[60px] z-20 border-y border-creme/10 bg-nuit-profond/90 backdrop-blur">
         <ul className="sans-barre mx-auto flex max-w-7xl gap-1 overflow-x-auto px-3 sm:justify-center sm:px-8">
           {SECTIONS.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="capitales block whitespace-nowrap px-4 py-4 text-[0.68rem] text-white/60 transition-colors hover:text-or-pale">
+              <a href={`#${s.id}`} className="capitales block whitespace-nowrap px-4 py-4 text-[0.68rem] text-creme/60 transition-colors hover:text-or-pale">
                 {s.libelle}
               </a>
             </li>
@@ -89,12 +89,12 @@ export default function PageCarte() {
                   ))}
                 </div>
               )}
-              <ul className="mt-6 divide-y divide-white/[0.07]">
+              <ul className="mt-6 divide-y divide-creme/[0.07]">
                 {r.plats.map((p) => (
                   <Plat key={p.nom} nom={p.nom} detail={p.detail} prixTexte={prix(p.prix)} note={p.note} />
                 ))}
               </ul>
-              {r.mention && <p className="mt-6 text-sm italic text-white/50">{r.mention}</p>}
+              {r.mention && <p className="mt-6 text-sm italic text-creme/50">{r.mention}</p>}
             </Apparition>
             <div className="hidden lg:block">
               <div className="sticky top-40 space-y-[-3rem]">
@@ -112,10 +112,10 @@ export default function PageCarte() {
       </section>
 
       {/* Les menus, en carrousel */}
-      <section id="menus" aria-labelledby="titre-menus" className="scroll-mt-32 border-t border-white/10 bg-nuit py-24">
+      <section id="menus" aria-labelledby="titre-menus" className="scroll-mt-32 border-t border-creme/10 bg-nuit py-24">
         <Apparition className="px-5 text-center">
-          <p className="capitales text-xs text-white/50">Les menus de La Tour</p>
-          <h2 id="titre-menus" className="capitales cuivre-degrade mt-5 text-4xl font-extralight sm:text-6xl">
+          <p className="capitales text-xs text-creme/50">Les menus de La Tour</p>
+          <h2 id="titre-menus" className="titre text-creme mt-5 text-4xl sm:text-6xl">
             Menus
           </h2>
           <Ornement className="mt-6" largeur="w-24" />
@@ -123,19 +123,19 @@ export default function PageCarte() {
         <div className="mt-14">
           <Carrousel libelle="Les menus" largeur="w-[84%] sm:w-[23rem]" sombre>
             {MENUS.map((m) => (
-              <article key={m.nom} className="flex h-full min-h-[34rem] flex-col rounded-[2rem] border border-cuivre/40 bg-gradient-to-b from-white/[0.06] to-transparent p-8">
-                <h3 className="capitales text-center text-lg text-white">{m.nom}</h3>
+              <article key={m.nom} className="flex h-full min-h-[34rem] flex-col border border-or/25 bg-nuit-profond/40 p-8">
+                <h3 className="titre text-center text-3xl text-creme">{m.nom}</h3>
                 <p className="titre mt-2 text-center text-4xl text-or-pale">{prix(m.prix)}</p>
                 <Ornement className="mt-4" largeur="w-10" />
-                {m.mention && <p className="mt-4 text-center text-sm italic text-white/55">{m.mention}</p>}
+                {m.mention && <p className="mt-4 text-center text-sm italic text-creme/55">{m.mention}</p>}
                 <ol className="mt-6 flex-1 space-y-5 text-center">
                   {m.etapes.map((e, j) => (
                     <li key={j}>
                       {e.choix.map((c, k) => (
                         <div key={c.nom}>
                           {k > 0 && <p className="titre my-1 text-sm italic text-or/70">ou</p>}
-                          <p className="titre text-xl leading-tight text-white">{c.nom}</p>
-                          {c.detail && <p className="mt-0.5 text-[0.8rem] leading-snug text-white/50">{c.detail}</p>}
+                          <p className="titre text-xl leading-tight text-creme">{c.nom}</p>
+                          {c.detail && <p className="mt-0.5 text-[0.8rem] leading-snug text-creme/50">{c.detail}</p>}
                           {c.supplement && <p className="mt-0.5 text-xs text-or">Supplément {prix(c.supplement)}</p>}
                         </div>
                       ))}
@@ -150,18 +150,18 @@ export default function PageCarte() {
 
       {/* Le midi : une ardoise */}
       <section id="midi" aria-labelledby="titre-midi" className="scroll-mt-32 px-5 py-24 sm:px-8">
-        <Apparition className="mx-auto max-w-3xl rounded-[2rem] border border-cuivre/40 bg-[linear-gradient(160deg,#2b2f34,#1d2024)] px-6 py-12 text-center shadow-2xl sm:px-14">
-          <p className="capitales text-xs text-white/50">Au déjeuner, en semaine</p>
-          <h2 id="titre-midi" className="capitales cuivre-degrade mt-4 text-3xl font-extralight sm:text-5xl">
+        <Apparition className="mx-auto max-w-3xl border border-or/30 bg-nuit-profond px-6 py-12 text-center shadow-2xl sm:px-14">
+          <p className="capitales text-xs text-creme/50">Au déjeuner, en semaine</p>
+          <h2 id="titre-midi" className="titre text-creme mt-4 text-3xl sm:text-5xl">
             {MIDI.titre}
           </h2>
           <Ornement className="mt-5" largeur="w-16" />
-          <p className="titre mt-6 text-xl italic text-white/70">Les plats du jour sont à l’ardoise</p>
+          <p className="titre mt-6 text-xl italic text-creme/70">Les plats du jour sont à l’ardoise</p>
           <ul className="mx-auto mt-8 max-w-xl text-left">
             {MIDI.lignes.map((l) => (
               <li key={l.nom} className="flex items-baseline gap-4 py-3">
-                <span className="puce text-white/90">{l.nom}</span>
-                <span className="mb-1 flex-1 border-b border-dotted border-white/15" aria-hidden />
+                <span className="puce text-creme/90">{l.nom}</span>
+                <span className="mb-1 flex-1 border-b border-dotted border-creme/15" aria-hidden />
                 <span className="whitespace-nowrap tabular-nums text-or-pale">{prix(l.prix)}</span>
               </li>
             ))}
@@ -170,14 +170,14 @@ export default function PageCarte() {
       </section>
 
       {/* Les vins */}
-      <section id="vins" aria-labelledby="titre-vins" className="scroll-mt-32 border-t border-white/10 bg-nuit px-5 py-24 sm:px-8">
+      <section id="vins" aria-labelledby="titre-vins" className="scroll-mt-32 border-t border-creme/10 bg-nuit px-5 py-24 sm:px-8">
         <Apparition className="text-center">
-          <p className="capitales text-xs text-white/50">La cave</p>
-          <h2 id="titre-vins" className="capitales cuivre-degrade mt-5 text-4xl font-extralight sm:text-6xl">
+          <p className="capitales text-xs text-creme/50">La cave</p>
+          <h2 id="titre-vins" className="titre text-creme mt-5 text-4xl sm:text-6xl">
             Les vins
           </h2>
           <Ornement className="mt-6" largeur="w-24" />
-          <p className="mx-auto mt-8 max-w-xl text-white/60">
+          <p className="mx-auto mt-8 max-w-xl text-creme/60">
             Les plus belles appellations du Languedoc, de Saint-Chinian à La Clape. Prix à la bouteille.
           </p>
           <p className="titre mt-4 text-2xl italic text-or-pale">
@@ -192,7 +192,7 @@ export default function PageCarte() {
       {/* Boissons */}
       <section id="boissons" aria-labelledby="titre-boissons" className="scroll-mt-32 px-5 py-24 sm:px-8">
         <Apparition className="text-center">
-          <h2 id="titre-boissons" className="capitales cuivre-degrade text-3xl font-extralight sm:text-5xl">
+          <h2 id="titre-boissons" className="titre text-creme text-3xl sm:text-5xl">
             Les boissons
           </h2>
           <Ornement className="mt-6" largeur="w-20" />
@@ -205,11 +205,11 @@ export default function PageCarte() {
                 {b.lignes.map((l) => (
                   <li key={l.nom}>
                     <div className="flex items-baseline gap-3">
-                      <span className="text-white/90">{l.nom}</span>
-                      <span className="mb-1 flex-1 border-b border-dotted border-white/10" aria-hidden />
+                      <span className="text-creme/90">{l.nom}</span>
+                      <span className="mb-1 flex-1 border-b border-dotted border-creme/10" aria-hidden />
                       <span className="whitespace-nowrap tabular-nums text-or-pale">{prix(l.prix)}</span>
                     </div>
-                    {l.detail && <p className="text-sm text-white/45">{l.detail}</p>}
+                    {l.detail && <p className="text-sm text-creme/45">{l.detail}</p>}
                   </li>
                 ))}
               </ul>
@@ -217,12 +217,12 @@ export default function PageCarte() {
           ))}
           <Apparition>
             <p className="capitales text-xs text-or">Pichets</p>
-            <p className="mt-4 text-white/90">{PICHETS.nom}</p>
+            <p className="mt-4 text-creme/90">{PICHETS.nom}</p>
             <ul className="mt-3 space-y-3">
               {PICHETS.formats.map((f) => (
                 <li key={f.contenance} className="flex items-baseline gap-3">
-                  <span className="text-white/90">{f.contenance}</span>
-                  <span className="mb-1 flex-1 border-b border-dotted border-white/10" aria-hidden />
+                  <span className="text-creme/90">{f.contenance}</span>
+                  <span className="mb-1 flex-1 border-b border-dotted border-creme/10" aria-hidden />
                   <span className="tabular-nums text-or-pale">{prix(f.prix)}</span>
                 </li>
               ))}
@@ -234,8 +234,8 @@ export default function PageCarte() {
       <section className="relative isolate overflow-hidden px-5 py-28 text-center sm:px-8">
         <Image src="/images/salle.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-nuit-profond via-nuit-profond/70 to-nuit-profond" aria-hidden />
-        <h2 className="capitales cuivre-degrade text-3xl font-extralight sm:text-5xl">Une envie ?</h2>
-        <p className="mt-5 text-white/70">Prix nets, service compris. La carte peut évoluer selon les arrivages.</p>
+        <h2 className="titre text-creme text-3xl sm:text-5xl">Une envie ?</h2>
+        <p className="mt-5 text-creme/70">Prix nets, service compris. La carte peut évoluer selon les arrivages.</p>
         <Link href="/reserver" className="btn mt-10">
           Réserver une table
         </Link>

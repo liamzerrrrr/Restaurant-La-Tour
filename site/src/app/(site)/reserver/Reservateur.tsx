@@ -117,7 +117,7 @@ export function Reservateur({
         </div>
 
         {etape === "choix" ? (
-          <div className="bg-white shadow-[0_30px_60px_-30px_rgb(36_39_43/0.25)]">
+          <div className="bg-papier shadow-[0_30px_60px_-30px_rgb(36_39_43/0.25)]">
             {/* Personnes */}
             <section aria-labelledby="t-couverts" className="flex flex-wrap items-center justify-between gap-4 border-b border-trait px-5 py-5 sm:px-8">
               <h2 id="t-couverts" className="titre text-2xl text-nuit">
@@ -171,12 +171,12 @@ export function Reservateur({
                       disabled={!j.disponible}
                       onClick={() => setJour(j.jour)}
                       className={`flex w-[4.6rem] shrink-0 snap-start flex-col items-center border py-3 transition-colors ${
-                        actif ? "border-nuit bg-nuit text-white" : j.disponible ? "border-trait hover:border-cuivre" : "border-trait/60 text-anthracite/30"
+                        actif ? "border-nuit bg-nuit text-creme" : j.disponible ? "border-trait hover:border-cuivre" : "border-trait/60 text-anthracite/30"
                       }`}
                     >
                       <span className="text-xs uppercase tracking-wider">{j.jour === aujourdhui ? "Auj." : jourCourt(j.jour)}</span>
                       <span className="titre text-2xl leading-tight">{Number(j.jour.slice(8))}</span>
-                      <span className={`text-[0.7rem] ${actif ? "text-white/70" : ""}`}>{jours && !j.disponible ? "complet" : moisCourt(j.jour)}</span>
+                      <span className={`text-[0.7rem] ${actif ? "text-creme/70" : ""}`}>{jours && !j.disponible ? "complet" : moisCourt(j.jour)}</span>
                     </button>
                   );
                 })}
@@ -214,7 +214,7 @@ export function Reservateur({
                           setService(s);
                           setHeure(null);
                         }}
-                        className={`rounded-full px-5 py-1.5 transition-colors ${service === s ? "bg-nuit text-white" : "hover:text-cuivre-fonce"}`}
+                        className={`rounded-full px-5 py-1.5 transition-colors ${service === s ? "bg-nuit text-creme" : "hover:text-cuivre-fonce"}`}
                       >
                         {s === "midi" ? "Déjeuner" : "Dîner"}
                       </button>
@@ -229,7 +229,7 @@ export function Reservateur({
                 ) : chargeCreneaux || creneaux === null ? (
                   <div className="grid grid-cols-3 gap-2 sm:grid-cols-6" aria-hidden>
                     {Array.from({ length: 6 }, (_, i) => (
-                      <span key={i} className="h-12 animate-pulse bg-creme" />
+                      <span key={i} className="h-12 animate-pulse bg-creme-fonce" />
                     ))}
                   </div>
                 ) : aucunLibre ? (
@@ -248,7 +248,7 @@ export function Reservateur({
                         aria-pressed={heure === c.heure}
                         className={`h-12 border text-[0.95rem] tabular-nums transition-colors ${
                           heure === c.heure
-                            ? "border-nuit bg-nuit text-white"
+                            ? "border-nuit bg-nuit text-creme"
                             : c.disponible
                               ? "border-trait hover:border-cuivre"
                               : "border-trait/60 text-anthracite/30 line-through"
@@ -263,7 +263,7 @@ export function Reservateur({
             </section>
 
             {/* Barre de validation, collée en bas de l'écran sur téléphone */}
-            <div className="sticky bottom-0 z-10 flex items-center justify-between gap-4 border-t border-trait bg-white/95 px-5 py-4 backdrop-blur sm:px-8">
+            <div className="sticky bottom-0 z-10 flex items-center justify-between gap-4 border-t border-trait bg-creme/95 px-5 py-4 backdrop-blur sm:px-8">
               <p className={`text-sm sm:text-base ${resume ? "text-nuit" : "text-anthracite/50"}`}>{resume ?? "Choisissez un créneau"}</p>
               <button type="button" onClick={continuer} disabled={!heure} className="btn shrink-0">
                 Continuer
@@ -272,7 +272,7 @@ export function Reservateur({
           </div>
         ) : (
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-            <div className="order-2 bg-white p-6 shadow-[0_30px_60px_-30px_rgb(36_39_43/0.25)] sm:p-8 lg:order-1">
+            <div className="order-2 bg-papier p-6 shadow-[0_30px_60px_-30px_rgb(36_39_43/0.25)] sm:p-8 lg:order-1">
               {modification ? (
                 <>
                   <h2 className="titre text-3xl text-nuit">Confirmer la modification</h2>
@@ -309,7 +309,7 @@ export function Reservateur({
                 </>
               )}
               {etat.erreur && (
-                <p role="alert" className="mt-6 border-l-2 border-alerte bg-creme px-4 py-3 text-alerte">
+                <p role="alert" className="mt-6 border-l-2 border-alerte bg-creme-fonce px-4 py-3 text-alerte">
                   {etat.erreur}
                 </p>
               )}
@@ -323,7 +323,7 @@ export function Reservateur({
               )}
             </div>
 
-            <aside className="order-1 self-start bg-nuit p-6 text-white sm:p-8 lg:order-2">
+            <aside className="order-1 self-start bg-nuit p-6 text-creme sm:p-8 lg:order-2">
               <p className="surtitre text-or">Votre table</p>
               {jour && heure && (
                 <dl className="mt-5 space-y-4">
@@ -333,11 +333,11 @@ export function Reservateur({
                   </div>
                   <div className="flex gap-8">
                     <div>
-                      <dt className="text-xs uppercase tracking-wider text-white/60">Heure</dt>
+                      <dt className="text-xs uppercase tracking-wider text-creme/60">Heure</dt>
                       <dd className="titre mt-1 text-2xl">{heureLisible(heure)}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase tracking-wider text-white/60">Personnes</dt>
+                      <dt className="text-xs uppercase tracking-wider text-creme/60">Personnes</dt>
                       <dd className="titre mt-1 text-2xl">{couverts}</dd>
                     </div>
                   </div>
@@ -346,7 +346,7 @@ export function Reservateur({
               <button type="button" onClick={() => setEtape("choix")} className="mt-6 text-sm text-or-pale underline underline-offset-4">
                 Modifier le jour ou l’heure
               </button>
-              <p className="mt-6 border-t border-white/15 pt-5 text-sm leading-relaxed text-white/70">
+              <p className="mt-6 border-t border-creme/15 pt-5 text-sm leading-relaxed text-creme/70">
                 Restaurant La Tour, 4 rue Marcelle Huc et Résistants, Montady. Dernière commande à 13 h 15 le midi, 20 h 30 le soir.
               </p>
             </aside>
@@ -412,7 +412,7 @@ function Calendrier({
               disabled={!dispo.get(d)}
               onClick={() => onChoix(d)}
               aria-label={`${dateLongue(d)}${dispo.get(d) ? "" : ", complet ou fermé"}`}
-              className={`aspect-square text-sm ${d === jour ? "bg-nuit text-white" : dispo.get(d) ? "hover:bg-cuivre-pale" : "text-anthracite/25 line-through"}`}
+              className={`aspect-square text-sm ${d === jour ? "bg-nuit text-creme" : dispo.get(d) ? "hover:bg-cuivre-pale" : "text-anthracite/25 line-through"}`}
             >
               {Number(d.slice(8))}
             </button>

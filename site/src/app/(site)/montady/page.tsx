@@ -58,7 +58,7 @@ export default function PageMontady() {
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <ol className="grid gap-px bg-trait md:grid-cols-2 lg:grid-cols-3">
           {LIEUX.map((l, i) => (
-            <Apparition key={l.nom} delai={(i % 3) * 120} className="h-full bg-white p-8 sm:p-10">
+            <Apparition key={l.nom} delai={(i % 3) * 120} className="h-full bg-papier p-8 sm:p-10">
               <li>
                 <p className="titre text-5xl text-cuivre/40">{String(i + 1).padStart(2, "0")}</p>
                 <h2 className="titre mt-4 text-3xl text-nuit">{l.nom}</h2>
@@ -69,7 +69,7 @@ export default function PageMontady() {
           ))}
         </ol>
       </section>
-      <section className="bg-creme px-5 py-20 text-center sm:px-8">
+      <section className="bg-creme-fonce px-5 py-20 text-center sm:px-8">
         <h2 className="titre text-4xl text-nuit sm:text-5xl">Terminez la journée à table</h2>
         <Link href="/reserver" className="btn mt-8">
           Réserver

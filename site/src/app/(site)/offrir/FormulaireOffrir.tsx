@@ -78,19 +78,19 @@ export function FormulaireOffrir({ minEuros, maxEuros, raccourcis, dureeValidite
     <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
       {/* Aperçu : la carte se remplit au fil de la saisie */}
       <div className="lg:sticky lg:top-8 lg:self-start">
-        <div className="relative mx-auto max-w-md overflow-hidden bg-nuit p-8 text-white shadow-[0_30px_60px_-30px_rgba(36,39,43,0.7)]" aria-hidden="true">
+        <div className="relative mx-auto max-w-md overflow-hidden bg-nuit p-8 text-creme shadow-[0_30px_60px_-30px_rgba(23,21,18,0.7)]" aria-hidden="true">
           <div className="text-center">
-            <p className="font-serif text-4xl italic text-[#c9a037]">La Tour</p>
-            <p className="surtitre mt-1 text-[0.6rem] text-white/70">Restaurant · Montady</p>
+            <p className="titre text-4xl italic text-or">La Tour</p>
+            <p className="surtitre mt-1 text-[0.6rem] text-creme/70">Restaurant · Montady</p>
           </div>
           <div className="mt-10 text-center">
-            <p className="surtitre text-[0.65rem] text-cuivre-pale">Carte cadeau</p>
+            <p className="surtitre text-[0.65rem] text-or">Carte cadeau</p>
             <p className="mt-2 text-5xl tabular-nums">{montantValide ? formaterEuros(centimes!) : "— €"}</p>
-            <p className="mt-6 min-h-8 font-serif text-2xl italic">{beneficiaireNom ? `Pour ${beneficiaireNom}` : " "}</p>
-            <p className="min-h-6 font-serif italic text-white/70">{acheteurNom ? `de la part de ${acheteurNom}` : " "}</p>
-            {message && <p className="mt-5 border-t border-white/15 pt-5 font-serif italic text-white/85">« {message} »</p>}
+            <p className="mt-6 min-h-8 titre text-2xl italic">{beneficiaireNom ? `Pour ${beneficiaireNom}` : " "}</p>
+            <p className="min-h-6 titre italic text-creme/70">{acheteurNom ? `de la part de ${acheteurNom}` : " "}</p>
+            {message && <p className="mt-5 border-t border-creme/15 pt-5 titre italic text-creme/85">« {message} »</p>}
           </div>
-          <p className="mt-10 text-center text-xs text-white/55">Valable {dureeValiditeMois} mois · code personnel envoyé par e-mail</p>
+          <p className="mt-10 text-center text-xs text-creme/55">Valable {dureeValiditeMois} mois · code personnel envoyé par e-mail</p>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export function FormulaireOffrir({ minEuros, maxEuros, raccourcis, dureeValidite
                     onClick={() => setMontant(enSaisie(r.euros))}
                     aria-pressed={actif}
                     className={`min-h-11 border px-4 py-2 text-left text-sm transition-colors ${
-                      actif ? "border-cuivre bg-cuivre text-white" : "border-trait hover:border-cuivre"
+                      actif ? "border-cuivre bg-cuivre text-creme" : "border-trait hover:border-cuivre"
                     }`}
                   >
                     {r.libelle}
@@ -180,7 +180,7 @@ export function FormulaireOffrir({ minEuros, maxEuros, raccourcis, dureeValidite
 
         <div className="flex flex-col gap-4 border-t border-trait pt-6">
           <label className="flex items-start gap-3 text-sm">
-            <input type="checkbox" checked={conditions} onChange={(e) => setConditions(e.target.checked)} className="mt-1 size-4 accent-[#b47c51]" />
+            <input type="checkbox" checked={conditions} onChange={(e) => setConditions(e.target.checked)} className="mt-1 size-4 accent-[#a85736]" />
             <span>
               J’accepte les{" "}
               <Link href="/conditions-cartes-cadeaux" target="_blank" className="text-cuivre-fonce underline underline-offset-2">
@@ -226,8 +226,8 @@ function Choix<T extends string>({ nom, valeur, actuel, onChange, titre, detail 
 }) {
   const actif = valeur === actuel;
   return (
-    <label className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${actif ? "border-cuivre bg-creme" : "border-trait hover:border-cuivre/60"}`}>
-      <input type="radio" name={nom} value={valeur} checked={actif} onChange={() => onChange(valeur)} className="mt-1 accent-[#b47c51]" />
+    <label className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${actif ? "border-cuivre bg-creme-fonce" : "border-trait hover:border-cuivre/60"}`}>
+      <input type="radio" name={nom} value={valeur} checked={actif} onChange={() => onChange(valeur)} className="mt-1 accent-[#a85736]" />
       <span>
         <span className="block">{titre}</span>
         <span className="block text-sm text-anthracite/70">{detail}</span>

@@ -4,11 +4,11 @@ import { HORAIRES, MAISON } from "@/lib/maison";
 
 export function PiedDePage() {
   return (
-    <footer className="bg-nuit-profond pb-20 text-sm text-white/70 lg:pb-0">
+    <footer className="bg-nuit-profond pb-20 text-sm text-creme/70 lg:pb-0">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
-        <div className="text-white">
+        <div className="text-creme">
           <Logo taille="grande" />
-          <p className="mt-6 max-w-xs leading-relaxed text-white/70">
+          <p className="mt-6 max-w-xs leading-relaxed text-creme/70">
             Cuisine de saison du chef {MAISON.chef}, face à l’étang de Montady, au pied de la tour.
           </p>
         </div>
@@ -20,7 +20,7 @@ export function PiedDePage() {
             <br />
             {MAISON.ville}
           </address>
-          <a href={MAISON.itineraire} target="_blank" rel="noopener noreferrer" className="lien-trait mt-3 inline-block text-white">
+          <a href={MAISON.itineraire} target="_blank" rel="noopener noreferrer" className="lien-trait mt-3 inline-block text-creme">
             Itinéraire
           </a>
         </div>
@@ -32,31 +32,31 @@ export function PiedDePage() {
             <br />
             Soir : 19 h 15 – 20 h 30
             <br />
-            <span className="text-white/50">{HORAIRES.fermeture}.</span>
+            <span className="text-creme/50">{HORAIRES.fermeture}.</span>
           </p>
         </div>
 
         <div>
           <p className="surtitre text-or">Réservation</p>
-          <a href={`tel:${MAISON.telephoneLien}`} className="titre mt-3 block text-2xl text-white">
+          <a href={`tel:${MAISON.telephoneLien}`} className="titre mt-3 block text-2xl text-creme">
             {MAISON.telephone}
           </a>
-          <Link href="/reserver" className="lien-trait mt-2 inline-block text-white">
+          <Link href="/reserver" className="lien-trait mt-2 inline-block text-creme">
             Réserver en ligne
           </Link>
           <ul className="mt-6 flex gap-5">
             <li>
-              <a href={MAISON.reseaux.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={MAISON.reseaux.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-creme">
                 Instagram
               </a>
             </li>
             <li>
-              <a href={MAISON.reseaux.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={MAISON.reseaux.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-creme">
                 Facebook
               </a>
             </li>
             <li>
-              <a href={MAISON.reseaux.tripadvisor} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={MAISON.reseaux.tripadvisor} target="_blank" rel="noopener noreferrer" className="hover:text-creme">
                 Tripadvisor
               </a>
             </li>
@@ -64,27 +64,27 @@ export function PiedDePage() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-white/50 sm:px-8">
+      <div className="border-t border-creme/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-creme/50 sm:px-8">
           <p>© {new Date().getFullYear()} {MAISON.societe.raison}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link href="/partenaires" className="hover:text-white">
+              <Link href="/partenaires" className="hover:text-creme">
                 Partenaires
               </Link>
             </li>
             <li>
-              <Link href="/conditions-cartes-cadeaux" className="hover:text-white">
+              <Link href="/conditions-cartes-cadeaux" className="hover:text-creme">
                 Cartes cadeaux
               </Link>
             </li>
             <li>
-              <Link href="/mentions-legales" className="hover:text-white">
+              <Link href="/mentions-legales" className="hover:text-creme">
                 Mentions légales
               </Link>
             </li>
             <li>
-              <Link href="/confidentialite" className="hover:text-white">
+              <Link href="/confidentialite" className="hover:text-creme">
                 Confidentialité
               </Link>
             </li>

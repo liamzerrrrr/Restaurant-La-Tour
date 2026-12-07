@@ -1,41 +1,50 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Identité de la maison, relevée sur latourdemontady.com (décembre 2026) :
-   cuivre des boutons et des titres, anthracite du texte, gris nuit des
-   bandeaux, Century Gothic partout. Le cuivre d'origine contraste à 3,5 pour 1
-   sur blanc : réservé aux grands textes et aux boutons. Les petits textes
-   cuivrés prennent la déclinaison foncée (5,8 pour 1).
+   Charte reprise du site d'août (restaurant-la-tour.vercel.app), choisie par
+   la maison en décembre 2026 : fond sombre chaud de la carte papier, crème
+   rosée des panneaux clairs, cuivre du logo. Cormorant Garamond pour les
+   titres, Inter pour le texte. Les noms des couleurs restent ceux du code
+   (cuivre, nuit, crème…) : seules les valeurs changent, tout le site suit.
    ========================================================================== */
 @theme {
-  --color-cuivre: #b47c51;
-  --color-cuivre-fonce: #8a5a36;
-  --color-cuivre-pale: #e9d8c8;
-  --color-anthracite: #40403f;
-  --color-nuit: #33373d;
-  --color-nuit-profond: #24272b;
-  --color-creme: #f6f1ec;
-  --color-trait: #e4ddd5;
-  --color-ok: #3f6b4a;
+  /* Cuivre du logo : boutons, liens, prix. */
+  --color-cuivre: #a85736;
+  /* Petits textes cuivrés sur crème (contraste suffisant). */
+  --color-cuivre-fonce: #8c4528;
+  --color-cuivre-clair: #c87f55;
+  --color-cuivre-pale: #e3d3c6;
+  /* Texte courant : le brun très sombre de la carte. */
+  --color-anthracite: #2b2825;
+  --color-nuit: #22201d;
+  --color-nuit-profond: #171512;
+  --color-creme: #f0e3da;
+  --color-creme-fonce: #e3d3c6;
+  --color-papier: #faf4ef;
+  --color-sable: #cdb7a5;
+  --color-trait: #d9c6b7;
+  --color-ok: #4a5140;
   --color-alerte: #a3342b;
-  --color-or: #c9a037;
-  --color-or-pale: #e8d5a3;
+  /* Cuivre pâle : filets, sur-titres et détails sur fond sombre. */
+  --color-or: #d5ab93;
+  --color-or-pale: #d5ab93;
 
-  --font-sans: "Century Gothic", CenturyGothic, AppleGothic, "Jost Variable", ui-sans-serif, sans-serif;
-  /* Titres : un garamond élégant, pour la touche « maison de cuisine ». */
-  --font-titre: "Cormorant Garamond Variable", "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+  --font-titre: "Cormorant Garamond Variable", "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
 
   --ease-douce: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background: white;
+    background: var(--color-creme);
     color: var(--color-anthracite);
     font-family: var(--font-sans);
   }
@@ -48,16 +57,42 @@
 
   ::selection {
     background: var(--color-cuivre);
-    color: white;
+    color: var(--color-creme);
+  }
+
+  fieldset {
+    min-inline-size: 0;
   }
 }
 
 @layer components {
   .titre {
     font-family: var(--font-titre);
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.05;
+  }
+
+  /* Lien du menu : filet cuivre pâle qui se déploie au survol. */
+  .lien-nav {
+    position: relative;
+    padding-block: 0.25rem;
+  }
+  .lien-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: var(--color-or);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-douce);
+  }
+  .lien-nav:hover::after,
+  .lien-nav[aria-current="page"]::after {
+    transform: scaleX(1);
   }
 
   .lien-trait {
@@ -75,23 +110,28 @@
   /* Grands titres en capitales espacées, dégradé cuivre : la signature de la carte papier. */
   .capitales {
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.28em;
     line-height: 1.1;
   }
+  /* Accent des titres : cuivre pâle en italique léger, comme le hero d'août. */
   .cuivre-degrade {
-    background: linear-gradient(100deg, #9a6640 0%, #d9a877 45%, #f0d2ad 55%, #b47c51 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-or);
+    font-style: italic;
+    font-weight: 300;
   }
 
   /* Photos aux angles très arrondis, cerclées de cuivre, comme sur la carte. */
+  /* Photos à angles droits ; la vignette en débord porte un cadre crème. */
   .galet {
-    border-radius: 2.75rem;
     overflow: hidden;
-    box-shadow: 0 0 0 1px rgb(180 124 81 / 0.55), 0 30px 60px -25px rgb(0 0 0 / 0.6);
+  }
+  .galet img {
+    transition: transform 1.2s var(--ease-douce);
+  }
+  .galet:hover img {
+    transform: scale(1.04);
   }
 
   .puce {
@@ -106,7 +146,7 @@
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #e8c9a0, #b47c51);
+    background: var(--color-cuivre);
   }
 
   .sans-barre {
@@ -120,22 +160,23 @@
     display: block;
     width: 3rem;
     height: 1px;
-    background: var(--color-cuivre);
+    background: var(--color-or);
   }
 
   .btn.btn-clair {
     background: transparent;
-    color: white;
-    border: 1px solid rgb(255 255 255 / 0.55);
+    color: var(--color-creme);
+    border: 1px solid currentColor;
   }
   .btn.btn-clair:hover:not(:disabled) {
-    background: white;
+    background: var(--color-creme);
     color: var(--color-nuit);
   }
 
   .surtitre {
-    font-size: 0.75rem;
-    letter-spacing: 0.22em;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
   }
 
@@ -143,7 +184,7 @@
     width: 100%;
     min-height: 3rem;
     border: 1px solid var(--color-trait);
-    background: white;
+    background: var(--color-papier);
     padding: 0.7rem 0.9rem;
     font-size: 1rem;
     color: var(--color-anthracite);
@@ -161,17 +202,23 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 3.25rem;
-    padding: 0 1.75rem;
+    padding: 0 2.25rem;
     background: var(--color-cuivre);
-    color: white;
-    font-size: 0.9rem;
-    letter-spacing: 0.12em;
+    border: 1px solid var(--color-cuivre);
+    color: var(--color-creme);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    transition: background 0.3s var(--ease-douce), transform 0.3s var(--ease-douce);
+    transition: background-color 0.4s var(--ease-douce), border-color 0.4s var(--ease-douce), color 0.4s var(--ease-douce),
+      transform 0.4s var(--ease-douce), box-shadow 0.4s var(--ease-douce);
   }
 
   .btn:hover:not(:disabled) {
-    background: var(--color-cuivre-fonce);
+    background: var(--color-cuivre-clair);
+    border-color: var(--color-cuivre-clair);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px rgb(27 25 23 / 0.55);
   }
 
   .btn:disabled {
@@ -181,12 +228,22 @@
 
   .btn.btn-contour {
     background: transparent;
-    color: var(--color-anthracite);
-    border: 1px solid var(--color-trait);
+    color: currentColor;
+    border: 1px solid currentColor;
   }
 
   .btn.btn-contour:hover:not(:disabled) {
-    background: var(--color-creme);
+    background: var(--color-nuit);
+    border-color: var(--color-nuit);
+    color: var(--color-creme);
+  }
+
+  /* Filet cuivre pâle sous les sur-titres. */
+  .filet-or {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--color-or);
   }
 }
 
@@ -215,11 +272,17 @@
 }
 
 @keyframes zoom-lent {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
 }
 .zoom-lent {
-  animation: zoom-lent 9s var(--ease-douce) both;
+  animation: zoom-lent 32s ease-in-out infinite alternate;
+  transform-origin: 62% 55%;
+}
+
+@keyframes glisse {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

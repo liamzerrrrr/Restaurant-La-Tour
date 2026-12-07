@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-// Century Gothic est la police de la maison. Jost, géométrique et très proche,
-// prend le relais sur les appareils qui ne l'ont pas. Auto-hébergée : aucun
+// Polices de la charte d’août : Inter pour le texte, Cormorant Garamond pour
+// les titres. Auto-hébergées : aucun
 // appel à Google Fonts, donc rien à déclarer au titre du RGPD.
-import "@fontsource-variable/jost";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#33373d",
+  themeColor: "#22201d",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -44,20 +44,20 @@ export function Navigation() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 text-white transition-[background-color,padding,box-shadow] duration-500 ${
-          transparent ? "bg-transparent py-5" : "bg-nuit/95 py-3 shadow-[0_1px_0_rgb(255_255_255/0.06)] backdrop-blur"
+        className={`fixed inset-x-0 top-0 z-40 text-creme transition-[background-color,padding,box-shadow] duration-500 ${
+          transparent ? "bg-gradient-to-b from-nuit/70 to-transparent py-6" : "bg-nuit/95 py-3 shadow-[0_1px_0_0_rgba(213,171,147,0.18)] backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
           <Link href="/" aria-label="Restaurant La Tour, accueil" className="shrink-0">
-            <Logo />
+            <Logo compact={!transparent} />
           </Link>
 
           <nav aria-label="Principale" className="hidden lg:block">
-            <ul className="flex items-center gap-8 text-[0.8rem] uppercase tracking-[0.16em]">
+            <ul className="flex items-center gap-7 text-[0.8125rem] uppercase tracking-[0.14em]">
               {LIENS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} aria-current={chemin.startsWith(l.href) ? "page" : undefined} className="lien-trait pb-1 text-white/85 hover:text-white">
+                  <Link href={l.href} aria-current={chemin.startsWith(l.href) ? "page" : undefined} className="lien-nav whitespace-nowrap text-creme/85 transition-colors hover:text-creme">
                     {l.libelle}
                   </Link>
                 </li>
@@ -65,7 +65,10 @@ export function Navigation() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-5">
+            <a href={`tel:${MAISON.telephoneLien}`} className="lien-nav hidden whitespace-nowrap text-[0.8125rem] tracking-[0.14em] text-creme/85 hover:text-creme xl:block">
+              {MAISON.telephone}
+            </a>
             <Link href="/reserver" className="btn !min-h-11 !px-5 text-[0.75rem]">
               Réserver
             </Link>
@@ -78,8 +81,8 @@ export function Navigation() {
               className="flex size-11 items-center justify-center lg:hidden"
             >
               <span className="relative block h-3 w-6" aria-hidden>
-                <span className={`absolute left-0 h-px w-6 bg-white transition-transform duration-300 ${ouvert ? "top-1.5 rotate-45" : "top-0"}`} />
-                <span className={`absolute left-0 h-px w-6 bg-white transition-transform duration-300 ${ouvert ? "top-1.5 -rotate-45" : "top-3"}`} />
+                <span className={`absolute left-0 h-px w-6 bg-papier transition-transform duration-300 ${ouvert ? "top-1.5 rotate-45" : "top-0"}`} />
+                <span className={`absolute left-0 h-px w-6 bg-papier transition-transform duration-300 ${ouvert ? "top-1.5 -rotate-45" : "top-3"}`} />
               </span>
             </button>
           </div>
@@ -89,21 +92,21 @@ export function Navigation() {
       <div
         id="menu-mobile"
         hidden={!ouvert}
-        className="fixed inset-0 z-30 flex flex-col bg-nuit-profond px-6 pb-10 pt-28 text-white lg:hidden"
+        className="fixed inset-0 z-30 flex flex-col bg-nuit px-6 pb-10 pt-28 text-creme lg:hidden"
       >
         <nav aria-label="Menu mobile">
           <ul className="space-y-5">
             {LIENS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="titre text-4xl">
+                <Link href={l.href} className="titre text-4xl transition-colors hover:text-or">
                   {l.libelle}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="mt-auto space-y-2 text-sm text-white/70">
-          <a href={`tel:${MAISON.telephoneLien}`} className="block text-lg text-white">
+        <div className="mt-auto space-y-2 text-sm text-creme/70">
+          <a href={`tel:${MAISON.telephoneLien}`} className="block text-lg text-creme">
             {MAISON.telephone}
           </a>
           <p>

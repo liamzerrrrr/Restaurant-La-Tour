@@ -53,7 +53,7 @@ export function Carrousel({
   };
 
   const fleche = `flex size-12 items-center justify-center rounded-full border transition-colors disabled:opacity-25 ${
-    sombre ? "border-cuivre/50 text-or-pale hover:bg-cuivre hover:text-white" : "border-cuivre/40 text-cuivre-fonce hover:bg-cuivre hover:text-white"
+    sombre ? "border-cuivre/50 text-or-pale hover:bg-cuivre hover:text-creme" : "border-cuivre/40 text-cuivre-fonce hover:bg-cuivre hover:text-creme"
   }`;
 
   return (
@@ -83,7 +83,7 @@ export function Carrousel({
         </button>
         <div className="flex gap-2" aria-hidden>
           {elements.map((_, i) => (
-            <span key={i} className={`h-px transition-all duration-500 ${i === actif ? "w-8 bg-cuivre" : `w-3 ${sombre ? "bg-white/30" : "bg-anthracite/25"}`}`} />
+            <span key={i} className={`h-px transition-all duration-500 ${i === actif ? "w-8 bg-cuivre" : `w-3 ${sombre ? "bg-creme/30" : "bg-anthracite/25"}`}`} />
           ))}
         </div>
         <button type="button" onClick={() => aller(actif + 1)} disabled={bornes.fin} aria-label="Suivant" className={fleche}>

@@ -37,7 +37,7 @@ export default async function PageReservation({
 
   if (aVenir && q.modifier) {
     return (
-      <main className="bg-creme">
+      <main className="bg-creme-fonce">
         <div className="mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-8 sm:pt-40">
           <Link href={`/reservation/${jeton}`} className="text-sm text-cuivre-fonce underline-offset-4 hover:underline">
             ← Garder ma réservation telle quelle
@@ -70,11 +70,11 @@ export default async function PageReservation({
         : null;
 
   return (
-    <main className="bg-creme">
+    <main className="bg-creme-fonce">
       <div className="mx-auto max-w-2xl px-4 pb-24 pt-32 sm:px-8 sm:pt-40">
         <div className="text-center">
           <span
-            className={`mx-auto flex size-16 items-center justify-center rounded-full ${annulee ? "bg-anthracite/10 text-anthracite" : "bg-ok text-white"}`}
+            className={`mx-auto flex size-16 items-center justify-center rounded-full ${annulee ? "bg-anthracite/10 text-anthracite" : "bg-ok text-creme"}`}
             aria-hidden
           >
             <Icone nom={annulee ? "croix" : "coche"} className="size-8" />
@@ -83,7 +83,7 @@ export default async function PageReservation({
           {sousTitre && <p className="mx-auto mt-3 max-w-md text-lg text-anthracite/80">{sousTitre}</p>}
         </div>
 
-        <section className={`mt-10 bg-white shadow-[0_30px_60px_-30px_rgb(36_39_43/0.25)] ${annulee ? "opacity-70" : ""}`}>
+        <section className={`mt-10 bg-papier shadow-[0_30px_60px_-30px_rgb(36_39_43/0.25)] ${annulee ? "opacity-70" : ""}`}>
           <div className="border-b border-trait px-6 py-6 sm:px-8">
             <p className="surtitre text-cuivre-fonce">Restaurant La Tour · Montady</p>
             <p className={`titre mt-3 text-3xl text-nuit first-letter:uppercase sm:text-4xl ${annulee ? "line-through" : ""}`}>{dateLongue(r.jour)}</p>
@@ -107,7 +107,7 @@ export default async function PageReservation({
 
         {aVenir && (
           <>
-            <section className="mt-8 bg-white px-6 py-6 sm:px-8">
+            <section className="mt-8 bg-papier px-6 py-6 sm:px-8">
               <h2 className="titre text-2xl text-nuit">Bon à savoir</h2>
               <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed">
                 <li>La dernière commande est prise à 13 h 15 le midi et à 20 h 30 le soir.</li>
@@ -153,7 +153,7 @@ function Action({ href, icone, libelle, externe }: { href: string; icone: Parame
     <a
       href={href}
       {...(externe ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="flex flex-col items-center gap-2 bg-white px-3 py-5 text-sm text-nuit transition-colors hover:bg-creme"
+      className="flex flex-col items-center gap-2 bg-papier px-3 py-5 text-sm text-nuit transition-colors hover:bg-creme-fonce"
     >
       <span className="text-cuivre">
         <Icone nom={icone} className="size-6" />

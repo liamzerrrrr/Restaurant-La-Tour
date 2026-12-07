@@ -21,7 +21,7 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
   return (
     <>
       <main>
-        <section className="relative isolate overflow-hidden bg-nuit text-white">
+        <section className="relative isolate overflow-hidden bg-nuit text-creme">
           <Image
             src="/images/terrasse.jpg"
             alt="Table dressée sur la terrasse du Restaurant La Tour, face à l’étang de Montady"
@@ -31,9 +31,9 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
             className="-z-10 object-cover opacity-45"
           />
           <div className="mx-auto max-w-6xl px-5 pb-16 pt-36 sm:pb-24 sm:pt-44">
-            <p className="surtitre text-white/80">Carte cadeau</p>
+            <p className="surtitre text-creme/80">Carte cadeau</p>
             <h1 className="titre mt-4 max-w-3xl text-5xl sm:text-7xl">Offrez un repas face à l’étang de Montady</h1>
-            <p className="mt-4 max-w-xl text-lg text-white/85">
+            <p className="mt-4 max-w-xl text-lg text-creme/85">
               Le montant que vous voulez, une carte envoyée par e-mail en quelques minutes, valable {reglages.dureeValiditeMois} mois sur
               toute la carte.
             </p>
@@ -42,7 +42,7 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
 
         <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
           {paiement === "annule" && (
-            <p role="status" className="mb-8 border-l-2 border-cuivre bg-creme px-4 py-3">
+            <p role="status" className="mb-8 border-l-2 border-cuivre bg-creme-fonce px-4 py-3">
               Le paiement a été interrompu, rien n’a été débité. Vous pouvez reprendre votre commande ci-dessous.
             </p>
           )}
@@ -60,7 +60,7 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
           )}
         </section>
 
-        <section className="bg-creme">
+        <section className="bg-creme-fonce">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-3">
             <div>
               <p className="surtitre text-cuivre-fonce">1. Vous choisissez</p>

@@ -36,7 +36,7 @@ export function RechercheTable({ aujourdhui }: { aujourdhui: string }) {
         e.preventDefault();
         router.push(`/reserver?couverts=${couverts}&jour=${jour}&service=${service}`);
       }}
-      className="grid grid-flow-row-dense grid-cols-2 gap-px overflow-hidden bg-white/20 text-nuit shadow-2xl sm:grid-cols-[1fr_1.6fr_1fr_auto]"
+      className="grid grid-flow-row-dense grid-cols-2 gap-px overflow-hidden bg-creme/20 text-nuit shadow-2xl sm:grid-cols-[1fr_1.6fr_1fr_auto]"
       aria-label="Réserver une table"
     >
       <Choix id="r-couverts" libelle="Personnes">
@@ -70,7 +70,7 @@ export function RechercheTable({ aujourdhui }: { aujourdhui: string }) {
 
 function Choix({ id, libelle, large, children }: { id: string; libelle: string; large?: boolean; children: React.ReactNode }) {
   return (
-    <div className={`bg-white px-4 py-2.5 ${large ? "col-span-2 sm:col-span-1" : ""}`}>
+    <div className={`bg-papier px-4 py-2.5 ${large ? "col-span-2 sm:col-span-1" : ""}`}>
       <label htmlFor={id} className="block text-[0.65rem] uppercase tracking-[0.18em] text-anthracite/60">
         {libelle}
       </label>

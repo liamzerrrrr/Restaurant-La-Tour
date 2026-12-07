@@ -12,7 +12,7 @@ export function FormulaireContact() {
 
   if (etat.ok) {
     return (
-      <div role="status" className="flex flex-col justify-center bg-creme p-10">
+      <div role="status" className="flex flex-col justify-center bg-creme-fonce p-10">
         <p className="surtitre text-cuivre-fonce">Merci</p>
         <p className="titre mt-4 text-4xl text-nuit">Votre demande est partie.</p>
         <p className="mt-4 text-lg">Nous vous répondons par e-mail, généralement sous 48 heures.</p>
@@ -21,7 +21,7 @@ export function FormulaireContact() {
   }
 
   return (
-    <form action={action} className="bg-creme p-6 sm:p-10" key={JSON.stringify(etat.valeurs ?? {})}>
+    <form action={action} className="bg-creme-fonce p-6 sm:p-10" key={JSON.stringify(etat.valeurs ?? {})}>
       <div role="radiogroup" aria-label="Objet" className="flex gap-2">
         {(["devis", "message"] as const).map((t) => (
           <button
@@ -30,7 +30,7 @@ export function FormulaireContact() {
             role="radio"
             aria-checked={type === t}
             onClick={() => setType(t)}
-            className={`border px-4 py-2 text-sm ${type === t ? "border-nuit bg-nuit text-white" : "border-trait bg-white"}`}
+            className={`border px-4 py-2 text-sm ${type === t ? "border-nuit bg-nuit text-creme" : "border-trait bg-papier"}`}
           >
             {t === "devis" ? "Demande de devis" : "Simple message"}
           </button>

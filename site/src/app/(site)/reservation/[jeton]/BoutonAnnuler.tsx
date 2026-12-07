@@ -16,7 +16,7 @@ export function BoutonAnnuler({ jeton }: { jeton: string }) {
     );
   }
   return (
-    <div className="w-full border border-alerte/30 bg-white p-5">
+    <div className="w-full border border-alerte/30 bg-papier p-5">
       <p>Annuler cette réservation ? La table sera proposée à d’autres convives.</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button

@@ -22,7 +22,7 @@ export default async function PageReserver({ searchParams }: { searchParams: Pro
   };
 
   return (
-    <main className="bg-creme">
+    <main className="bg-creme-fonce">
       <div className="mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-8 sm:pt-40">
         <p className="surtitre text-cuivre-fonce">Réservation</p>
         <h1 className="titre mt-3 text-5xl text-nuit sm:text-6xl">Votre table à La Tour</h1>
@@ -37,7 +37,7 @@ export default async function PageReserver({ searchParams }: { searchParams: Pro
         {reglages.ouvertEnLigne ? (
           <Reservateur maxCouverts={reglages.maxCouverts} aujourdhui={aujourdhui} horizonJours={reglages.horizonJours} initial={initial} />
         ) : (
-          <div className="mt-12 bg-white p-10 text-center">
+          <div className="mt-12 bg-papier p-10 text-center">
             <p className="titre text-3xl text-nuit">La réservation en ligne est momentanément fermée.</p>
             <p className="mt-4">Appelez-nous, nous trouverons une table.</p>
             <a href={`tel:${MAISON.telephoneLien}`} className="btn mt-8">
