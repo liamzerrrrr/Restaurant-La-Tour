@@ -29,14 +29,15 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
   }
 
   const liens = [
+    { href: "/admin", libelle: "Accueil" },
     { href: "/admin/reservations", libelle: "Réservations" },
-    { href: "/admin/valider", libelle: "Valider un bon" },
     { href: "/admin/registre", libelle: "Cartes cadeaux" },
     { href: "/admin/sur-place", libelle: "Vendre une carte" },
     ...(membre.role === "gerant"
       ? [
+          { href: "/admin/reservations/reglages", libelle: "Fermer un jour · horaires" },
           { href: "/admin/equipe", libelle: "Équipe" },
-          { href: "/admin/reglages", libelle: "Réglages cartes" },
+          { href: "/admin/reglages", libelle: "Vente en ligne des cartes" },
         ]
       : []),
   ];
@@ -45,11 +46,14 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
     <div className="min-h-dvh bg-creme">
       <header className="bg-nuit text-white print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
-          <Link href="/admin/reservations" className="flex items-baseline gap-3">
+          <Link href="/admin" className="flex items-baseline gap-3">
             <span className="font-serif text-2xl italic text-[#c9a037]">La Tour</span>
             <span className="surtitre text-[0.6rem] text-white/70">Espace équipe</span>
           </Link>
           <div className="flex items-center gap-4 text-sm">
+            <Link href="/admin/valider" className="btn hidden !min-h-10 !px-5 sm:inline-flex">
+              Valider un bon
+            </Link>
             <span className="text-white/80">
               {membre.nom}
               {membre.role === "gerant" && <span className="text-white/50"> · gérant</span>}
@@ -61,7 +65,13 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
         </div>
         <NavAdmin liens={liens} />
       </header>
-      <main className="mx-auto max-w-6xl px-5 py-8 sm:py-10">{children}</main>
+      <main className="mx-auto max-w-6xl px-5 pb-28 pt-8 sm:py-10">{children}</main>
+      {/* Sur téléphone : le bouton « Valider un bon » reste toujours à portée de pouce. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-trait bg-creme/95 p-3 backdrop-blur sm:hidden print:hidden">
+        <Link href="/admin/valider" className="btn w-full !min-h-14 text-base">
+          Valider un bon
+        </Link>
+      </div>
     </div>
   );
 }

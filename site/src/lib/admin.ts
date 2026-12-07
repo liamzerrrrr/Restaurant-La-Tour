@@ -36,7 +36,7 @@ export async function exigerGerant(): Promise<Membre> {
 
 /** Évite qu'un lien « suite » piégé renvoie hors du back-office. */
 export function cheminSur(suite: string | null | undefined): string {
-  return suite && suite.startsWith("/admin/") && !suite.startsWith("//") ? suite : "/admin/reservations";
+  return suite && suite.startsWith("/admin/") && !suite.startsWith("//") ? suite : "/admin";
 }
 
 /** Les erreurs levées par la base sont déjà rédigées pour la salle. */

@@ -5,7 +5,7 @@ import { supabaseConnecte } from "@/lib/supabase/serveur";
 import { aujourdhuiParis } from "@/lib/dates";
 import { FormFermeture, FormReglagesResa, SupprimerFermeture } from "./Formulaires";
 
-export const metadata: Metadata = { title: "Réglages des réservations" };
+export const metadata: Metadata = { title: "Fermer un jour · horaires" };
 
 export default async function PageReglagesResa() {
   await exigerGerant();
@@ -21,11 +21,10 @@ export default async function PageReglagesResa() {
       <Link href="/admin/reservations" className="text-sm text-cuivre-fonce underline-offset-2 hover:underline">
         ← Réservations
       </Link>
-      <h1 className="mt-4 text-3xl">Réglages des réservations</h1>
-      {reglages && horaires && <FormReglagesResa reglages={reglages} horaires={horaires} />}
-
+      <h1 className="mt-4 text-3xl">Fermer un jour · horaires</h1>
+      <p className="mt-2 text-anthracite/80">Bloquez un service ou un jour (congés, privatisation…), puis réglez si besoin les horaires et le nombre de couverts.</p>
       <section className="mt-8 bg-white p-6 sm:p-8">
-        <h2 className="text-xl">Fermetures exceptionnelles</h2>
+        <h2 className="text-xl">Bloquer un service ou fermer un jour</h2>
         <p className="mt-1 text-sm text-anthracite/70">Congés, privatisation, jour férié… Les créneaux concernés ne sont plus proposés en ligne.</p>
         <FormFermeture min={aujourdhuiParis()} />
         {fermetures?.length ? (
@@ -46,6 +45,10 @@ export default async function PageReglagesResa() {
           <p className="mt-6 text-sm text-anthracite/60">Aucune fermeture à venir.</p>
         )}
       </section>
+
+      <h2 className="mt-10 text-xl">Horaires et capacité</h2>
+      {reglages && horaires && <FormReglagesResa reglages={reglages} horaires={horaires} />}
+
     </div>
   );
 }

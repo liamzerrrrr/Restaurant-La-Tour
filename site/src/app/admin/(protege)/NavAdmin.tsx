@@ -5,11 +5,15 @@ import { usePathname } from "next/navigation";
 
 export function NavAdmin({ liens }: { liens: { href: string; libelle: string }[] }) {
   const chemin = usePathname();
+  // L'onglet actif est celui dont l'adresse correspond le mieux (le plus long préfixe).
+  const correspond = (href: string) =>
+    href === "/admin" ? chemin === "/admin" : chemin === href || chemin.startsWith(href + "/") || (href === "/admin/registre" && chemin.startsWith("/admin/bons/"));
+  const meilleur = liens.filter((l) => correspond(l.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   return (
     <nav aria-label="Espace équipe" className="border-t border-white/10">
       <ul className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3">
         {liens.map((l) => {
-          const actif = chemin === l.href || chemin.startsWith(l.href + "/") || (l.href === "/admin/registre" && chemin.startsWith("/admin/bons/"));
+          const actif = l.href === meilleur;
           return (
             <li key={l.href}>
               <Link
