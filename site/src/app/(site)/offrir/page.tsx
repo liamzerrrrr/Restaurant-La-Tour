@@ -30,12 +30,16 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
             sizes="100vw"
             className="-z-10 object-cover opacity-45"
           />
-          <div className="mx-auto max-w-6xl px-5 pb-16 pt-36 sm:pb-24 sm:pt-44">
+          <div className="mx-auto max-w-6xl px-5 pb-16 pt-36 text-center sm:pb-24 sm:pt-44">
             <p className="surtitre text-creme/80">Carte cadeau</p>
-            <h1 className="titre mt-4 max-w-3xl text-5xl sm:text-7xl">Offrez un repas face à l’étang de Montady</h1>
-            <p className="mt-4 max-w-xl text-lg text-creme/85">
-              Choisissez le montant, elle arrive par e-mail en quelques minutes. À savourer pendant{" "}
-              {reglages.dureeValiditeMois === 12 ? "un an" : `${reglages.dureeValiditeMois} mois`}, sur toute notre carte.
+            <h1 className="titre mx-auto mt-4 max-w-3xl text-5xl sm:text-7xl">Offrez un repas face à l’étang de Montady</h1>
+            <p className="titre mx-auto mt-8 max-w-2xl text-2xl italic leading-snug text-creme/90 sm:text-[1.7rem]">
+              Il y a des cadeaux qu’on range, et d’autres qu’on savoure. Offrir La Tour, c’est offrir une table face à l’étang de Montady,
+              et le plaisir de choisir son moment.
+            </p>
+            <p className="capitales mx-auto mt-8 max-w-3xl text-[0.7rem] leading-loose text-creme/60">
+              Montant libre · Envoyée par e-mail en quelques minutes · Valable{" "}
+              {reglages.dureeValiditeMois === 12 ? "un an" : `${reglages.dureeValiditeMois} mois`}
             </p>
           </div>
         </section>
