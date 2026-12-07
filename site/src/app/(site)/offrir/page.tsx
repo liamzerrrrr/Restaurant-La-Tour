@@ -34,8 +34,8 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
             <p className="surtitre text-creme/80">Carte cadeau</p>
             <h1 className="titre mt-4 max-w-3xl text-5xl sm:text-7xl">Offrez un repas face à l’étang de Montady</h1>
             <p className="mt-4 max-w-xl text-lg text-creme/85">
-              Le montant que vous voulez, une carte envoyée par e-mail en quelques minutes, valable {reglages.dureeValiditeMois} mois sur
-              toute la carte.
+              Choisissez le montant, elle arrive par e-mail en quelques minutes. À savourer pendant{" "}
+              {reglages.dureeValiditeMois === 12 ? "un an" : `${reglages.dureeValiditeMois} mois`}, sur toute notre carte.
             </p>
           </div>
         </section>
