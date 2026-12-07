@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FormulaireOffrir } from "./FormulaireOffrir";
+import { Enveloppe } from "./Enveloppe";
 import { lireReglages } from "@/lib/reglages";
 import { aujourdhuiParis } from "@/lib/dates";
 import { MAISON } from "@/lib/maison";
@@ -43,6 +44,8 @@ export default async function PageOffrir({ searchParams }: { searchParams: Promi
             </p>
           </div>
         </section>
+
+        <Enveloppe />
 
         <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
           {paiement === "annule" && (

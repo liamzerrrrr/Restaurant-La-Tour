@@ -293,3 +293,138 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Carte cadeau : l'enveloppe qui s'ouvre au défilement (page Offrir).
+   Les variables --cachet, --rabat, --carte vont de 0 à 1 (voir Enveloppe.tsx).
+--------------------------------------------------------------------------- */
+.enveloppe-section {
+  height: 260vh;
+}
+.enveloppe-scene {
+  --cachet: 0;
+  --rabat: 0;
+  --carte: 0;
+  --indice: 1;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.enveloppe {
+  position: relative;
+  width: min(86vw, 34rem);
+  aspect-ratio: 1.55;
+  transform: translateY(calc(var(--carte) * 26%));
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+  will-change: transform;
+}
+.enveloppe-fond {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to bottom, #b98d74, #d9c2b1 55%);
+}
+.enveloppe-carte {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 6%;
+  aspect-ratio: 1580 / 995;
+  z-index: 1;
+  overflow: hidden;
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.55);
+  transform: translateY(calc(var(--carte) * -96%)) scale(calc(1 + var(--carte) * 0.08));
+  will-change: transform;
+}
+.enveloppe-poche {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(to top right, transparent 49.6%, rgba(140, 69, 40, 0.12) 50%, transparent 50.6%),
+    linear-gradient(to top left, transparent 49.6%, rgba(140, 69, 40, 0.12) 50%, transparent 50.6%),
+    linear-gradient(to top, #efe3d9, #faf4ef);
+}
+.enveloppe-rabat {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(calc(var(--rabat) * 180deg));
+  will-change: transform;
+}
+.enveloppe-scene[data-rabat="ouvert"] .enveloppe-rabat {
+  z-index: 0;
+}
+.enveloppe-rabat-recto,
+.enveloppe-rabat-verso {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  backface-visibility: hidden;
+}
+.enveloppe-rabat-recto {
+  background: linear-gradient(to bottom, #fbf6f1, #eadccf);
+}
+.enveloppe-rabat-verso {
+  /* rotateY et non rotateX : la face passe au dos sans retourner le triangle. */
+  transform: rotateY(180deg);
+  background: linear-gradient(to bottom, #e3d3c6, #cdb7a5);
+}
+.enveloppe-scene[data-carte="sortie"] .enveloppe-carte {
+  z-index: 5;
+}
+.enveloppe-cachet {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 12vw, 4.25rem);
+  aspect-ratio: 1;
+  border-radius: 48% 52% 50% 46% / 50% 46% 54% 50%;
+  background: radial-gradient(circle at 35% 30%, #c87f55, #a85736 45%, #6f321b);
+  box-shadow:
+    inset 0 0 0 4px rgba(111, 50, 27, 0.55),
+    inset 0 2px 3px rgba(255, 220, 190, 0.35),
+    0 6px 10px rgba(0, 0, 0, 0.35);
+  color: #f0e3da;
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  font-style: italic;
+  opacity: calc(1 - var(--cachet));
+  transform: translate(-50%, -50%) translateY(calc(var(--cachet) * -3rem)) rotate(calc(var(--cachet) * -30deg))
+    scale(calc(1 + var(--cachet) * 0.3));
+  will-change: transform, opacity;
+}
+.enveloppe-indice {
+  margin-top: 3.5rem;
+  opacity: var(--indice);
+}
+@media (prefers-reduced-motion: reduce) {
+  .enveloppe-section {
+    height: auto;
+  }
+  .enveloppe-scene {
+    --cachet: 1;
+    --rabat: 1;
+    --carte: 1;
+    --indice: 0;
+    position: relative;
+    height: auto;
+    padding: 10rem 0 4rem;
+  }
+  .enveloppe-rabat {
+    z-index: 0;
+  }
+  .enveloppe-carte {
+    z-index: 5;
+  }
+}
