@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { HORAIRES, MAISON } from "@/lib/maison";
+import { HORAIRES, MAISON, RESERVATION_EN_LIGNE } from "@/lib/maison";
 
 export function PiedDePage() {
   return (
@@ -41,9 +41,11 @@ export function PiedDePage() {
           <a href={`tel:${MAISON.telephoneLien}`} className="titre mt-3 block text-2xl text-creme">
             {MAISON.telephone}
           </a>
-          <Link href="/reserver" className="lien-trait mt-2 inline-block text-creme">
-            Réserver en ligne
-          </Link>
+          {RESERVATION_EN_LIGNE && (
+            <Link href="/reserver" className="lien-trait mt-2 inline-block text-creme">
+              Réserver en ligne
+            </Link>
+          )}
           <ul className="mt-6 flex gap-5">
             <li>
               <a href={MAISON.reseaux.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-creme">

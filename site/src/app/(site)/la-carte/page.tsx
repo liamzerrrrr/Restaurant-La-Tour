@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { BoutonReserver } from "@/components/BoutonReserver";
 import { Apparition } from "@/components/Apparition";
 import { DefilementMenus } from "@/components/DefilementMenus";
 import { Ornement, TitreRubrique } from "@/components/Signature";
@@ -243,9 +243,7 @@ export default function PageCarte() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-nuit-profond via-nuit-profond/70 to-nuit-profond" aria-hidden />
         <h2 className="titre text-creme text-3xl sm:text-5xl">Une envie ?</h2>
         <p className="mt-5 text-creme/70">Prix nets, service compris. La carte peut évoluer selon les arrivages.</p>
-        <Link href="/reserver" className="btn mt-10">
-          Réserver une table
-        </Link>
+        <BoutonReserver className="btn mt-10" />
       </section>
     </main>
   );

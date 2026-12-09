@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MAISON } from "@/lib/maison";
+import { MAISON, RESERVATION_EN_LIGNE } from "@/lib/maison";
 
 export const metadata: Metadata = {
   title: "Liens · Restaurant La Tour, Montady",
@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 };
 
 const LIENS: { libelle: string; href: string; externe?: boolean; principal?: boolean }[] = [
-  { libelle: "Réserver une table", href: "/reserver?utm_source=instagram&utm_medium=bio", principal: true },
+  RESERVATION_EN_LIGNE
+    ? { libelle: "Réserver une table", href: "/reserver?utm_source=instagram&utm_medium=bio", principal: true }
+    : { libelle: "Réserver par téléphone", href: `tel:${MAISON.telephoneLien}`, principal: true },
   { libelle: "Offrir un bon cadeau", href: "/offrir?utm_source=instagram&utm_medium=bio" },
   { libelle: "La carte", href: "/la-carte?utm_source=instagram&utm_medium=bio" },
-  { libelle: "Appeler le restaurant", href: `tel:${MAISON.telephoneLien}` },
   { libelle: "Itinéraire", href: MAISON.itineraire, externe: true },
 ];
 

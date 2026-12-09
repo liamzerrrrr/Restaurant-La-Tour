@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BoutonReserver } from "@/components/BoutonReserver";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
@@ -69,9 +70,7 @@ export function Navigation() {
             <a href={`tel:${MAISON.telephoneLien}`} className="lien-nav hidden whitespace-nowrap text-[0.8125rem] tracking-[0.14em] text-creme/85 hover:text-creme xl:block">
               {MAISON.telephone}
             </a>
-            <Link href="/reserver" className="btn !min-h-11 !px-5 text-[0.75rem]">
-              Réserver
-            </Link>
+            <BoutonReserver className="btn !min-h-11 !px-5 text-[0.75rem]" libelle="Réserver" libelleTelephone="Réserver" />
             <button
               type="button"
               onClick={() => setOuvert((o) => !o)}

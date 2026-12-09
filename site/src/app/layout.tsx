@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s — Restaurant La Tour, Montady",
   },
   description:
-    "Cuisine de saison du chef Tony Mattu, face à l’étang de Montady, près de Béziers. Réservez votre table en ligne ou offrez une carte cadeau.",
+    "Cuisine de saison du chef Tony Mattu, face à l’étang de Montady, près de Béziers. Réservations au 04 67 90 50 73, carte cadeau en ligne.",
   openGraph: { type: "website", locale: "fr_FR", siteName: "Restaurant La Tour", images: ["/images/og-image.jpg"] },
 };
 

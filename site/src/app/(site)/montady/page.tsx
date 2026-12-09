@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { BoutonReserver } from "@/components/BoutonReserver";
 import { EnTetePage } from "@/components/EnTetePage";
 import { Apparition } from "@/components/Apparition";
-import { MAISON } from "@/lib/maison";
+import { MAISON, RESERVATION_EN_LIGNE } from "@/lib/maison";
 
 const URL_PAGE = "https://latourdemontady.com/montady";
 
@@ -219,10 +219,8 @@ export default function PageMontady() {
               {MAISON.chef} et son équipe vous servent une cuisine de saison qui marie les saveurs du terroir et la créativité.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/reserver" className="btn">
-                Réserver une table
-              </Link>
-              <a href={`tel:${MAISON.telephoneLien}`} className="btn btn-contour text-creme">
+              <BoutonReserver />
+              <a href={`tel:${MAISON.telephoneLien}`} className={`btn btn-contour text-creme ${RESERVATION_EN_LIGNE ? "" : "hidden"}`}>
                 {MAISON.telephone}
               </a>
             </div>
@@ -279,12 +277,10 @@ export default function PageMontady() {
       <section className="bg-creme-fonce px-5 py-20 text-center sm:px-8">
         <h2 className="titre text-4xl text-nuit sm:text-5xl">Terminez la journée à table, face à l’étang</h2>
         <p className="mx-auto mt-5 max-w-xl text-anthracite/85">
-          {MAISON.adresse}, {MAISON.ville}. Réservez en ligne ou au {MAISON.telephone}.
+          {MAISON.adresse}, {MAISON.ville}. Réservez au {MAISON.telephone}.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link href="/reserver" className="btn">
-            Réserver
-          </Link>
+          <BoutonReserver libelle="Réserver" libelleTelephone="Appeler pour réserver" />
           <a href={MAISON.itineraire} target="_blank" rel="noopener" className="btn btn-contour text-nuit">
             Itinéraire
           </a>

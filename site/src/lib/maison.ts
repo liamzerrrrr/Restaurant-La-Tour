@@ -40,3 +40,10 @@ export const HORAIRES = {
     { jour: "Dimanche", midi: true, soir: false },
   ],
 } as const;
+
+/**
+ * Réservation en ligne. Désactivée le 9/12/2026 à la demande de Tomy : les
+ * réservations se prennent par téléphone. Repasser à true pour remettre tous
+ * les boutons « Réserver » vers /reserver (le module reste en place).
+ */
+export const RESERVATION_EN_LIGNE = false;

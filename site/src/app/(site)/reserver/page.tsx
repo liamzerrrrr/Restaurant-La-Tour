@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { lireReglagesResa } from "@/lib/resa";
 import { aujourdhuiParis } from "@/lib/dates";
-import { MAISON } from "@/lib/maison";
+import { MAISON, RESERVATION_EN_LIGNE } from "@/lib/maison";
 import { Reservateur } from "./Reservateur";
 
 export const metadata: Metadata = {
@@ -34,11 +34,11 @@ export default async function PageReserver({ searchParams }: { searchParams: Pro
           .
         </p>
 
-        {reglages.ouvertEnLigne ? (
+        {reglages.ouvertEnLigne && RESERVATION_EN_LIGNE ? (
           <Reservateur maxCouverts={reglages.maxCouverts} aujourdhui={aujourdhui} horizonJours={reglages.horizonJours} initial={initial} />
         ) : (
           <div className="mt-12 bg-papier p-10 text-center">
-            <p className="titre text-3xl text-nuit">La réservation en ligne est momentanément fermée.</p>
+            <p className="titre text-3xl text-nuit">Les réservations se prennent par téléphone.</p>
             <p className="mt-4">Appelez-nous, nous trouverons une table.</p>
             <a href={`tel:${MAISON.telephoneLien}`} className="btn mt-8">
               {MAISON.telephone}

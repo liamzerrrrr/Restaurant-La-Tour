@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BoutonReserver } from "@/components/BoutonReserver";
 import { EnTetePage } from "@/components/EnTetePage";
 import { Apparition } from "@/components/Apparition";
 import { MAISON } from "@/lib/maison";
@@ -142,9 +143,7 @@ export default function PageRestaurant() {
           <Link href="/contact" className="btn">
             Demander un devis
           </Link>
-          <Link href="/reserver" className="btn btn-clair">
-            Réserver une table
-          </Link>
+          <BoutonReserver className="btn btn-clair" />
         </div>
       </section>
     </main>

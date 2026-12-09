@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BoutonReserver } from "@/components/BoutonReserver";
 import { Apparition } from "@/components/Apparition";
 import { DefilementMenus } from "@/components/DefilementMenus";
 import { VideoPresentation } from "@/components/VideoPresentation";
 import VideoFondAccueil from "@/components/VideoFondAccueil";
 import { Ornement } from "@/components/Signature";
-import { HORAIRES, MAISON } from "@/lib/maison";
+import { HORAIRES, MAISON, RESERVATION_EN_LIGNE } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
 import { ouvertureDuJour, phraseOuverture } from "@/lib/ouverture";
 
 export const metadata: Metadata = {
   title: { absolute: "Restaurant La Tour — Montady, face à l’étang | Cuisine de saison près de Béziers" },
   description:
-    "Restaurant La Tour à Montady : cuisine de saison du chef Tony Mattu, terrasse panoramique face à l’étang, à dix minutes de Béziers. Réservez votre table en ligne.",
+    "Restaurant La Tour à Montady : cuisine de saison du chef Tony Mattu, terrasse panoramique face à l’étang, à dix minutes de Béziers. Réservations au 04 67 90 50 73.",
 };
 
 // L'accroche « ouvert aujourd'hui » change chaque jour.
@@ -64,12 +65,12 @@ export default function Accueil() {
               grand paysage de l’étang de Montady.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animation: "fondu 1.1s var(--ease-douce) 0.75s both" }}>
-              <Link href="/reserver" className="btn">
-                Réserver une table
-              </Link>
-              <a href={`tel:${MAISON.telephoneLien}`} className="btn btn-clair" aria-label={`Appeler le restaurant au ${MAISON.telephone}`}>
-                {MAISON.telephone}
-              </a>
+              <BoutonReserver />
+              {RESERVATION_EN_LIGNE && (
+                <a href={`tel:${MAISON.telephoneLien}`} className="btn btn-clair" aria-label={`Appeler le restaurant au ${MAISON.telephone}`}>
+                  {MAISON.telephone}
+                </a>
+              )}
             </div>
             <p className="mt-8 flex items-center gap-3 text-sm text-creme/75" style={{ animation: "fondu 1.1s var(--ease-douce) 0.9s both" }}>
               <span className={`size-2 rounded-full ${ouverture.midi || ouverture.soir ? "bg-[#9db08a]" : "bg-creme/40"}`} aria-hidden />
@@ -355,9 +356,7 @@ export default function Accueil() {
             {MAISON.telephone}
           </a>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/reserver" className="btn">
-              Réserver
-            </Link>
+            <BoutonReserver libelle="Réserver" libelleTelephone="Appeler pour réserver" />
             <a href={MAISON.itineraire} target="_blank" rel="noopener noreferrer" className="btn btn-contour">
               Itinéraire
             </a>
