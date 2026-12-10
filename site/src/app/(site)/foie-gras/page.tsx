@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { EnTetePage } from "@/components/EnTetePage";
+import { DefilementMenus } from "@/components/DefilementMenus";
+import { Ornement } from "@/components/Signature";
 import { BALLOTINES, POIDS_BALLOTINE, disponibilites, lireReglagesCommandes } from "@/lib/foie-gras";
 import { MAISON } from "@/lib/maison";
 import { FormulaireFoieGras } from "./FormulaireFoieGras";
@@ -32,31 +34,40 @@ export default async function PageFoieGras() {
         alt="Ballotines de foie gras du Restaurant La Tour"
       />
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:grid-cols-2 sm:py-20">
+      <DefilementMenus
+        libelle="Les ballotines"
+        largeurCarte={24}
+        largeurMobile="w-[84%] sm:w-[24rem]"
+        entete={
+          <div className="px-5 text-center">
+            <p className="capitales text-xs text-creme/50">Les ballotines</p>
+            <h2 className="titre mt-5 text-4xl text-creme sm:text-6xl">Deux recettes</h2>
+            <Ornement className="mt-6" largeur="w-20" />
+          </div>
+        }
+      >
         {produits.map((p) => (
-          <article key={p.cle} className="bg-white">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image src={p.image} alt={p.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+          <article key={p.cle} className="flex h-full flex-col border border-or/25 bg-nuit-profond/40">
+            <div className="relative aspect-[2/1] overflow-hidden sm:aspect-[16/10]">
+              <Image src={p.image} alt={p.alt} fill sizes="(min-width: 640px) 24rem, 86vw" className="object-cover" />
             </div>
-            <div className="p-6 sm:p-8">
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="titre text-3xl">{p.nom}</h2>
-                <p className="titre shrink-0 text-3xl text-cuivre-fonce">{p.prix} €</p>
-              </div>
-              <p className="capitales mt-2 text-[0.7rem] text-anthracite/60">{POIDS_BALLOTINE} · fait maison</p>
-              <p className="mt-4 leading-relaxed">{p.texte}</p>
+            <div className="flex flex-1 flex-col p-4 text-center sm:p-6">
+              <p className="capitales text-[0.65rem] text-creme/45">{POIDS_BALLOTINE} · fait maison</p>
+              <h3 className="titre mt-2 text-2xl text-creme sm:text-3xl">{p.nom}</h3>
+              <p className="titre mt-1 text-3xl text-or-pale sm:text-4xl">{p.prix} €</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-creme/70">{p.texte}</p>
               {p.reste !== null && p.reste <= 10 && (
-                <p className="mt-3 text-sm text-cuivre-fonce">{p.reste === 0 ? "Épuisée" : `Plus que ${p.reste} disponible${p.reste > 1 ? "s" : ""}`}</p>
+                <p className="mt-2 text-sm text-or">{p.reste === 0 ? "Épuisée" : `Plus que ${p.reste} disponible${p.reste > 1 ? "s" : ""}`}</p>
               )}
               {ouvert && p.reste !== 0 && (
-                <a href="#commander" className="btn btn-contour mt-6 text-cuivre-fonce">
+                <a href="#commander" className="lien-trait capitales mt-4 text-xs text-or-pale">
                   Commander
                 </a>
               )}
             </div>
           </article>
         ))}
-      </section>
+      </DefilementMenus>
 
       <section id="commander" className="scroll-mt-24 bg-creme-fonce">
         <div className="mx-auto max-w-3xl px-5 py-14 sm:py-20">
