@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabaseService } from "@/lib/supabase/serveur";
-import { BALLOTINES, type Commande } from "@/lib/foie-gras";
+import { FOIES_GRAS, type Commande } from "@/lib/foie-gras";
 import { MAISON } from "@/lib/maison";
 
 export const metadata: Metadata = { title: "Votre commande de foie gras", robots: { index: false } };
@@ -21,8 +21,8 @@ export default async function PageCommande({ params, searchParams }: { params: P
 
   const annulee = c.statut === "annulee";
   const lignes = [
-    c.nb_tradition ? `${c.nb_tradition} × ${BALLOTINES.tradition.nom.toLowerCase()} (300 g)` : null,
-    c.nb_truffe ? `${c.nb_truffe} × ${BALLOTINES.truffe.nom.toLowerCase()} (300 g)` : null,
+    c.nb_tradition ? `${c.nb_tradition} × ${FOIES_GRAS.tradition.nom.toLowerCase()} (300 g)` : null,
+    c.nb_truffe ? `${c.nb_truffe} × ${FOIES_GRAS.truffe.nom.toLowerCase()} (300 g)` : null,
   ].filter(Boolean);
 
   return (

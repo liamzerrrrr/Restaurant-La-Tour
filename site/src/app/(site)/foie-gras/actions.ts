@@ -22,7 +22,7 @@ const schema = z
     email: z.string().trim().toLowerCase().email("Adresse e-mail invalide."),
     message: z.string().trim().max(400, "400 caractères au plus.").optional().default(""),
   })
-  .refine((o) => o.nb_tradition + o.nb_truffe > 0, { message: "Choisissez au moins une ballotine.", path: ["quantites"] });
+  .refine((o) => o.nb_tradition + o.nb_truffe > 0, { message: "Choisissez au moins un foie gras.", path: ["quantites"] });
 
 export async function commander(_: EtatCommande, form: FormData): Promise<EtatCommande> {
   if (String(form.get("site") ?? "")) redirect("/foie-gras"); // robot

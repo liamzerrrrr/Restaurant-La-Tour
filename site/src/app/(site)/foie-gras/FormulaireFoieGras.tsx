@@ -10,7 +10,7 @@ type Props = {
   stock: Record<Cle, number | null>;
 };
 
-const LIBELLES: Record<Cle, string> = { tradition: "Ballotine traditionnelle", truffe: "Ballotine à la truffe" };
+const LIBELLES: Record<Cle, string> = { tradition: "Foie gras traditionnel", truffe: "Foie gras à la truffe" };
 const MAX = 10;
 
 const jourCourt = (iso: string) =>
@@ -35,7 +35,7 @@ export function FormulaireFoieGras({ jours, prix, stock }: Props) {
       <input type="hidden" name="retrait" value={retrait} />
 
       <fieldset>
-        <legend className="mb-4 text-lg">Vos ballotines (300 g chacune)</legend>
+        <legend className="mb-4 text-lg">Votre foie gras (pièces de 300 g)</legend>
         <div className="divide-y divide-trait bg-papier">
           {(["tradition", "truffe"] as const).map((c) => {
             const epuise = plafond(c) === 0;
@@ -43,7 +43,7 @@ export function FormulaireFoieGras({ jours, prix, stock }: Props) {
               <div key={c} className="flex items-center gap-4 px-4 py-4 sm:px-6">
                 <div className="min-w-0 flex-1">
                   <p className="text-lg leading-tight">{LIBELLES[c]}</p>
-                  <p className="text-sm text-anthracite/65">{epuise ? "Épuisée" : `${prix[c]} € la ballotine`}</p>
+                  <p className="text-sm text-anthracite/65">{epuise ? "Épuisée" : `${prix[c]} € les 300 g`}</p>
                 </div>
                 <div className="flex items-center" role="group" aria-label={`Quantité, ${LIBELLES[c]}`}>
                   <button
@@ -51,7 +51,7 @@ export function FormulaireFoieGras({ jours, prix, stock }: Props) {
                     onClick={() => changer(c, -1)}
                     disabled={quantites[c] === 0}
                     className="grid size-11 place-items-center border border-trait text-xl disabled:opacity-35"
-                    aria-label={`Une ${LIBELLES[c].toLowerCase()} de moins`}
+                    aria-label={`Un ${LIBELLES[c].toLowerCase()} de moins`}
                   >
                     −
                   </button>
@@ -63,7 +63,7 @@ export function FormulaireFoieGras({ jours, prix, stock }: Props) {
                     onClick={() => changer(c, 1)}
                     disabled={quantites[c] >= plafond(c)}
                     className="grid size-11 place-items-center border border-cuivre bg-cuivre text-xl text-creme disabled:opacity-35"
-                    aria-label={`Une ${LIBELLES[c].toLowerCase()} de plus`}
+                    aria-label={`Un ${LIBELLES[c].toLowerCase()} de plus`}
                   >
                     +
                   </button>
@@ -150,7 +150,7 @@ export function FormulaireFoieGras({ jours, prix, stock }: Props) {
           </p>
         )}
         <button className="btn mt-6 w-full sm:w-auto" disabled={enCours}>
-          {enCours ? "Envoi…" : "Réserver mes ballotines"}
+          {enCours ? "Envoi…" : "Réserver mon foie gras"}
         </button>
         <p className="mt-3 text-sm text-anthracite/65">Aucun paiement en ligne : vous réglez au restaurant, au moment du retrait.</p>
       </div>

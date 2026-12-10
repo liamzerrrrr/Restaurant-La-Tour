@@ -226,8 +226,8 @@ const jourRetrait = (c: InfosCommande) =>
   new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${c.retrait}T12:00:00Z`));
 const lignesCommande = (c: InfosCommande) =>
   [
-    c.nb_tradition ? `${c.nb_tradition} × ballotine traditionnelle (300 g)` : "",
-    c.nb_truffe ? `${c.nb_truffe} × ballotine à la truffe (300 g)` : "",
+    c.nb_tradition ? `${c.nb_tradition} × foie gras traditionnel (300 g)` : "",
+    c.nb_truffe ? `${c.nb_truffe} × foie gras à la truffe (300 g)` : "",
   ]
     .filter(Boolean)
     .join("<br>");
@@ -242,7 +242,7 @@ export function emailConfirmationCommande(c: InfosCommande, lien: string) {
   return {
     sujet: `Votre foie gras de Noël est réservé : retrait le ${jourRetrait(c)}`,
     html: gabarit(`<p>Bonjour ${echapper(c.nom)},</p>
-<p>Merci pour votre commande. Tony prépare vos ballotines de foie gras de canard du Sud-Ouest, faites maison.</p>
+<p>Merci pour votre commande. Tony prépare votre foie gras de canard du Sud-Ouest, fait maison.</p>
 ${recapCommande(c)}
 <p><strong>Retrait au restaurant le ${jourRetrait(c)}</strong>, aux heures d’ouverture, au ${MAISON.adresse}, ${MAISON.ville}. Le règlement se fait sur place.</p>
 ${bouton(lien, "Voir ma commande")}
