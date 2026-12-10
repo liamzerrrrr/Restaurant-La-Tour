@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IconeCadeau, IconeCalendrier, IconeScanner, IconeTelephone } from "./Icones";
+import { IconeCadeau, IconeCalendrier, IconeSac, IconeScanner, IconeTelephone } from "./Icones";
 
 export type ResaDuJour = { id: string; heure: string; nom: string; couverts: number; telephone: string; message: string | null; venue: boolean };
 export type ResumeService = { libelle: string; couverts: number; tables: number; ferme: boolean; liste: ResaDuJour[] };
@@ -8,7 +8,19 @@ export type ResumeService = { libelle: string; couverts: number; tables: number;
  * Accueil de l'espace équipe : les 3 gestes du quotidien en gros boutons, puis
  * les réservations du jour, lisibles d'un coup d'œil, sans avoir à chercher.
  */
-export function Accueil({ prenom, date, services, capacite }: { prenom: string; date: string; services: ResumeService[]; capacite: number }) {
+export function Accueil({
+  prenom,
+  date,
+  services,
+  capacite,
+  foieGras = null,
+}: {
+  prenom: string;
+  date: string;
+  services: ResumeService[];
+  capacite: number;
+  foieGras?: { aujourdhui: number; aVenir: number } | null;
+}) {
   return (
     <div className="grid min-w-0 grid-cols-1 gap-8">
       <div>
@@ -36,6 +48,26 @@ export function Accueil({ prenom, date, services, capacite }: { prenom: string; 
         <Action href="/admin/sur-place" titre="Vendre une carte cadeau" texte="Au comptoir" Icone={IconeCadeau} />
         <Action href="/admin/reservations?vue=semaine" titre="Voir la semaine" texte="Couverts midi et soir" Icone={IconeCalendrier} />
       </div>
+
+      {foieGras && (
+        <Link href="/admin/commandes" className="flex items-center gap-4 border-l-4 border-cuivre bg-white px-5 py-4 transition-shadow hover:shadow-md">
+          <span className="text-cuivre-fonce [&_svg]:size-7">
+            <IconeSac />
+          </span>
+          <span className="flex-1">
+            <span className="block text-lg leading-tight">Foie gras de Noël</span>
+            <span className="mt-0.5 block text-sm text-anthracite/70">
+              {foieGras.aujourdhui
+                ? `${foieGras.aujourdhui} commande${foieGras.aujourdhui > 1 ? "s" : ""} à remettre aujourd’hui`
+                : "Rien à remettre aujourd’hui"}
+              {` · ${foieGras.aVenir} à venir au total`}
+            </span>
+          </span>
+          <span aria-hidden className="text-2xl text-cuivre">
+            ›
+          </span>
+        </Link>
+      )}
 
       <section>
         <div className="flex items-baseline justify-between gap-4">

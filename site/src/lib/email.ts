@@ -206,3 +206,62 @@ ${bouton(lienAvis, "Donner mon avis sur Google")}
 <p style="font-size:13px;color:#6b6b6b">Une remarque à nous faire directement ? Répondez simplement à cet e-mail ou appelez-nous au ${MAISON.telephone}.</p>`),
   };
 }
+
+// ---------------------------------------------------------------------------
+//  Foie gras de Noël
+// ---------------------------------------------------------------------------
+
+type InfosCommande = {
+  numero: number;
+  retrait: string;
+  nb_tradition: number;
+  nb_truffe: number;
+  total_euros: number;
+  nom: string;
+  telephone: string;
+  email: string | null;
+  message: string | null;
+};
+const jourRetrait = (c: InfosCommande) =>
+  new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${c.retrait}T12:00:00Z`));
+const lignesCommande = (c: InfosCommande) =>
+  [
+    c.nb_tradition ? `${c.nb_tradition} × ballotine traditionnelle (300 g)` : "",
+    c.nb_truffe ? `${c.nb_truffe} × ballotine à la truffe (300 g)` : "",
+  ]
+    .filter(Boolean)
+    .join("<br>");
+const recapCommande = (c: InfosCommande) =>
+  `<p style="margin:24px 0;padding:20px;border:1px solid #a85736;text-align:center">
+<span style="font-size:11px;letter-spacing:3px;color:#8c4528">COMMANDE N° ${c.numero}</span><br>
+<span style="font-size:15px;line-height:1.8">${lignesCommande(c)}</span><br>
+<span style="font-family:Georgia,serif;font-size:26px">${c.total_euros} €</span><br>
+<span style="font-size:13px;color:#6b6b6b">à régler au retrait</span></p>`;
+
+export function emailConfirmationCommande(c: InfosCommande, lien: string) {
+  return {
+    sujet: `Votre foie gras de Noël est réservé : retrait le ${jourRetrait(c)}`,
+    html: gabarit(`<p>Bonjour ${echapper(c.nom)},</p>
+<p>Merci pour votre commande. Tony prépare vos ballotines de foie gras de canard du Sud-Ouest, faites maison.</p>
+${recapCommande(c)}
+<p><strong>Retrait au restaurant le ${jourRetrait(c)}</strong>, aux heures d’ouverture, au ${MAISON.adresse}, ${MAISON.ville}. Le règlement se fait sur place.</p>
+${bouton(lien, "Voir ma commande")}
+<p style="font-size:13px;color:#6b6b6b">Un changement ou un empêchement ? Appelez-nous au <a href="tel:${MAISON.telephoneLien}" style="color:#8c4528">${MAISON.telephone}</a> en rappelant le numéro de commande.</p>`),
+  };
+}
+
+export function emailCommandeGerants(c: InfosCommande, lienAdmin: string) {
+  return {
+    sujet: `Foie gras : commande n° ${c.numero}, retrait le ${jourRetrait(c)}`,
+    html: gabarit(`<p>Nouvelle commande de foie gras sur le site.</p>
+${recapCommande(c)}
+<table style="font-size:14px;border-collapse:collapse">
+<tr><td style="padding:4px 16px 4px 0;color:#6b6b6b">Client</td><td>${echapper(c.nom)}</td></tr>
+<tr><td style="padding:4px 16px 4px 0;color:#6b6b6b">Téléphone</td><td>${echapper(c.telephone)}</td></tr>
+${c.email ? `<tr><td style="padding:4px 16px 4px 0;color:#6b6b6b">E-mail</td><td>${echapper(c.email)}</td></tr>` : ""}
+<tr><td style="padding:4px 16px 4px 0;color:#6b6b6b">Retrait</td><td>${jourRetrait(c)}</td></tr>
+</table>
+${c.message ? `<p style="margin-top:16px;padding:16px;background:#f6f1ec;white-space:pre-wrap">${echapper(c.message)}</p>` : ""}
+${bouton(lienAdmin, "Voir les commandes")}`),
+  };
+}

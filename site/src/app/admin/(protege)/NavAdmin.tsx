@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconeAccueil, IconeCadeau, IconeCalendrier, IconeReglages, IconeScanner } from "./Icones";
+import { IconeAccueil, IconeCadeau, IconeCalendrier, IconeReglages, IconeSac, IconeScanner } from "./Icones";
 
-export type Rubrique = "accueil" | "reservations" | "cartes" | "reglages" | "valider";
+export type Rubrique = "accueil" | "reservations" | "cartes" | "commandes" | "reglages" | "valider";
 
 /** Chaque page de l'espace équipe appartient à une des 4 rubriques (+ « Valider »). */
 export function rubriqueDe(chemin: string): Rubrique {
@@ -12,6 +12,7 @@ export function rubriqueDe(chemin: string): Rubrique {
   if (chemin.startsWith("/admin/valider")) return "valider";
   if (["/admin/parametres", "/admin/reglages", "/admin/equipe", "/admin/reservations/reglages"].some((p) => chemin.startsWith(p))) return "reglages";
   if (chemin.startsWith("/admin/reservations")) return "reservations";
+  if (chemin.startsWith("/admin/commandes")) return "commandes";
   return "cartes"; // registre, fiche d'un bon, vente sur place
 }
 
@@ -22,12 +23,14 @@ const LIENS: Lien[] = [
   { href: "/admin/reservations", libelle: "Réservations", rubrique: "reservations", Icone: IconeCalendrier },
   { href: "/admin/registre", libelle: "Cartes cadeaux", rubrique: "cartes", Icone: IconeCadeau },
 ];
+// Saisonnier : onglet en haut sur ordinateur ; sur téléphone, on y accède depuis l'accueil.
+const COMMANDES: Lien = { href: "/admin/commandes", libelle: "Foie gras", rubrique: "commandes", Icone: IconeSac };
 const REGLAGES: Lien = { href: "/admin/parametres", libelle: "Réglages", rubrique: "reglages", Icone: IconeReglages };
 
 /** Onglets en haut, sur ordinateur et tablette. */
 export function NavAdmin({ estGerant }: { estGerant: boolean }) {
   const actif = rubriqueDe(usePathname());
-  const liens = estGerant ? [...LIENS, REGLAGES] : LIENS;
+  const liens = estGerant ? [...LIENS, COMMANDES, REGLAGES] : [...LIENS, COMMANDES];
   return (
     <nav aria-label="Espace équipe" className="hidden border-t border-white/10 sm:block">
       <ul className="mx-auto flex max-w-6xl gap-1 px-3">

@@ -10,11 +10,16 @@ export default async function AccueilAdmin() {
   const membre = await exigerMembre();
   const jour = aujourdhuiParis();
   const db = await supabaseConnecte();
-  const [{ data: resas }, { data: reglages }, { data: fermetures }] = await Promise.all([
+  const [{ data: resas }, { data: reglages }, { data: fermetures }, { data: commandes, error: erreurCommandes }] = await Promise.all([
     db.from("reservations").select("id, service, heure, nom, couverts, telephone, message, statut").eq("jour", jour).order("heure"),
     db.from("reglages_resa").select("capacite_service").single(),
     db.from("fermetures").select("service").lte("du", jour).gte("au", jour),
+    db.from("commandes").select("retrait").eq("statut", "confirmee").gte("retrait", jour),
   ]);
+  // Foie gras de Noël : affiché seulement quand il y a des commandes à remettre.
+  const foieGras = !erreurCommandes && commandes?.length
+    ? { aujourdhui: commandes.filter((c) => c.retrait === jour).length, aVenir: commandes.length }
+    : null;
 
   const services = (["midi", "soir"] as const).map((s) => {
     const actives = (resas ?? []).filter((r) => r.service === s && r.statut !== "annulee");
@@ -35,6 +40,7 @@ export default async function AccueilAdmin() {
       date={date}
       services={services}
       capacite={reglages?.capacite_service ?? 65}
+      foieGras={foieGras}
     />
   );
 }
