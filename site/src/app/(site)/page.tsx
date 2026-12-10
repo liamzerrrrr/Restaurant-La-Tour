@@ -7,7 +7,7 @@ import { DefilementMenus } from "@/components/DefilementMenus";
 import { VideoPresentation } from "@/components/VideoPresentation";
 import VideoFondAccueil from "@/components/VideoFondAccueil";
 import { Ornement } from "@/components/Signature";
-import { HORAIRES, MAISON, RESERVATION_EN_LIGNE } from "@/lib/maison";
+import { FOIE_GRAS_ACCUEIL, HORAIRES, MAISON, RESERVATION_EN_LIGNE } from "@/lib/maison";
 import { MENUS, MIDI, prix } from "@/contenu/carte";
 import { ouvertureDuJour, phraseOuverture } from "@/lib/ouverture";
 
@@ -123,6 +123,37 @@ export default function Accueil() {
           </div>
         </Apparition>
       </section>
+
+      {/* ------------------------------------------------------------ Foie gras de Noël (saisonnier) */}
+      {FOIE_GRAS_ACCUEIL && (
+        <section className="bg-creme-fonce">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:px-8 sm:py-24 md:grid-cols-[2fr_3fr] md:gap-16">
+            <Apparition className="relative">
+              <Link href="/foie-gras" className="relative block aspect-[4/3] overflow-hidden md:aspect-[4/5]" tabIndex={-1} aria-hidden>
+                <Image
+                  src="/images/foie-gras/ballotines-foie-gras-truffes.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 35vw, 100vw"
+                  className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                />
+              </Link>
+            </Apparition>
+            <Apparition delai={120}>
+              <p className="surtitre text-cuivre-fonce">À emporter pour les fêtes</p>
+              <h2 className="titre mt-4 text-4xl leading-tight text-nuit sm:text-5xl">Le foie gras de Tony, pour votre table de fêtes</h2>
+              <Ornement className="mt-6 !justify-start" largeur="w-16" />
+              <p className="mt-6 max-w-xl text-lg leading-relaxed">
+                Du foie gras de canard du Sud-Ouest, fait maison dans notre cuisine, en version traditionnelle ou à la truffe. Commandez-le en
+                ligne, venez le chercher au restaurant et réglez sur place.
+              </p>
+              <Link href="/foie-gras" className="btn mt-8">
+                Commander le foie gras
+              </Link>
+            </Apparition>
+          </div>
+        </section>
+      )}
 
       {/* ------------------------------------------------------------ La vidéo */}
       <section className="bg-nuit text-creme">

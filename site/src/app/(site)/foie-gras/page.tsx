@@ -34,47 +34,6 @@ export default async function PageFoieGras() {
         alt="Foie gras du Restaurant La Tour"
       />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden">
-          <Image
-            src="/images/foie-gras/ballotines-foie-gras-truffes.webp"
-            alt="Foies gras du Restaurant La Tour, emballés sous leur bande dorée, entourés de truffes noires"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div>
-          <p className="surtitre text-cuivre-fonce">Fait maison à Montady</p>
-          <h2 className="titre mt-4 text-4xl leading-tight sm:text-5xl">Le foie gras de Tony, pour votre table de fêtes</h2>
-          <Ornement className="mt-6 !justify-start" />
-          <div className="mt-6 space-y-4 text-lg leading-relaxed">
-            <p>
-              Chaque année, les fêtes ont un goût de foie gras. Cette fois, c’est celui de La Tour qui s’invite chez vous : du foie gras de
-              canard du Sud-Ouest, préparé par Tony dans la cuisine du restaurant, comme les plats qu’il vous sert à table.
-            </p>
-            <p>
-              Deux recettes au choix : la traditionnelle, pour le goût du produit tout simplement, et la version à la truffe, pour une
-              occasion à part. Chaque foie gras pèse {POIDS} et arrive emballé, prêt à être tranché et partagé.
-            </p>
-          </div>
-          <ul className="mt-8 grid gap-3 text-[0.95rem] sm:grid-cols-3">
-            <li className="border-t border-trait pt-3">
-              <span className="capitales block text-[0.65rem] text-anthracite/55">Origine</span>
-              Canard du Sud-Ouest
-            </li>
-            <li className="border-t border-trait pt-3">
-              <span className="capitales block text-[0.65rem] text-anthracite/55">Préparation</span>
-              Faite maison par Tony
-            </li>
-            <li className="border-t border-trait pt-3">
-              <span className="capitales block text-[0.65rem] text-anthracite/55">Retrait</span>
-              Au restaurant, paiement sur place
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <DefilementMenus
         libelle="Nos foies gras"
         largeurCarte={24}

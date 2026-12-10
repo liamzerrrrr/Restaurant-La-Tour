@@ -47,3 +47,9 @@ export const HORAIRES = {
  * les boutons « Réserver » vers /reserver (le module reste en place).
  */
 export const RESERVATION_EN_LIGNE = false;
+
+/**
+ * Encart « Foie gras de Noël » sur l'accueil. Repasser à false après les fêtes
+ * (la page /foie-gras reste en place, fermée depuis l'espace équipe).
+ */
+export const FOIE_GRAS_ACCUEIL = true;
