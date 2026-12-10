@@ -6,6 +6,8 @@ import { aujourdhuiParis, ajouterJours } from "@/lib/dates";
 import type { Reservation } from "@/lib/resa";
 import { FormAjoutResa, LigneResa } from "./Elements";
 import { VueSemaine, type JourSemaine } from "./VueSemaine";
+import { VueMois, type JourMois } from "./VueMois";
+import { HORAIRES } from "@/lib/maison";
 
 export const metadata: Metadata = { title: "Réservations" };
 
@@ -20,6 +22,7 @@ export default async function PageReservations({ searchParams }: { searchParams:
 
   const db = await supabaseConnecte();
   if (vue === "semaine") return <PageSemaine jour={jour} aujourdhui={aujourdhui} />;
+  if (vue === "mois") return <PageMois jour={jour} aujourdhui={aujourdhui} />;
   const [{ data: resas }, { data: reglages }, { data: fermetures }] = await Promise.all([
     db.from("reservations").select("*").eq("jour", jour).order("heure").order("created_at"),
     db.from("reglages_resa").select("capacite_service").single(),
@@ -104,7 +107,7 @@ export default async function PageReservations({ searchParams }: { searchParams:
   );
 }
 
-function Bascule({ vue, jour }: { vue: "jour" | "semaine"; jour: string }) {
+function Bascule({ vue, jour }: { vue: "jour" | "semaine" | "mois"; jour: string }) {
   const style = (actif: boolean) =>
     `inline-flex min-h-10 items-center px-4 text-xs uppercase tracking-wider ${actif ? "bg-nuit text-white" : "bg-white text-anthracite hover:bg-creme-fonce"}`;
   return (
@@ -114,6 +117,9 @@ function Bascule({ vue, jour }: { vue: "jour" | "semaine"; jour: string }) {
       </Link>
       <Link href={`/admin/reservations?vue=semaine&jour=${jour}`} className={style(vue === "semaine")} aria-current={vue === "semaine" ? "page" : undefined}>
         Semaine
+      </Link>
+      <Link href={`/admin/reservations?vue=mois&jour=${jour}`} className={style(vue === "mois")} aria-current={vue === "mois" ? "page" : undefined}>
+        Mois
       </Link>
     </span>
   );
@@ -174,6 +180,90 @@ async function PageSemaine({ jour, aujourdhui }: { jour: string; aujourdhui: str
         </div>
       </div>
       <VueSemaine jours={jours} capacite={capacite} />
+    </div>
+  );
+}
+
+const moisApres = (premier: string, n: number) => {
+  const d = new Date(`${premier}T12:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + n, 1);
+  return d.toISOString().slice(0, 10);
+};
+
+async function PageMois({ jour, aujourdhui }: { jour: string; aujourdhui: string }) {
+  const premier = `${jour.slice(0, 7)}-01`;
+  const dernier = ajouterJours(moisApres(premier, 1), -1);
+  const debut = lundiDe(premier);
+  const fin = ajouterJours(lundiDe(dernier), 6);
+  const db = await supabaseConnecte();
+  const [{ data: resas }, { data: reglages }, { data: fermetures }] = await Promise.all([
+    db.from("reservations").select("jour, service, couverts, statut").gte("jour", premier).lte("jour", dernier),
+    db.from("reglages_resa").select("capacite_service").single(),
+    db.from("fermetures").select("du, au, service").lte("du", dernier).gte("au", premier),
+  ]);
+  const capacite = reglages?.capacite_service ?? 65;
+  const actives = (resas ?? []).filter((r) => r.statut !== "annulee");
+
+  const nbJours = Math.round((Date.parse(`${fin}T12:00:00Z`) - Date.parse(`${debut}T12:00:00Z`)) / 86400000) + 1;
+  const jours: JourMois[] = Array.from({ length: nbJours }, (_, i) => {
+    const d = ajouterJours(debut, i);
+    const horaire = HORAIRES.semaine[(new Date(`${d}T12:00:00Z`).getUTCDay() + 6) % 7];
+    const caseDe = (s: "midi" | "soir") => {
+      const liste = actives.filter((r) => r.jour === d && r.service === s);
+      return {
+        couverts: liste.reduce((t, r) => t + r.couverts, 0),
+        tables: liste.length,
+        ferme: !horaire[s] || (fermetures ?? []).some((f) => f.du <= d && f.au >= d && (!f.service || f.service === s)),
+      };
+    };
+    return {
+      jour: d,
+      numero: Number(d.slice(8)),
+      dansLeMois: d >= premier && d <= dernier,
+      estAujourdhui: d === aujourdhui,
+      passe: d < aujourdhui,
+      midi: caseDe("midi"),
+      soir: caseDe("soir"),
+    };
+  });
+
+  const total = (s?: "midi" | "soir") => actives.filter((r) => !s || r.service === s).reduce((t, r) => t + r.couverts, 0);
+  const aVenir = actives.filter((r) => r.jour >= aujourdhui).reduce((t, r) => t + r.couverts, 0);
+  const titre = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${premier}T12:00:00Z`));
+
+  return (
+    <div>
+      <div className="sticky top-0 z-30 -mx-4 -mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-trait bg-creme/95 px-4 pb-3 pt-3 backdrop-blur sm:-mx-5 sm:-mt-10 sm:px-5 sm:pt-5">
+        <h1 className="text-2xl first-letter:uppercase sm:text-3xl">{titre}</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href={`/admin/reservations?vue=mois&jour=${moisApres(premier, -1)}`} className="btn btn-contour !min-h-10 !px-4" aria-label="Mois précédent">
+            ‹
+          </Link>
+          <Link href="/admin/reservations?vue=mois" className="btn btn-contour !min-h-10 !px-4 text-xs">
+            Ce mois
+          </Link>
+          <Link href={`/admin/reservations?vue=mois&jour=${moisApres(premier, 1)}`} className="btn btn-contour !min-h-10 !px-4" aria-label="Mois suivant">
+            ›
+          </Link>
+          <Bascule vue="mois" jour={jour} />
+        </div>
+      </div>
+
+      <dl className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+        {[
+          { t: "Couverts du mois", v: total() },
+          { t: "Réservations", v: actives.length },
+          { t: "Midi / soir", v: `${total("midi")} / ${total("soir")}` },
+          { t: "Encore à venir", v: aVenir },
+        ].map((x) => (
+          <div key={x.t} className="bg-white px-4 py-3">
+            <dt className="text-xs text-anthracite/60">{x.t}</dt>
+            <dd className="text-2xl tabular-nums">{x.v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <VueMois jours={jours} capacite={capacite} />
     </div>
   );
 }
