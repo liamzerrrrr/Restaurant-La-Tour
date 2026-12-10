@@ -30,7 +30,7 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-dvh bg-creme">
-      <header className="sticky top-0 z-40 bg-nuit text-white print:hidden sm:static">
+      <header className="bg-nuit text-white print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <Link href="/admin" className="flex items-baseline gap-3">
             <span className="font-serif text-2xl italic text-[#c9a037]">La Tour</span>

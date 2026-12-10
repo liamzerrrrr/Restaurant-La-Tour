@@ -42,33 +42,33 @@ export default async function PageReservations({ searchParams }: { searchParams:
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl first-letter:uppercase">{dateLongue(jour)}</h1>
-          <p className="mt-1 text-anthracite/70">{jour === aujourdhui ? "Aujourd’hui" : jour === ajouterJours(aujourdhui, 1) ? "Demain" : " "}</p>
+      <div className="sticky top-0 z-30 -mx-4 -mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-trait bg-creme/95 px-4 pb-3 pt-3 backdrop-blur sm:-mx-5 sm:-mt-10 sm:px-5 sm:pt-5">
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-2xl first-letter:uppercase sm:text-3xl">{dateLongue(jour)}</h1>
+          <p className="text-sm text-anthracite/70">{jour === aujourdhui ? "Aujourd’hui" : jour === ajouterJours(aujourdhui, 1) ? "Demain" : ""}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`/admin/reservations?jour=${ajouterJours(jour, -1)}`} className="btn btn-contour !min-h-11 !px-4" aria-label="Jour précédent">
+          <Link href={`/admin/reservations?jour=${ajouterJours(jour, -1)}`} className="btn btn-contour !min-h-10 !px-4" aria-label="Jour précédent">
             ‹
           </Link>
-          <Link href="/admin/reservations" className="btn btn-contour !min-h-11 !px-4 text-xs">
+          <Link href="/admin/reservations" className="btn btn-contour !min-h-10 !px-4 text-xs">
             Aujourd’hui
           </Link>
-          <Link href={`/admin/reservations?jour=${ajouterJours(jour, 1)}`} className="btn btn-contour !min-h-11 !px-4" aria-label="Jour suivant">
+          <Link href={`/admin/reservations?jour=${ajouterJours(jour, 1)}`} className="btn btn-contour !min-h-10 !px-4" aria-label="Jour suivant">
             ›
           </Link>
           <form action="/admin/reservations" className="flex">
             <label htmlFor="choix-jour" className="sr-only">
               Aller au
             </label>
-            <input id="choix-jour" type="date" name="jour" defaultValue={jour} className="champ !min-h-11 !w-auto !py-1 text-sm" />
-            <button className="btn btn-contour !min-h-11 !px-3 text-xs">OK</button>
+            <input id="choix-jour" type="date" name="jour" defaultValue={jour} className="champ !min-h-10 !w-auto !py-1 text-sm" />
+            <button className="btn btn-contour !min-h-10 !px-3 text-xs">OK</button>
           </form>
           <Bascule vue="jour" jour={jour} />
         </div>
       </div>
 
-      <section id="ajouter" className="mt-6 scroll-mt-24 border-l-4 border-cuivre bg-white p-5 sm:p-6">
+      <section id="ajouter" className="mt-6 scroll-mt-40 border-l-4 border-cuivre bg-white p-5 sm:p-6">
         <h2 className="text-xl">Noter une réservation</h2>
         <p className="mt-1 text-sm text-anthracite/70">Un client appelle ou passe : remplissez et touchez « Ajouter ». Pour un autre jour, changez la date ci-dessous.</p>
         <FormAjoutResa jour={jour} />
@@ -106,9 +106,9 @@ export default async function PageReservations({ searchParams }: { searchParams:
 
 function Bascule({ vue, jour }: { vue: "jour" | "semaine"; jour: string }) {
   const style = (actif: boolean) =>
-    `inline-flex min-h-11 items-center px-4 text-xs uppercase tracking-wider ${actif ? "bg-nuit text-white" : "bg-white text-anthracite hover:bg-creme-fonce"}`;
+    `inline-flex min-h-10 items-center px-4 text-xs uppercase tracking-wider ${actif ? "bg-nuit text-white" : "bg-white text-anthracite hover:bg-creme-fonce"}`;
   return (
-    <span className="ml-2 inline-flex border border-nuit/20" role="group" aria-label="Affichage">
+    <span className="inline-flex border border-nuit/20" role="group" aria-label="Affichage">
       <Link href={`/admin/reservations?jour=${jour}`} className={style(vue === "jour")} aria-current={vue === "jour" ? "page" : undefined}>
         Jour
       </Link>
@@ -155,19 +155,19 @@ async function PageSemaine({ jour, aujourdhui }: { jour: string; aujourdhui: str
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="sticky top-0 z-30 -mx-4 -mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-trait bg-creme/95 px-4 pb-3 pt-3 backdrop-blur sm:-mx-5 sm:-mt-10 sm:px-5 sm:pt-5">
         <div>
-          <h1 className="text-3xl">{titre}</h1>
-          <p className="mt-1 text-anthracite/70">Touchez un jour pour voir le détail des réservations.</p>
+          <h1 className="text-2xl sm:text-3xl">{titre}</h1>
+          <p className="mt-0.5 text-sm text-anthracite/70">Touchez un jour pour voir le détail.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`/admin/reservations?vue=semaine&jour=${ajouterJours(debut, -7)}`} className="btn btn-contour !min-h-11 !px-4" aria-label="Semaine précédente">
+          <Link href={`/admin/reservations?vue=semaine&jour=${ajouterJours(debut, -7)}`} className="btn btn-contour !min-h-10 !px-4" aria-label="Semaine précédente">
             ‹
           </Link>
-          <Link href="/admin/reservations?vue=semaine" className="btn btn-contour !min-h-11 !px-4 text-xs">
+          <Link href="/admin/reservations?vue=semaine" className="btn btn-contour !min-h-10 !px-4 text-xs">
             Cette semaine
           </Link>
-          <Link href={`/admin/reservations?vue=semaine&jour=${ajouterJours(debut, 7)}`} className="btn btn-contour !min-h-11 !px-4" aria-label="Semaine suivante">
+          <Link href={`/admin/reservations?vue=semaine&jour=${ajouterJours(debut, 7)}`} className="btn btn-contour !min-h-10 !px-4" aria-label="Semaine suivante">
             ›
           </Link>
           <Bascule vue="semaine" jour={jour} />
