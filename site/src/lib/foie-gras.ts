@@ -31,19 +31,19 @@ export type ReglagesCommandes = {
   stockTruffe: number | null;
 };
 
-export const POIDS_BALLOTINE = "300 g";
+export const POIDS = "300 g";
 
-/** Les deux ballotines, telles que Tony les présente. Les prix viennent des réglages. */
-export const BALLOTINES = {
+/** Les deux foies gras, tels que Tony les présente (pièces de 300 g). Les prix viennent des réglages. */
+export const FOIES_GRAS = {
   tradition: {
-    nom: "Ballotine traditionnelle",
-    court: "traditionnelle",
-    texte: "Foie gras de canard du Sud-Ouest, préparé selon la recette traditionnelle.",
+    nom: "Foie gras traditionnel",
+    court: "traditionnel",
+    texte: "Foie gras de canard du Sud-Ouest, préparé selon la recette traditionnelle. Le goût du produit, tout simplement.",
   },
   truffe: {
-    nom: "Ballotine à la truffe",
+    nom: "Foie gras à la truffe",
     court: "à la truffe",
-    texte: "Le même foie gras de canard du Sud-Ouest, travaillé avec de la truffe.",
+    texte: "Le même foie gras de canard du Sud-Ouest, travaillé avec de la truffe, pour une table de fête.",
   },
 } as const;
 
@@ -61,7 +61,7 @@ export async function lireReglagesCommandes(): Promise<ReglagesCommandes> {
   };
 }
 
-/** Jours de retrait proposés et ballotines restantes (null = sans limite). */
+/** Jours de retrait proposés et pièces restantes (null = sans limite). */
 export async function disponibilites(): Promise<{ jours: string[]; stock: { tradition: number | null; truffe: number | null } }> {
   const db = supabaseService();
   const [{ data: jours }, { data: stock }] = await Promise.all([db.rpc("jours_retrait"), db.rpc("stock_foie_gras").single()]);
