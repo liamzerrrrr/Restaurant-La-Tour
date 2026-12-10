@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Réglages" };
 const TUILES = [
   { href: "/admin/reservations/reglages", titre: "Fermer un jour ou un service", texte: "Congés, privatisation, jour férié. Horaires et nombre de couverts." },
   { href: "/admin/equipe", titre: "Équipe", texte: "Donner ou retirer l’accès à l’espace équipe." },
+  { href: "/admin/commandes/reglages", titre: "Foie gras de Noël", texte: "Ouvrir ou fermer les commandes, prix, stock, jours de retrait." },
   { href: "/admin/reglages", titre: "Vente en ligne des cartes cadeaux", texte: "Ouvrir ou fermer la vente, montants minimum et maximum, durée de validité." },
 ];
 

@@ -13,6 +13,7 @@ const LIENS: { libelle: string; href: string; externe?: boolean; principal?: boo
   RESERVATION_EN_LIGNE
     ? { libelle: "Réserver une table", href: "/reserver?utm_source=instagram&utm_medium=bio", principal: true }
     : { libelle: "Réserver par téléphone", href: `tel:${MAISON.telephoneLien}`, principal: true },
+  { libelle: "Commander le foie gras de Noël", href: "/foie-gras?utm_source=instagram&utm_medium=bio" },
   { libelle: "Offrir un bon cadeau", href: "/offrir?utm_source=instagram&utm_medium=bio" },
   { libelle: "La carte", href: "/la-carte?utm_source=instagram&utm_medium=bio" },
   { libelle: "Itinéraire", href: MAISON.itineraire, externe: true },
