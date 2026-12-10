@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from "next";
+// Polices de la charte d’août : Inter pour le texte, Cormorant Garamond pour
+// les titres. Auto-hébergées : aucun
+// appel à Google Fonts, donc rien à déclarer au titre du RGPD.
+import "@fontsource-variable/inter";
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "https://latourdemontady.com"),
+  title: {
+    default: "Restaurant La Tour — Montady",
+    template: "%s — Restaurant La Tour, Montady",
+  },
+  description:
+    "Cuisine de saison du chef Tony Mattu, face à l’étang de Montady, près de Béziers. Réservations au 04 67 90 50 73, carte cadeau en ligne.",
+  openGraph: { type: "website", locale: "fr_FR", siteName: "Restaurant La Tour", images: ["/images/og-image.jpg"] },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#22201d",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="fr">
+      <body className="min-h-dvh">{children}</body>
+    </html>
+  );
+}
