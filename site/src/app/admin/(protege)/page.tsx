@@ -11,7 +11,7 @@ export default async function AccueilAdmin() {
   const jour = aujourdhuiParis();
   const db = await supabaseConnecte();
   const [{ data: resas }, { data: reglages }, { data: fermetures }] = await Promise.all([
-    db.from("reservations").select("service, couverts, statut").eq("jour", jour),
+    db.from("reservations").select("id, service, heure, nom, couverts, telephone, message, statut").eq("jour", jour).order("heure"),
     db.from("reglages_resa").select("capacite_service").single(),
     db.from("fermetures").select("service").lte("du", jour).gte("au", jour),
   ]);
@@ -22,6 +22,7 @@ export default async function AccueilAdmin() {
       libelle: s === "midi" ? "Déjeuner" : "Dîner",
       couverts: actives.reduce((t, r) => t + r.couverts, 0),
       tables: actives.length,
+      liste: actives.map((r) => ({ id: r.id, heure: r.heure.slice(0, 5), nom: r.nom, couverts: r.couverts, telephone: r.telephone, message: r.message, venue: r.statut === "venue" })),
       ferme: (fermetures ?? []).some((f) => !f.service || f.service === s),
     };
   });
@@ -33,8 +34,7 @@ export default async function AccueilAdmin() {
       prenom={membre.nom.split(" ")[0]}
       date={date}
       services={services}
-      capacite={reglages?.capacite_service ?? 40}
-      estGerant={membre.role === "gerant"}
+      capacite={reglages?.capacite_service ?? 65}
     />
   );
 }

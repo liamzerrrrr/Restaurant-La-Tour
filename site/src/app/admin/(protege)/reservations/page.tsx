@@ -13,7 +13,7 @@ const dateLongue = (jour: string) =>
   new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${jour}T12:00:00Z`));
 
 export default async function PageReservations({ searchParams }: { searchParams: Promise<{ jour?: string; vue?: string }> }) {
-  const membre = await exigerMembre();
+  await exigerMembre();
   const { jour: j, vue } = await searchParams;
   const aujourdhui = aujourdhuiParis();
   const jour = j && /^\d{4}-\d{2}-\d{2}$/.test(j) ? j : aujourdhui;
@@ -26,7 +26,7 @@ export default async function PageReservations({ searchParams }: { searchParams:
     db.from("fermetures").select("service, motif").lte("du", jour).gte("au", jour),
   ]);
   const liste = (resas ?? []) as Reservation[];
-  const capacite = reglages?.capacite_service ?? 40;
+  const capacite = reglages?.capacite_service ?? 65;
 
   const services = (["midi", "soir"] as const).map((s) => {
     const actives = liste.filter((r) => r.service === s && r.statut !== "annulee");
@@ -65,13 +65,14 @@ export default async function PageReservations({ searchParams }: { searchParams:
             <button className="btn btn-contour !min-h-11 !px-3 text-xs">OK</button>
           </form>
           <Bascule vue="jour" jour={jour} />
-          {membre.role === "gerant" && (
-            <Link href="/admin/reservations/reglages" className="ml-2 text-sm text-cuivre-fonce underline underline-offset-2">
-              Fermer un jour · horaires
-            </Link>
-          )}
         </div>
       </div>
+
+      <section id="ajouter" className="mt-6 scroll-mt-24 border-l-4 border-cuivre bg-white p-5 sm:p-6">
+        <h2 className="text-xl">Noter une réservation</h2>
+        <p className="mt-1 text-sm text-anthracite/70">Un client appelle ou passe : remplissez et touchez « Ajouter ». Pour un autre jour, changez la date ci-dessous.</p>
+        <FormAjoutResa jour={jour} />
+      </section>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {services.map((s) => (
@@ -85,7 +86,7 @@ export default async function PageReservations({ searchParams }: { searchParams:
                 <span className="text-anthracite/60"> / {capacite} couverts · {s.tables} table{s.tables > 1 ? "s" : ""}</span>
               </p>
             </header>
-            {s.ferme && <p className="bg-cuivre-pale/60 px-5 py-2 text-sm">Fermé en ligne{s.ferme.motif ? ` : ${s.ferme.motif}` : ""}</p>}
+            {s.ferme && <p className="bg-cuivre-pale/60 px-5 py-2 text-sm">Service fermé{s.ferme.motif ? ` : ${s.ferme.motif}` : ""}</p>}
             {s.liste.length ? (
               <ul className="divide-y divide-trait">
                 {s.liste.map((r) => (
@@ -99,10 +100,6 @@ export default async function PageReservations({ searchParams }: { searchParams:
         ))}
       </div>
 
-      <section id="ajouter" className="mt-8 scroll-mt-32 bg-white p-6">
-        <h2 className="text-lg">Ajouter une réservation (téléphone, passage)</h2>
-        <FormAjoutResa jour={jour} />
-      </section>
     </div>
   );
 }
@@ -139,7 +136,7 @@ async function PageSemaine({ jour, aujourdhui }: { jour: string; aujourdhui: str
     db.from("reglages_resa").select("capacite_service").single(),
     db.from("fermetures").select("du, au, service").lte("du", fin).gte("au", debut),
   ]);
-  const capacite = reglages?.capacite_service ?? 40;
+  const capacite = reglages?.capacite_service ?? 65;
 
   const jours: JourSemaine[] = Array.from({ length: 7 }, (_, i) => {
     const d = ajouterJours(debut, i);

@@ -18,8 +18,8 @@ export default async function PageReglagesResa() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/admin/reservations" className="text-sm text-cuivre-fonce underline-offset-2 hover:underline">
-        ← Réservations
+      <Link href="/admin/parametres" className="text-sm text-cuivre-fonce underline-offset-2 hover:underline">
+        ← Réglages
       </Link>
       <h1 className="mt-4 text-3xl">Fermer un jour · horaires</h1>
       <p className="mt-2 text-anthracite/80">Bloquez un service ou un jour (congés, privatisation…), puis réglez si besoin les horaires et le nombre de couverts.</p>

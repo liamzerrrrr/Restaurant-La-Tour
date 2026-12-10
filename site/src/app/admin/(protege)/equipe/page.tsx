@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { exigerGerant } from "@/lib/admin";
 import { supabaseConnecte } from "@/lib/supabase/serveur";
 import { FormInviter, LigneMembre } from "./Formulaires";
@@ -12,7 +13,10 @@ export default async function PageEquipe() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl">Équipe</h1>
+      <Link href="/admin/parametres" className="text-sm text-cuivre-fonce underline-offset-2 hover:underline">
+        ← Réglages
+      </Link>
+      <h1 className="mt-4 text-3xl">Équipe</h1>
       <p className="mt-2 text-anthracite/80">
         La salle valide les cartes, vend au comptoir et consulte le registre. Les gérants peuvent en plus annuler, prolonger, gérer
         l’équipe et les réglages.
