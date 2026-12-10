@@ -10,13 +10,13 @@ export type ResumeService = { libelle: string; couverts: number; tables: number;
  */
 export function Accueil({ prenom, date, services, capacite }: { prenom: string; date: string; services: ResumeService[]; capacite: number }) {
   return (
-    <div className="grid gap-8">
+    <div className="grid min-w-0 grid-cols-1 gap-8">
       <div>
         <h1 className="text-3xl">Bonjour {prenom}</h1>
         <p className="mt-1 text-anthracite/70 first-letter:uppercase">{date}</p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Link
           href="/admin/valider"
           className="group flex items-center gap-4 bg-cuivre px-5 py-6 text-white shadow-sm transition-colors hover:bg-cuivre-fonce sm:col-span-3 sm:px-8 sm:py-8"
@@ -44,9 +44,9 @@ export function Accueil({ prenom, date, services, capacite }: { prenom: string; 
             Gérer
           </Link>
         </div>
-        <div className="mt-3 grid gap-4 lg:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {services.map((s) => (
-            <div key={s.libelle} className="bg-white">
+            <div key={s.libelle} className="min-w-0 bg-white">
               <div className="flex items-baseline justify-between border-b border-trait px-5 py-4">
                 <h3 className="text-lg">{s.libelle}</h3>
                 {s.ferme ? (
@@ -68,7 +68,7 @@ export function Accueil({ prenom, date, services, capacite }: { prenom: string; 
                           {r.nom} <span className="text-anthracite/60">· {r.couverts} pers.</span>
                           {r.venue && <span className="ml-2 text-xs text-ok">arrivé</span>}
                         </span>
-                        {r.message && <span className="block truncate text-sm italic text-anthracite/70">{r.message}</span>}
+                        {r.message && <span className="block break-words text-sm italic text-anthracite/70">{r.message}</span>}
                       </span>
                       <a href={`tel:${r.telephone.replace(/\s/g, "")}`} className="shrink-0 text-sm text-cuivre-fonce" aria-label={`Appeler ${r.nom}`}>
                         Appeler

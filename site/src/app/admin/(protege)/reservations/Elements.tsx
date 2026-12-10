@@ -24,7 +24,7 @@ export function LigneResa({ r }: { r: Reservation }) {
     <li className={`px-5 py-4 ${STYLE[r.statut]}`}>
       <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
         <p className="w-14 shrink-0 text-lg tabular-nums">{r.heure.slice(0, 5)}</p>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 break-words">
           <p className={`text-lg ${r.statut === "annulee" ? "line-through" : ""}`}>
             {r.nom} <span className="text-anthracite/60">· {r.couverts} pers.</span>
           </p>

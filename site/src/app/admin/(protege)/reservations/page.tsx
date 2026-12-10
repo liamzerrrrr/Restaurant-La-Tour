@@ -74,7 +74,7 @@ export default async function PageReservations({ searchParams }: { searchParams:
         <FormAjoutResa jour={jour} />
       </section>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {services.map((s) => (
           <section key={s.service} className="bg-white">
             <header className="flex items-baseline justify-between border-b border-trait px-5 py-4">
