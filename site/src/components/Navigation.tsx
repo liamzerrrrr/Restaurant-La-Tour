@@ -10,6 +10,7 @@ import { MAISON } from "@/lib/maison";
 const LIENS = [
   { href: "/la-carte", libelle: "La carte" },
   { href: "/le-restaurant", libelle: "Le restaurant" },
+  { href: "/galerie", libelle: "Galerie" },
   { href: "/montady", libelle: "Montady" },
   { href: "/offrir", libelle: "Bon cadeau" },
   { href: "/foie-gras", libelle: "Foie gras" },
@@ -55,7 +56,7 @@ export function Navigation() {
             <Logo compact={!transparent} />
           </Link>
 
-          <nav aria-label="Principale" className="hidden lg:block">
+          <nav aria-label="Principale" className="hidden xl:block">
             <ul className="flex items-center gap-7 text-[0.8125rem] uppercase tracking-[0.14em]">
               {LIENS.map((l) => (
                 <li key={l.href}>
@@ -68,7 +69,7 @@ export function Navigation() {
           </nav>
 
           <div className="flex items-center gap-5">
-            <a href={`tel:${MAISON.telephoneLien}`} className="lien-nav hidden whitespace-nowrap text-[0.8125rem] tracking-[0.14em] text-creme/85 hover:text-creme xl:block">
+            <a href={`tel:${MAISON.telephoneLien}`} className="lien-nav hidden whitespace-nowrap text-[0.8125rem] tracking-[0.14em] text-creme/85 hover:text-creme 2xl:block">
               {MAISON.telephone}
             </a>
             <BoutonReserver className="btn !min-h-11 !px-5 text-[0.75rem]" libelle="Réserver" libelleTelephone="Réserver" />
@@ -78,7 +79,7 @@ export function Navigation() {
               aria-expanded={ouvert}
               aria-controls="menu-mobile"
               aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-              className="flex size-11 items-center justify-center lg:hidden"
+              className="flex size-11 items-center justify-center xl:hidden"
             >
               <span className="relative block h-3 w-6" aria-hidden>
                 <span className={`absolute left-0 h-px w-6 bg-papier transition-transform duration-300 ${ouvert ? "top-1.5 rotate-45" : "top-0"}`} />
@@ -92,7 +93,7 @@ export function Navigation() {
       <div
         id="menu-mobile"
         hidden={!ouvert}
-        className="fixed inset-0 z-30 flex flex-col bg-nuit px-6 pb-10 pt-28 text-creme lg:hidden"
+        className="fixed inset-0 z-30 flex flex-col bg-nuit px-6 pb-10 pt-28 text-creme xl:hidden"
       >
         <nav aria-label="Menu mobile">
           <ul className="space-y-5">

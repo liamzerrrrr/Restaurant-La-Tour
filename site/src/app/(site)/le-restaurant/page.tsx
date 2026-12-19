@@ -46,6 +46,7 @@ const CHAPITRES = [
 ];
 
 const GALERIE = [
+  { src: "porcelet-grille-shiitakes-restaurant-la-tour", alt: "Porcelet grillé, shiitakés rôtis, pommes grenaille et julienne de carottes, dressé sur la fonte", l: 1080, h: 1350 },
   { src: "enseigne-restaurant-la-tour-montady", alt: "L’enseigne du restaurant La Tour, en acier découpé", l: 1800, h: 1200 },
   { src: "terrasse-ombragee-restaurant-la-tour-montady", alt: "La terrasse couverte, stores baissés sur la campagne", l: 1800, h: 1200 },
   { src: "flambage-en-cuisine-restaurant-la-tour", alt: "Un flambage en cuisine", l: 1080, h: 1080 },
@@ -131,6 +132,11 @@ export default function PageRestaurant() {
                 />
               </div>
             ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Link href="/galerie" className="lien-trait capitales inline-block text-xs text-cuivre-fonce">
+              Voir toute la galerie
+            </Link>
           </div>
         </div>
       </section>
