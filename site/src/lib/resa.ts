@@ -20,6 +20,7 @@ export type Reservation = {
   confirmation_le: string | null;
   rappel_le: string | null;
   avis_le: string | null;
+  salle_demandee: string | null;
 };
 
 export type ReglagesResa = { ouvertEnLigne: boolean; maxCouverts: number; horizonJours: number; lienAvis: string | null };
