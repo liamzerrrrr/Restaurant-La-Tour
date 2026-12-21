@@ -98,7 +98,7 @@ insert into tables_salle (salle_id, nom, places, forme, x, y, largeur, hauteur) 
   ('veranda', 'V4', 2, 'rect', 1, 4, 2, 2), ('veranda', 'V5', 2, 'rect', 4, 4, 2, 2),
   ('veranda', 'V6', 4, 'rect', 1, 7, 4, 2), ('veranda', 'V7', 2, 'rect', 6, 7, 2, 2),
   ('veranda', 'V8', 2, 'rect', 1, 10, 2, 2), ('veranda', 'V9', 2, 'rect', 4, 10, 2, 2),
-  -- Salle : 6 tables de 4, la ronde de 8, 9 tables de 2
+  -- Salle : 5 tables de 4, la ronde de 8, 10 tables de 2
   ('salle', 'S1', 4, 'rect', 1, 1, 4, 2), ('salle', 'S2', 2, 'rect', 5, 1, 2, 2), ('salle', 'S3', 4, 'rect', 7, 1, 4, 2), ('salle', 'S4', 4, 'rect', 13, 1, 4, 2),
   ('salle', 'S5', 8, 'rond', 1, 4.5, 5, 5),
   ('salle', 'S6', 4, 'rect', 15, 4, 2, 4), ('salle', 'S7', 4, 'rect', 13, 9, 4, 2),
