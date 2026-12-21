@@ -16,16 +16,17 @@ const schemaTel = z.object({
   telephone: z.string().trim().min(6, "Indiquez le téléphone.").max(30),
   email: z.union([z.literal(""), z.string().trim().toLowerCase().email("E-mail invalide.")]),
   message: z.string().trim().max(400),
+  salle: z.union([z.literal(""), z.string().regex(/^[a-z0-9-]{2,30}$/)]),
   forcer: z.boolean(),
 });
 
 export async function ajouterResa(_: EtatResa, form: FormData): Promise<EtatResa> {
   await exigerMembre();
   const r = schemaTel.safeParse({
-    ...Object.fromEntries(["jour", "heure", "couverts", "nom", "telephone", "email", "message"].map((k) => [k, String(form.get(k) ?? "")])),
+    ...Object.fromEntries(["jour", "heure", "couverts", "nom", "telephone", "email", "message", "salle"].map((k) => [k, String(form.get(k) ?? "")])),
     forcer: form.get("forcer") === "1",
   });
-  const valeurs = Object.fromEntries(["heure", "couverts", "nom", "telephone", "email", "message"].map((k) => [k, String(form.get(k) ?? "")]));
+  const valeurs = Object.fromEntries(["heure", "couverts", "nom", "telephone", "email", "message", "salle"].map((k) => [k, String(form.get(k) ?? "")]));
   if (!r.success) return { erreur: r.error.issues[0].message, valeurs };
   const o = r.data;
 
@@ -39,10 +40,17 @@ export async function ajouterResa(_: EtatResa, form: FormData): Promise<EtatResa
     p_email: o.email || null,
     p_message: o.message || null,
     p_forcer: o.forcer,
+    p_salle: o.salle || null,
   });
   if (error) {
     const complet = error.message.match(/^COMPLET:(\d+)/);
     if (complet) return { complet: Number(complet[1]), erreur: `Le service compte déjà ${complet[1]} couverts : c’est au-delà de la capacité réglée.`, valeurs };
+    if (/^SANS_TABLE:/.test(error.message))
+      return {
+        complet: Number(error.message.split(":")[1]),
+        erreur: `Plus de table libre (même en collant des tables) pour ${o.couverts} personnes${o.salle ? " dans cet espace" : ""}. Vous pouvez l’enregistrer et la placer à la main.`,
+        valeurs,
+      };
     return { erreur: messageErreur(error), valeurs };
   }
   // Le client reçoit lui aussi la confirmation et le lien de gestion, s'il a laissé son e-mail.
@@ -56,6 +64,17 @@ export async function changerStatut(id: string, statut: "confirmee" | "annulee" 
   if (!z.string().uuid().safeParse(id).success) return { erreur: "Réservation introuvable." };
   const db = await supabaseConnecte();
   const { error } = await db.rpc("changer_statut_resa", { p_resa: id, p_statut: statut });
+  if (error) return { erreur: messageErreur(error) };
+  revalidatePath("/admin/reservations");
+  return {};
+}
+
+/** Placement à la main. tables = null : attribution automatique ; [] : « à placer ». */
+export async function placerResa(id: string, tables: string[] | null): Promise<{ erreur?: string }> {
+  await exigerMembre();
+  if (!z.string().uuid().safeParse(id).success || (tables && !z.array(z.string().uuid()).max(12).safeParse(tables).success)) return { erreur: "Réservation introuvable." };
+  const db = await supabaseConnecte();
+  const { error } = await db.rpc("placer_resa", { p_resa: id, p_tables: tables });
   if (error) return { erreur: messageErreur(error) };
   revalidatePath("/admin/reservations");
   return {};

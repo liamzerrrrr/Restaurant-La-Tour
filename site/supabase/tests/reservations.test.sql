@@ -14,6 +14,8 @@ grant execute on function pg_temp.verifier(boolean, text), pg_temp.erreur_de(tex
 -- Jeudi dans au moins une semaine, mercredi suivant, mardi suivant.
 select (aujourdhui_paris() + 7 + ((4 - extract(isodow from aujourdhui_paris())::int + 7) % 7))::date as jeudi \gset
 select (:'jeudi'::date + 6)::text as mercredi, (:'jeudi'::date + 5)::text as mardi \gset
+-- Ces tests portent sur la capacité seule : plan de salle désactivé (testé dans plan_salle.test.sql).
+update salles set active = false;
 \set QUIET off
 
 \echo '--- 8. Créneaux proposés'

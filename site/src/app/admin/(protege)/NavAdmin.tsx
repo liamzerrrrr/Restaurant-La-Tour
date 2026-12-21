@@ -10,7 +10,7 @@ export type Rubrique = "accueil" | "reservations" | "cartes" | "commandes" | "re
 export function rubriqueDe(chemin: string): Rubrique {
   if (chemin === "/admin") return "accueil";
   if (chemin.startsWith("/admin/valider")) return "valider";
-  if (["/admin/parametres", "/admin/reglages", "/admin/equipe", "/admin/reservations/reglages"].some((p) => chemin.startsWith(p))) return "reglages";
+  if (["/admin/parametres", "/admin/reglages", "/admin/equipe", "/admin/reservations/reglages", "/admin/reservations/plan"].some((p) => chemin.startsWith(p))) return "reglages";
   if (chemin.startsWith("/admin/reservations")) return "reservations";
   if (chemin.startsWith("/admin/commandes")) return "commandes";
   return "cartes"; // registre, fiche d'un bon, vente sur place

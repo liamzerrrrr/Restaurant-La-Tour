@@ -1,7 +1,17 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { chargerCreneaux, chargerMois, chargerPeriode, envoyerReservation, type Creneau, type EtatReservation, type Jour } from "./actions";
+import {
+  chargerCreneaux,
+  chargerEspaces,
+  chargerMois,
+  chargerPeriode,
+  envoyerReservation,
+  type Creneau,
+  type Espace,
+  type EtatReservation,
+  type Jour,
+} from "./actions";
 
 type Modification = { jeton: string; couverts: number; nom: string };
 type Service = "midi" | "soir";
@@ -52,6 +62,8 @@ export function Reservateur({
   const [service, setService] = useState<Service | null>(initial?.service ?? null);
   const [creneaux, setCreneaux] = useState<Creneau[] | null>(null);
   const [heure, setHeure] = useState<string | null>(null);
+  const [espaces, setEspaces] = useState<Espace[] | null>(null);
+  const [salle, setSalle] = useState(""); // "" = peu importe
   const [etape, setEtape] = useState<"choix" | "coordonnees">("choix");
   const [calendrier, setCalendrier] = useState(false);
   const [chargeJours, demarrerJours] = useTransition();
@@ -82,7 +94,7 @@ export function Reservateur({
     setCreneaux(null);
     setHeure(null);
     demarrerCreneaux(async () => {
-      const liste = await chargerCreneaux(jour, couverts, modification?.jeton);
+      const liste = await chargerCreneaux(jour, couverts, modification?.jeton, salle || undefined);
       setCreneaux(liste);
       setService((s) => {
         const libres = (x: Service) => liste.some((c) => c.service === x && c.disponible);
@@ -90,13 +102,28 @@ export function Reservateur({
         return libres("midi") ? "midi" : libres("soir") ? "soir" : (liste[0]?.service ?? null);
       });
     });
-  }, [jour, couverts, modification?.jeton]);
+  }, [jour, couverts, modification?.jeton, salle]);
+
+  // Espaces (salle, véranda, terrasse, bar) pour le service affiché. Pas en modification : l'espace reste celui choisi.
+  useEffect(() => {
+    if (!jour || !service || modification) return;
+    let actuel = true;
+    chargerEspaces(jour, service, couverts).then((liste) => {
+      if (!actuel) return;
+      setEspaces(liste);
+      setSalle((s) => (s && !liste.some((e) => e.id === s) ? "" : s));
+    });
+    return () => {
+      actuel = false;
+    };
+  }, [jour, service, couverts, modification]);
 
   const services = useMemo(() => (["midi", "soir"] as const).filter((s) => creneaux?.some((c) => c.service === s)), [creneaux]);
   const visibles = creneaux?.filter((c) => c.service === service) ?? [];
   const aucunLibre = creneaux !== null && !creneaux.some((c) => c.disponible);
   const jourHorsBandeau = jour && jours && !jours.some((j) => j.jour === jour);
-  const resume = jour && heure ? `${dateMoyenne(jour)} · ${heureLisible(heure)} · ${couverts} pers.` : null;
+  const nomEspace = espaces?.find((e) => e.id === salle)?.nom;
+  const resume = jour && heure ? `${dateMoyenne(jour)} · ${heureLisible(heure)} · ${couverts} pers.${nomEspace ? ` · ${nomEspace}` : ""}` : null;
 
   const continuer = () => {
     setEtape("coordonnees");
@@ -109,6 +136,7 @@ export function Reservateur({
         <input type="hidden" name="couverts" value={couverts} />
         <input type="hidden" name="jour" value={jour ?? ""} />
         <input type="hidden" name="heure" value={heure ?? ""} />
+        <input type="hidden" name="salle" value={salle} />
         {modification && <input type="hidden" name="jeton" value={modification.jeton} />}
         <div className="absolute -left-[9999px]" aria-hidden>
           <label>
@@ -195,6 +223,39 @@ export function Reservateur({
                 />
               )}
             </section>
+
+            {/* Espace : salle, véranda, terrasse, bar */}
+            {espaces && espaces.length > 1 && (
+              <section aria-labelledby="t-espace" className="border-b border-trait px-5 py-5 sm:px-8">
+                <h2 id="t-espace" className="titre text-2xl text-nuit">
+                  Où souhaitez-vous vous installer ?
+                </h2>
+                <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Espace">
+                  {[{ id: "", nom: "Peu importe", disponible: true }, ...espaces].map((e) => {
+                    const actif = salle === e.id;
+                    return (
+                      <button
+                        key={e.id || "indifferent"}
+                        type="button"
+                        role="radio"
+                        aria-checked={actif}
+                        disabled={!e.disponible}
+                        onClick={() => setSalle(e.id)}
+                        className={`min-h-11 border px-4 py-2 text-[0.95rem] transition-colors ${
+                          actif ? "border-nuit bg-nuit text-creme" : e.disponible ? "border-trait hover:border-cuivre" : "border-trait/60 text-anthracite/30"
+                        }`}
+                      >
+                        {e.nom}
+                        {!e.disponible && <span className="ml-1.5 text-xs">· complet</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+                {service && espaces.some((e) => !e.disponible) && (
+                  <p className="mt-2 text-sm text-anthracite/60">Disponibilités pour le {service === "midi" ? "déjeuner" : "dîner"}.</p>
+                )}
+              </section>
+            )}
 
             {/* Heure */}
             <section aria-labelledby="t-heure" className="px-5 py-5 sm:px-8">
@@ -340,6 +401,12 @@ export function Reservateur({
                       <dt className="text-xs uppercase tracking-wider text-creme/60">Personnes</dt>
                       <dd className="titre mt-1 text-2xl">{couverts}</dd>
                     </div>
+                    {nomEspace && (
+                      <div>
+                        <dt className="text-xs uppercase tracking-wider text-creme/60">Espace</dt>
+                        <dd className="titre mt-1 text-2xl">{nomEspace}</dd>
+                      </div>
+                    )}
                   </div>
                 </dl>
               )}

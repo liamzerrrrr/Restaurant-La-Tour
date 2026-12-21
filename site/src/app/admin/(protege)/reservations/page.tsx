@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { exigerMembre } from "@/lib/admin";
+import { normaliserTable, parNom, type Liaison, type Placement, type Salle } from "@/lib/plan";
+import { PlanService } from "./PlanService";
 import { supabaseConnecte } from "@/lib/supabase/serveur";
 import { aujourdhuiParis, ajouterJours } from "@/lib/dates";
 import type { Reservation } from "@/lib/resa";
-import { FormAjoutResa, LigneResa } from "./Elements";
+import { FormAjoutResa, LigneResa, type ContextePlan } from "./Elements";
 import { VueSemaine, type JourSemaine } from "./VueSemaine";
 import { VueMois, type JourMois } from "./VueMois";
 import { HORAIRES } from "@/lib/maison";
@@ -15,7 +17,7 @@ const dateLongue = (jour: string) =>
   new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${jour}T12:00:00Z`));
 
 export default async function PageReservations({ searchParams }: { searchParams: Promise<{ jour?: string; vue?: string }> }) {
-  await exigerMembre();
+  const membre = await exigerMembre();
   const { jour: j, vue } = await searchParams;
   const aujourdhui = aujourdhuiParis();
   const jour = j && /^\d{4}-\d{2}-\d{2}$/.test(j) ? j : aujourdhui;
@@ -23,13 +25,41 @@ export default async function PageReservations({ searchParams }: { searchParams:
   const db = await supabaseConnecte();
   if (vue === "semaine") return <PageSemaine jour={jour} aujourdhui={aujourdhui} />;
   if (vue === "mois") return <PageMois jour={jour} aujourdhui={aujourdhui} />;
-  const [{ data: resas }, { data: reglages }, { data: fermetures }] = await Promise.all([
-    db.from("reservations").select("*").eq("jour", jour).order("heure").order("created_at"),
-    db.from("reglages_resa").select("capacite_service").single(),
-    db.from("fermetures").select("service, motif").lte("du", jour).gte("au", jour),
-  ]);
+  const [{ data: resas }, { data: reglages }, { data: fermetures }, { data: sallesBrut }, { data: tablesBrut }, { data: liaisonsBrut }, { data: placementsBrut }] =
+    await Promise.all([
+      db.from("reservations").select("*").eq("jour", jour).order("heure").order("created_at"),
+      db.from("reglages_resa").select("capacite_service").single(),
+      db.from("fermetures").select("service, motif").lte("du", jour).gte("au", jour),
+      db.from("salles").select("*").order("ordre"),
+      db.from("tables_salle").select("*").order("nom"),
+      db.from("liaisons_tables").select("table_a, table_b"),
+      db.from("resa_tables").select("reservation_id, table_id, service").eq("jour", jour),
+    ]);
   const liste = (resas ?? []) as Reservation[];
   const capacite = reglages?.capacite_service ?? 65;
+
+  // Plan de salle (absent tant que la mise à jour de la base n'est pas appliquée).
+  const salles = ((sallesBrut ?? []) as Salle[]).filter((s) => s.active);
+  const tables = (tablesBrut ?? []).map(normaliserTable).sort(parNom).filter((t) => salles.some((s) => s.id === t.salle_id));
+  const liaisons = (liaisonsBrut ?? []) as Liaison[];
+  const placements = (placementsBrut ?? []) as Placement[];
+  const planActif = tables.some((t) => t.active);
+  const nomDe = new Map(liste.map((r) => [r.id, r.nom]));
+  const contexte = (r: Reservation): ContextePlan | undefined => {
+    if (!planActif) return undefined;
+    const prises: Record<string, string> = {};
+    for (const p of placements) if (p.service === r.service && p.reservation_id !== r.id) prises[p.table_id] = nomDe.get(p.reservation_id) ?? "réservée";
+    return { ids: placements.filter((p) => p.reservation_id === r.id).map((p) => p.table_id), salles, tables, prises };
+  };
+  const occupantsDe = (s: "midi" | "soir") =>
+    Object.fromEntries(
+      placements
+        .filter((p) => p.service === s)
+        .map((p) => {
+          const r = liste.find((x) => x.id === p.reservation_id);
+          return [p.table_id, { libelle: r ? `${r.nom} (${r.couverts})` : "réservée" }];
+        }),
+    );
 
   const services = (["midi", "soir"] as const).map((s) => {
     const actives = liste.filter((r) => r.service === s && r.statut !== "annulee");
@@ -39,6 +69,7 @@ export default async function PageReservations({ searchParams }: { searchParams:
       liste: liste.filter((r) => r.service === s),
       couverts: actives.reduce((t, r) => t + r.couverts, 0),
       tables: actives.length,
+      aPlacer: planActif ? actives.filter((r) => !placements.some((p) => p.reservation_id === r.id)).length : 0,
       ferme: (fermetures ?? []).find((f) => !f.service || f.service === s),
     };
   });
@@ -73,8 +104,19 @@ export default async function PageReservations({ searchParams }: { searchParams:
 
       <section id="ajouter" className="mt-6 scroll-mt-40 border-l-4 border-cuivre bg-white p-5 sm:p-6">
         <h2 className="text-xl">Noter une réservation</h2>
-        <p className="mt-1 text-sm text-anthracite/70">Un client appelle ou passe : remplissez et touchez « Ajouter ». Pour un autre jour, changez la date ci-dessous.</p>
-        <FormAjoutResa jour={jour} />
+        <p className="mt-1 text-sm text-anthracite/70">
+          Un client appelle ou passe : remplissez et touchez « Ajouter ». La table est choisie toute seule. Pour un autre jour, changez la date
+          ci-dessus.
+          {membre.role === "gerant" && (
+            <>
+              {" "}
+              <Link href="/admin/reservations/plan" className="text-cuivre-fonce underline underline-offset-2">
+                Modifier le plan de salle
+              </Link>
+            </>
+          )}
+        </p>
+        <FormAjoutResa jour={jour} salles={planActif ? salles.filter((s) => tables.some((t) => t.salle_id === s.id && t.active)) : []} />
       </section>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -90,10 +132,24 @@ export default async function PageReservations({ searchParams }: { searchParams:
               </p>
             </header>
             {s.ferme && <p className="bg-cuivre-pale/60 px-5 py-2 text-sm">Service fermé{s.ferme.motif ? ` : ${s.ferme.motif}` : ""}</p>}
+            {s.aPlacer > 0 && (
+              <p className="bg-alerte/5 px-5 py-2 text-sm text-alerte">
+                {s.aPlacer} réservation{s.aPlacer > 1 ? "s" : ""} sans table : touchez « À placer » pour choisir.
+              </p>
+            )}
+            {planActif && (
+              <details className="group">
+                <summary className="cursor-pointer list-none border-t border-trait px-5 py-2.5 text-sm text-cuivre-fonce hover:bg-creme-fonce/50">
+                  <span className="group-open:hidden">Voir le plan de salle</span>
+                  <span className="hidden group-open:inline">Masquer le plan</span>
+                </summary>
+                <PlanService salles={salles} tables={tables} liaisons={liaisons} occupants={occupantsDe(s.service)} />
+              </details>
+            )}
             {s.liste.length ? (
               <ul className="divide-y divide-trait">
                 {s.liste.map((r) => (
-                  <LigneResa key={r.id} r={r} />
+                  <LigneResa key={r.id} r={r} plan={contexte(r)} />
                 ))}
               </ul>
             ) : (

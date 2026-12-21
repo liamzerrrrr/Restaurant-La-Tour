@@ -11,6 +11,7 @@ const heure = z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/);
 
 export type Jour = { jour: string; disponible: boolean };
 export type Creneau = { heure: string; service: "midi" | "soir"; disponible: boolean };
+export type Espace = { id: string; nom: string; disponible: boolean };
 
 /** Disponibilités d'un mois, pour griser le calendrier. */
 export async function chargerMois(mois: string, couverts: number): Promise<Jour[]> {
@@ -29,16 +30,30 @@ export async function chargerPeriode(du: string, nbJours: number, couverts: numb
   return (data ?? []) as Jour[];
 }
 
-export async function chargerCreneaux(jour: string, couverts: number, exclureJeton?: string): Promise<Creneau[]> {
+export async function chargerCreneaux(jour: string, couverts: number, exclureJeton?: string, salle?: string): Promise<Creneau[]> {
   if (!date.safeParse(jour).success || couverts < 1 || couverts > 30) return [];
+  if (salle && !/^[a-z0-9-]{2,30}$/.test(salle)) return [];
   const db = supabaseService();
   let exclure: string | null = null;
   if (exclureJeton) {
     const { data } = await db.rpc("reservation_par_jeton", { p_jeton: exclureJeton });
     exclure = (data as Reservation | null)?.id ?? null;
   }
-  const { data } = await db.rpc("creneaux_du_jour", { p_jour: jour, p_couverts: couverts, p_exclure: exclure });
+  const { data } = await db.rpc("creneaux_du_jour", { p_jour: jour, p_couverts: couverts, p_exclure: exclure, p_salle: salle || null });
   return ((data ?? []) as { heure: string; service: "midi" | "soir"; disponible: boolean }[]).map((c) => ({ ...c, heure: c.heure.slice(0, 5) }));
+}
+
+/** Espaces (salle, véranda, terrasse, bar) proposés pour un service, avec ceux qui sont complets. */
+export async function chargerEspaces(jour: string, service: "midi" | "soir", couverts: number, exclureJeton?: string): Promise<Espace[]> {
+  if (!date.safeParse(jour).success || (service !== "midi" && service !== "soir") || couverts < 1 || couverts > 30) return [];
+  const db = supabaseService();
+  let exclure: string | null = null;
+  if (exclureJeton) {
+    const { data } = await db.rpc("reservation_par_jeton", { p_jeton: exclureJeton });
+    exclure = (data as Reservation | null)?.id ?? null;
+  }
+  const { data } = await db.rpc("salles_disponibles", { p_jour: jour, p_service: service, p_couverts: couverts, p_exclure: exclure });
+  return (data ?? []) as Espace[];
 }
 
 export type EtatReservation = { erreur?: string; champs?: Record<string, string> };
@@ -54,6 +69,7 @@ const schema = z.object({
     .regex(/^[+\d][\d\s.-]{7,20}$/, "Numéro de téléphone invalide."),
   email: z.string().trim().toLowerCase().email("Adresse e-mail invalide."),
   message: z.string().trim().max(400, "400 caractères au plus.").optional().default(""),
+  salle: z.union([z.literal(""), z.string().regex(/^[a-z0-9-]{2,30}$/)]).optional().default(""),
 });
 
 // Modification par le lien : seuls la date, l'heure et le nombre changent.
@@ -78,7 +94,7 @@ export async function envoyerReservation(_: EtatReservation, form: FormData): Pr
     redirect(`/reservation/${m.data.jeton}?modifiee=1`);
   }
 
-  const r = schema.safeParse(Object.fromEntries(["jour", "heure", "couverts", "nom", "telephone", "email", "message"].map((k) => [k, String(form.get(k) ?? "")])));
+  const r = schema.safeParse(Object.fromEntries(["jour", "heure", "couverts", "nom", "telephone", "email", "message", "salle"].map((k) => [k, String(form.get(k) ?? "")])));
   if (!r.success) {
     const champs: Record<string, string> = {};
     for (const i of r.error.issues) champs[String(i.path[0])] ??= i.message;
@@ -98,6 +114,7 @@ export async function envoyerReservation(_: EtatReservation, form: FormData): Pr
     p_telephone: o.telephone,
     p_email: o.email,
     p_message: o.message || null,
+    p_salle: o.salle || null,
   });
   if (error) return { erreur: error.message };
   const resa = data as Reservation;

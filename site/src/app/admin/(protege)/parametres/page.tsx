@@ -5,6 +5,7 @@ import { exigerGerant } from "@/lib/admin";
 export const metadata: Metadata = { title: "Réglages" };
 
 const TUILES = [
+  { href: "/admin/reservations/plan", titre: "Plan de salle", texte: "Salles, tables, places et tables que l’on peut coller pour les grandes tablées." },
   { href: "/admin/reservations/reglages", titre: "Fermer un jour ou un service", texte: "Congés, privatisation, jour férié. Horaires et nombre de couverts." },
   { href: "/admin/equipe", titre: "Équipe", texte: "Donner ou retirer l’accès à l’espace équipe." },
   { href: "/admin/commandes/reglages", titre: "Foie gras de Noël", texte: "Ouvrir ou fermer les commandes, prix, stock, jours de retrait." },
