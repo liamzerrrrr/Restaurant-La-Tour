@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { supabaseService } from "@/lib/supabase/serveur";
-import { envoyerConfirmation, lireReglagesResa, type Reservation } from "@/lib/resa";
+import { alerterAnnulation, envoyerConfirmation, lireReglagesResa, type Reservation } from "@/lib/resa";
 import { ajouterJours, aujourdhuiParis } from "@/lib/dates";
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -107,7 +107,8 @@ export async function envoyerReservation(_: EtatReservation, form: FormData): Pr
 
 export async function annulerReservation(jeton: string): Promise<{ erreur?: string }> {
   if (!/^[A-Za-z0-9_=-]{16,64}$/.test(jeton)) return { erreur: "Réservation introuvable." };
-  const { error } = await supabaseService().rpc("annuler_par_jeton", { p_jeton: jeton });
+  const { data, error } = await supabaseService().rpc("annuler_par_jeton", { p_jeton: jeton });
   if (error) return { erreur: error.message };
+  await alerterAnnulation(data as Reservation);
   redirect(`/reservation/${jeton}?annulee=1`);
 }

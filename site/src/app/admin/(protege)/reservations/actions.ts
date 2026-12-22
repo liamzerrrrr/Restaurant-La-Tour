@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { supabaseConnecte } from "@/lib/supabase/serveur";
 import { exigerGerant, exigerMembre, messageErreur } from "@/lib/admin";
-import { envoyerConfirmation, type Reservation } from "@/lib/resa";
+import { alerterAnnulation, envoyerConfirmation, type Reservation } from "@/lib/resa";
 
 export type EtatResa = { erreur?: string; info?: string; complet?: number; valeurs?: Record<string, string> };
 
@@ -55,8 +55,9 @@ export async function changerStatut(id: string, statut: "confirmee" | "annulee" 
   await exigerMembre();
   if (!z.string().uuid().safeParse(id).success) return { erreur: "Réservation introuvable." };
   const db = await supabaseConnecte();
-  const { error } = await db.rpc("changer_statut_resa", { p_resa: id, p_statut: statut });
+  const { data, error } = await db.rpc("changer_statut_resa", { p_resa: id, p_statut: statut });
   if (error) return { erreur: messageErreur(error) };
+  if (statut === "annulee") await alerterAnnulation(data as Reservation);
   revalidatePath("/admin/reservations");
   return {};
 }

@@ -185,6 +185,29 @@ ${bouton(lien, "Modifier ou annuler")}
   };
 }
 
+/** Alerte aux gérants : une réservation vient d'être annulée, les places sont libres. */
+export function emailAnnulationGerants(
+  r: InfosResa & { telephone: string; email: string | null; annulee_par: "client" | "restaurant" | null },
+  lienAdmin: string,
+) {
+  const personnes = `${r.couverts} personne${r.couverts > 1 ? "s" : ""}`;
+  const ligne = (k: string, v: string) => `<tr><td style="padding:4px 16px 4px 0;color:#6b6b6b">${k}</td><td>${v}</td></tr>`;
+  return {
+    sujet: `Réservation annulée : ${quand(r)}, ${personnes}`,
+    html: gabarit(`<p>${r.annulee_par === "client" ? "Un client vient d’annuler sa réservation sur le site." : "Une réservation vient d’être annulée depuis l’espace équipe."}</p>
+<p style="margin:24px 0;padding:20px;border:1px solid #a85736;text-align:center">
+<span style="font-size:11px;letter-spacing:3px;color:#8c4528">TABLE LIBÉRÉE</span><br>
+<span style="font-family:Georgia,serif;font-size:24px">${quand(r)}</span><br>
+<span style="font-size:15px">${personnes} · au nom de ${echapper(r.nom)}</span></p>
+<table style="font-size:14px;border-collapse:collapse">
+${ligne("Téléphone", echapper(r.telephone))}
+${r.email ? ligne("E-mail", echapper(r.email)) : ""}
+</table>
+<p>Ces places peuvent être proposées à d’autres clients.</p>
+${bouton(lienAdmin, "Voir les réservations du jour")}`),
+  };
+}
+
 export function emailRappelResa(r: InfosResa, lien: string) {
   return {
     sujet: `À demain ! Votre table à La Tour, ${r.heure.slice(0, 5).replace(":", " h ")}`,
