@@ -1,6 +1,6 @@
 import "server-only";
 import { supabaseService } from "@/lib/supabase/serveur";
-import { envoyerEmail, emailAvisResa, emailConfirmationResa, emailRappelResa } from "@/lib/email";
+import { envoyerEmail, emailAnnulationGerants, emailAvisResa, emailConfirmationResa, emailRappelResa } from "@/lib/email";
 import { env } from "@/lib/env";
 
 export type Reservation = {
@@ -47,6 +47,21 @@ export async function envoyerConfirmation(r: Reservation, modifiee = false) {
     await supabaseService().rpc("marquer_resa", { p_resa: r.id, p_type: "confirmation" });
   } catch (e) {
     console.error("Confirmation de réservation non envoyée", r.id, e);
+  }
+}
+
+/** Prévient les gérants qu'une réservation est annulée. N'échoue jamais l'annulation elle-même. */
+export async function alerterAnnulation(r: Reservation) {
+  const gerants = env.emailGerants();
+  if (!gerants.length) {
+    console.error("Annulation non signalée : EMAIL_GERANTS est vide", r.id);
+    return;
+  }
+  try {
+    const { sujet, html } = emailAnnulationGerants(r, `${env.siteUrl()}/admin/reservations?jour=${r.jour}`);
+    await envoyerEmail({ a: gerants.map((email) => ({ email })), sujet, html, ...(r.email ? { repondreA: r.email } : {}) });
+  } catch (e) {
+    console.error("Alerte d'annulation aux gérants non envoyée", r.id, e);
   }
 }
 
